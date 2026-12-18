@@ -107,6 +107,8 @@ button,input,select,textarea{font-family:inherit;-webkit-appearance:none}
 .mdtd{flex:1;padding:5px 8px;font-size:.8em;color:var(--text2);border-right:1px solid var(--border);min-width:0;word-break:break-word}
 .mdtd:last-child{border-right:none}
 .cgreen{color:var(--green)}.cyellow{color:var(--yellow)}.cred{color:var(--red)}
+.mdli2{margin-left:18px}.mdli2 .mdbul{color:var(--text3)}
+.rk-g .mdb{color:var(--green)}.rk-r .mdb{color:var(--red)}.rk-y .mdb{color:var(--yellow)}.rk-n .mdb{color:var(--text2)}
 .sharkchart{margin:10px 0;border:1px solid var(--gold4);border-radius:8px;overflow:hidden}
 .chartnote{background:var(--bg3);padding:7px 10px;font-size:.76rem;color:var(--text2);border-top:1px solid var(--border)}
 
@@ -387,7 +389,7 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
 </div>
 
 <div class="screen" id="scr-watchlist">
-  <div class="schead"><span class="sctitle">Takip Listesi</span><button class="scbtn" onclick="openModal('wmodal')">+ Koin</button></div>
+  <div class="schead"><span class="sctitle">Takip Listesi</span><button class="scbtn" onclick="openModal('wmodal')">+ Sembol</button></div>
   <div class="scbody"><div id="wlist"></div></div>
 </div>
 
@@ -419,20 +421,25 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
     </div>
     <div class="setblock">
       <div class="setbt">Tanıtım Sürümü</div>
-      <div class="setbd">Bu sürümde API anahtarı gerekmez. Cevaplar örnektir, gerçek analiz yapılmaz. Mühürlü Shark protokolü bu dosyada bulunmaz.</div>
+      <div class="setbd">Bu sürümde API anahtarı gerekmez. Cevaplar örnektir, gerçek analiz yapılmaz. Shark protokolü bu dosyada bulunmaz.</div>
     </div>
     <div class="setblock">
       <div class="setbt">İletişim</div>
-      <div class="setbd">Gerçek Shark'ı kullanmak isterseniz sahibiyle iletişime geçin. Bu tanıtım sürümü satın alınabilir bir ürün değildir; sistemin nasıl çalıştığını göstermek için hazırlanmıştır.
+      <div class="setbd">Gerçek Shark'ı kullanmak isterseniz sahibiyle iletişime geçin. Bu tanıtım sürümü satın alınabilir bir ürün değildir; sistemin nasıl çalıştığını göstermek için hazırlanmıştır.</div>
     </div>
-    <div class="setblock">
+    <div class="setblock"><div class="setbt">Yedek</div><div class="setbd">Günlük, portföy, izleme listesi ve takvim bu cihazda saklanır; tarayıcı verisi silinirse kaybolur. Yedeği kopyalayıp güvenli bir yere yapıştırın; geri yüklemek için aynı metni yapıştırın. API anahtarı yedeğe girmez.</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btnsave" onclick="yedekAl()">Yedeği kopyala</button><button class="btnsave" onclick="yedekYukle()">Yedekten yükle</button></div></div>
+  <div class="setblock">
       <div class="setbt">Gömülü Sistem</div>
       <div class="setbd">
-        Shark Psikolog (kitaptan tam psikoloji)<br>
-        Grafik Analizi v5.6.2 (mühürlü çekirdek)<br>
-        Makro Pusula &mdash; BTC.D/NDX/DXY/TOTAL3<br>
-        Davranış &amp; Psikoloji (14 altın kural)<br>
-        Risk Yönetimi (3 kural)<br>
+        Shark Terapist (kitaptan tam terapist protokolü)<br>
+        Grafik Analizi<br>
+        Büyük Resim &mdash; Ritim ve Whale İzleri<br>
+        Pozisyon Yönetimi &mdash; gece tablosu, bayraklar<br>
+        Çıkış &mdash; çıkış alarmı, koruma emri, planlı TP<br>
+        Varlık Kartı &mdash; kripto, hisse, emtia; karar her varlığın kendi grafiğinde<br>
+        Haber Bülteni &mdash; kripto, hisse, emtia &middot; önce psikoloji &middot; ne oldu, neden &middot; Shark değerlendirmesi; hafta sonu haftalık<br>
+        Terapist &middot; 14 altın kural<br>
+        Risk %2 · aynı yön %6 · iki yön %10 · günlük %6 · haftalık %10<br>
         Sepet Stratejisi &middot; Watchlist &amp; Rutin
       </div>
     </div>
@@ -442,7 +449,7 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
         Menüde istek otomatik gitmez; siz GÖNDER'e basınca gider.<br>
         Uzun yanıtı DUR tuşuyla durdurabilirsiniz.<br>
         Web aramasını sadece gerektiğinde açın.<br>
-        Psikolog ve Chart ayrı optimize prompt kullanır.
+        Terapist ve Chart ayrı optimize prompt kullanır.
       </div>
     </div>
     <div class="setblock">
@@ -463,7 +470,7 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
 <div id="jmodal" class="modal" onclick="if(event.target===this)closeModal('jmodal')">
 <div class="modalbox"><div class="mhandle"></div><h3>Yeni İşlem Kaydı</h3><div class="mbody">
   <div class="mfr"><label class="mfl">Tarih</label><input class="mfi" id="jf-date" type="date"></div>
-  <div class="mfr"><label class="mfl">Koin</label><input class="mfi" id="jf-coin" placeholder="BTC..."></div>
+  <div class="mfr"><label class="mfl">Sembol</label><input class="mfi" id="jf-coin" placeholder="BTC, NVDA, XAU..."></div>
   <div class="mfr"><label class="mfl">Yön</label><select class="mfi" id="jf-dir"><option>Long</option><option>Short</option><option>Spot</option></select></div>
   <div class="mfr"><label class="mfl">Giriş</label><input class="mfi" id="jf-entry" placeholder="0.00" inputmode="decimal"></div>
   <div class="mfr"><label class="mfl">Stop</label><input class="mfi" id="jf-stop" placeholder="0.00" inputmode="decimal"></div>
@@ -477,21 +484,36 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
 
 <div id="pmodal" class="modal" onclick="if(event.target===this)closeModal('pmodal')">
 <div class="modalbox"><div class="mhandle"></div><h3>Yeni Pozisyon</h3><div class="mbody">
-  <div class="mfr"><label class="mfl">Koin</label><input class="mfi" id="pf-coin" placeholder="BTC..."></div>
+  <div class="mfr"><label class="mfl">Sembol</label><input class="mfi" id="pf-coin" placeholder="BTC, NVDA, XAU..."></div>
   <div class="mfr"><label class="mfl">Yön</label><select class="mfi" id="pf-dir"><option>Long</option><option>Short</option><option>Spot</option></select></div>
-  <div class="mfr"><label class="mfl">Kaldıraç</label><select class="mfi" id="pf-lev"><option>Spot</option><option>1x</option><option>2x</option><option>3x</option><option>5x</option><option>10x</option></select></div>
+  <div class="mfr"><label class="mfl">Kaldıraç</label><select class="mfi" id="pf-lev"><option>Spot</option><option>1x</option><option>2x</option><option>3x</option><option>5x</option></select></div>
   <div class="mfr"><label class="mfl">Giriş</label><input class="mfi" id="pf-entry" placeholder="0.00" inputmode="decimal"></div>
-  <div class="mfr"><label class="mfl">Stop</label><input class="mfi" id="pf-stop" placeholder="0.00" inputmode="decimal"></div>
-  <div class="mfr"><label class="mfl">TP1</label><input class="mfi" id="pf-tp1" placeholder="0.00" inputmode="decimal"></div>
-  <div class="mfr"><label class="mfl">TP2</label><input class="mfi" id="pf-tp2" placeholder="0.00" inputmode="decimal"></div>
-  <div class="mfr"><label class="mfl">TP3</label><input class="mfi" id="pf-tp3" placeholder="0.00" inputmode="decimal"></div>
-  <div class="mfr"><label class="mfl">Boyut (%)</label><input class="mfi" id="pf-size" placeholder="1-2%"></div>
+  <div class="mfr"><label class="mfl">Yapısal stop</label><input class="mfi" id="pf-stop" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Çıkış alarmı</label><input class="mfi" id="pf-trail" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Koruma emri</label><input class="mfi" id="pf-emir" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Likidasyon</label><input class="mfi" id="pf-liq" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Risk (%)</label><input class="mfi" id="pf-size" placeholder="2" inputmode="decimal"></div>
   <div class="mact"><button class="mbtn cancel" onclick="closeModal('pmodal')">İptal</button><button class="mbtn save" onclick="savePortfolio()">Kaydet</button></div>
 </div></div></div>
 
+<div id="ymodal" class="modal" onclick="if(event.target===this)closeModal('ymodal')">
+<div class="modalbox"><div class="mhandle"></div><h3 id="ym-baslik">Gece Güncellemesi</h3><div class="mbody">
+  <div class="mfr"><label class="mfl">Brick (Renko başlığı)</label><input class="mfi" id="ym-brick" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Son yeşil brick tabanı (short: kırmızı tavanı)</label><input class="mfi" id="ym-taban" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Günlük kapanış</label><input class="mfi" id="ym-kapanis" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Güncel fiyat (ops.)</label><input class="mfi" id="ym-fiyat" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Tik (boşsa girişten)</label><input class="mfi" id="ym-tik" placeholder="0.00" inputmode="decimal"></div>
+  <div class="mfr"><label class="mfl">Yeni kutunun yapısal seviyesi (ops.)</label><input class="mfi" id="ym-koruma" placeholder="0.00"></div>
+  <div class="mfr"><label class="mfl">TP seviyeleri (; ile)</label><input class="mfi" id="ym-tp" placeholder="16.04; 33.23"></div>
+  <div class="mfr"><label class="mfl">Kalan pozisyon (%) — TP / spot azaltma sonrası</label><input class="mfi" id="ym-kalan" placeholder="100"></div>
+  <div class="mfr"><label class="mfl">Borsada</label><select class="mfi" id="ym-borsada"><option value="Doğrulandı">Doğrulandı</option><option value="Doğrulanmadı">Doğrulanmadı</option><option value="Yok">Yok</option><option value="Enstrümanda yok">Enstrümanda yok</option></select></div>
+  <div class="mfr"><label class="mfl">Çıkış alarmı durumu</label><select class="mfi" id="ym-alarm"><option value="Kuruldu">Kuruldu</option><option value="Kurulmadı">Kurulmadı</option></select></div>
+  <div class="mact"><button class="mbtn cancel" onclick="closeModal('ymodal')">İptal</button><button class="mbtn save" onclick="yonetKaydet()">Hesapla ve kaydet</button></div>
+</div></div></div>
+
 <div id="wmodal" class="modal" onclick="if(event.target===this)closeModal('wmodal')">
-<div class="modalbox"><div class="mhandle"></div><h3>Takip Listesi&apos;ne Koin Ekle</h3><div class="mbody">
-  <div class="mfr"><label class="mfl">Koin</label><input class="mfi" id="wf-coin" placeholder="BTC, AVAX..."></div>
+<div class="modalbox"><div class="mhandle"></div><h3>Takip Listesi&apos;ne Sembol Ekle</h3><div class="mbody">
+  <div class="mfr"><label class="mfl">Sembol</label><input class="mfi" id="wf-coin" placeholder="BTC, NVDA, XAU..."></div>
   <div class="mfr"><label class="mfl">Borsa</label><select class="mfi" id="wf-ex"><option>OKX</option><option>Binance</option><option>Bybit</option><option>Coinbase</option></select></div>
   <div class="mfr"><label class="mfl">Yapı</label><select class="mfi" id="wf-struct"><option>Rectangle</option><option>Breakout</option><option>Breakdown</option><option>Accumulation</option><option>Distribution</option><option>Kaos</option><option>Takip</option></select></div>
   <div class="mfr"><label class="mfl">ATR(14)</label><input class="mfi" id="wf-atr" placeholder="0.00" inputmode="decimal"></div>
@@ -510,7 +532,7 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
 
 <div id="docmodal" class="modal" onclick="if(event.target===this)closeModal('docmodal')">
 <div class="modalbox"><div class="mhandle"></div><h3>Bilgi Tabanına Doküman Ekle</h3><div class="mbody">
-  <div class="mfr"><label class="mfl">Başlık</label><input class="mfi" id="doc-title" placeholder="Orn: Yeni Likidite Kurali"></div>
+  <div class="mfr"><label class="mfl">Başlık</label><input class="mfi" id="doc-title" placeholder="Orn: Yeni kural notu"></div>
   <div class="mfr"><label class="mfl">İçerik</label><textarea class="mfi" id="doc-body" placeholder="Kurali veya bilgiyi buraya yazin..."></textarea></div>
   <div class="mact"><button class="mbtn cancel" onclick="closeModal('docmodal')">İptal</button><button class="mbtn save" onclick="saveDoc()">Ekle</button></div>
 </div></div></div>
@@ -617,26 +639,82 @@ var pendingImages = [];
 var MAX_IMAGES = 10;
 
 /* ---------- Efektif system prompt (mod'a gore + kullanici dokumanlari) ---------- */
-var currentMode = 'psi';   // 'psi' (Shark Psikolog) veya 'core' (chart/bulten/genel)
+var currentMode = 'psi';   // 'psi' (Shark Terapist) veya 'core' (chart/bulten/genel)
 var LANG_DIRECTIVE = '\n\n======================================================================\n'+
   '# LANGUAGE DIRECTIVE\n'+
   '======================================================================\n'+
   'The user speaks ENGLISH. Reply ONLY in fluent, natural English.\n'+
-  'All methodology, rules, veto logic, source tags and output format above stay EXACTLY the same;\n'+
+  'All methodology, rules, source tags and output format above stay EXACTLY the same;\n'+
   'only the response language changes. Translate the labels naturally:\n'+
-  '  (OKUNDU) -> (READ)   (TAHMIN) -> (ESTIMATE)   (VERI YOK) -> (NO DATA)\n'+
-  '  SPOT KARARI -> SPOT DECISION      KALDIRAC KARARI -> LEVERAGE DECISION\n'+
+  '  (OKUNDU) -> (READ)   (TAHMIN) -> (ESTIMATE)   (HESAPLANDI) -> (CALCULATED)\n'+
+  '  (VERI YOK) -> (NO DATA)   (OKUNDU - CMC) -> (READ - CMC)   (WEB) -> (WEB)\n'+
+  '  RITIM -> RHYTHM   Buyuk resim -> Big picture   WHALE IZI -> WHALE FOOTPRINT\n'+
+  '  guclu aday -> strong candidate   zayif -> weak   whale printi -> whale print\n'+
+  '  birikim -> accumulation   dagitim -> distribution   DAGITIM IZI -> DISTRIBUTION FOOTPRINT\n'+
+  '  Ana trend -> Main trend   ASAGI -> DOWN   YUKARI -> UP   YATAY -> SIDEWAYS\n'+
+  '  SEVIYELER TABLOSU -> LEVELS TABLE   OKUMA -> READING   NE DEGISIRSE -> WHAT CHANGES IT\n'+
+  '  KARAR -> DECISION   PORTFOY KAPISI -> PORTFOLIO GATE   TERAPIST -> THERAPIST\n'+
+  '  POZISYON -> POSITION   UYARI -> WARNING   TUT -> HOLD   IZLE -> WATCH   CIK -> EXIT\n'+
   '  UYGUN -> SUITABLE  RISKLI -> RISKY  BEKLE -> WAIT  KAPALI -> CLOSED  YOK -> NONE\n'+
-  '  SEVIYELER TABLOSU -> LEVELS TABLE\n'+
-  '  Guncel Fiyat -> Current Price | Giris Zonu -> Entry Zone | Likidite -> Liquidity\n'+
+  '  Kutu hedefi -> Box target   Yapisal stop -> Structural stop   Borsadaki emir -> Exchange order\n'+
+  '  Koruma emri -> Protective order   EMIR YOK -> NO ORDER   Kilitli kar -> Locked profit   Trailing kari -> Trailing profit\n'+
+  '  yon filtresi -> direction filter   yapi / cevre / veri vetosu -> structure / environment / data veto\n'+
+  '  Varlik / TF -> Asset / TF   KRIPTO -> CRYPTO   HISSE -> STOCK   EMTIA -> COMMODITY   Dayanak -> Underlying\n'+
+  '  olcek TAM / YARIM -> scale FULL / HALF   BILANCO KAPISI -> EARNINGS GATE   DEVIR PENCERESI -> ROLL WINDOW\n'+
+  '  BUGUN -> TODAY   PSIKOLOJI SAVASI -> THE PSYCHOLOGY WAR   Kalabalik -> The crowd   Hakim anlati -> Dominant narrative\n'+
+  '  Sikisan taraf -> Trapped side   Bugunun tuzagi -> Today\'s trap   Shark\'in durusu -> Shark\'s stance\n'+
+  '  Gormek istenmeyen taraf -> The side no one wants to see   Long tarafi -> Long side   Short tarafi -> Short side\n'+
+  '  NE OLDU, NEDEN -> WHAT HAPPENED AND WHY   SON DAKIKA -> BREAKING   PANO -> BOARD   TAKVIM -> CALENDAR\n'+
+  '  SHARK DEGERLENDIRMESI -> SHARK ASSESSMENT   TARAYICI -> SCANNER\n'+
+  '  Shark notu -> Shark note   Haftaya -> Next week   Kaynaklar -> Sources   SABAH BULTENI -> MORNING BULLETIN\n'+
+  '  Duygu -> Mood   Etken -> Driver   Kritik an -> Critical moment   Tetikleyen -> Trigger   Tepki -> Reaction   Kanit -> Evidence\n'+
+  '  Kural -> Rule   Hikaye -> Story   Psikolojik risk -> Psychological risk   Kritik gun -> Critical day   (bulletin colour markers stay as written)\n'+
+  '  HAFTALIK BULTEN -> WEEKLY BULLETIN   HAFTANIN OZETI -> THE WEEK IN REVIEW   HAFTAYA HAZIRLIK -> GETTING READY FOR THE WEEK\n'+
   '  Confidence stays: LOW / MEDIUM / HIGH\n'+
-  'Keep technical terms in English (rectangle, breakout, Renko, Heiken Ashi, ATR, R/R).\n'+
+  'Keep technical terms in English (rectangle, breakout, Renko, Heiken Ashi, ATR, T+1, 5/5).\n'+
+  'Internal section headings (ONCELIK HIYERARSISI, VETO FELSEFESI and similar)\n'+
+  'are INSTRUCTIONS to you, never printed in the answer - in any language.\n'+
+  '  POZISYON YONETIMI -> POSITION MANAGEMENT   GECE TABLOSU -> NIGHTLY TABLE\n'+
+  '  BU GECE DIKKAT -> WATCH TONIGHT   KORUMASIZ -> UNPROTECTED   GECIKMIS -> OVERDUE\n'+
+  '  DOGRULANDI -> VERIFIED   DOGRULANMADI -> NOT VERIFIED   Cikis alarmi -> Exit alarm\n'+
+  'The output follows the protocol\'s output template (CIKTI SABLONU) exactly: the same sections, order,\n'+
+  'table rows, bold decision lines and fixed slots; only the words are translated. Template labels:\n'+
+  '  (TAHMİN) -> (ESTIMATE)   (VERİ YOK) -> (NO DATA)   (OKUNDU — genel grafik) -> (READ — general chart)\n'+
+  '  Seviye | Değer | Not -> Level | Value | Note   Kayıt -> Record   Dayanak -> Underlying   GENEL -> GENERAL\n'+
+  '  Büyük resim -> Big picture   Varlık / TF -> Asset / TF   Güncel fiyat -> Current price   Giriş zonu -> Entry zone\n'+
+  '  Çıkış alarmı (T) -> Exit alarm (T)   Koruma emri (E) -> Protective order (E)   Likidasyon -> Liquidation\n'+
+  '  Kutu yüksekliği -> Box height   Kutu hedefi -> Box target   Hacim -> Volume   Bilanço -> Earnings   Devir -> Roll\n'+
+  '  RİTİM -> RHYTHM   OKUMA -> READING   NE DEĞİŞİRSE -> WHAT CHANGES IT   KARAR -> DECISION   UYARI -> WARNING\n'+
+  '  Yukarı: -> Up:   Aşağı: -> Down:   Bant içi: -> In band:   Veri: -> Data:   Pozisyon açılırsa: -> If a position opens:\n'+
+  '  KALDIRAÇ LONG -> LEVERAGE LONG   KALDIRAÇ SHORT -> LEVERAGE SHORT   RİSKLİ -> RISKY\n'+
+  '  Portföy kapısı: açık / KAPALI / KAPALI (kaldıraç) / (VERİ YOK) -> Portfolio gate: open / CLOSED / CLOSED (leverage) / (NO DATA)\n'+
+  '  TERAPİST -> THERAPIST   TERAPİST — KIRMIZI BÖLGE -> THERAPIST — RED ZONE   Temiz. -> Clean.\n'+
+  '  Bu analiz bilgi içindir — bugün işlem önerilmez. -> This analysis is for information — no trade is suggested today.\n'+
+  '  POZİSYON -> POSITION   Giriş -> Entry   Kâr -> Profit   Bugünkü kapanışa göre yeni T -> New T on today\'s close\n'+
+  '  KİLİTLİ KÂR (E\'ye göre) -> LOCKED PROFIT (per E)   Trailing kârı (beklenen) -> Trailing profit (expected)\n'+
+  '  Alarm: kuruldu / kurulmadı -> Alarm: set / not set   Spot azaltma -> Spot reduction   İlk destek -> First support\n'+
+  '  Bu gece dikkat -> Watch tonight   YAPILACAK İŞ -> TO DO   TUT -> HOLD   İZLE -> WATCH   ÇIK -> EXIT   Bayrak -> Flag\n'+
+  '  PORTFÖY SORULARI -> PORTFOLIO QUESTIONS   PORTFÖY -> PORTFOLIO   ne durumda -> status   Tam analiz için -> For a full analysis\n'+
+  '  POZİSYON YÖNETİMİ -> POSITION MANAGEMENT   BU GECE DİKKAT -> WATCH TONIGHT   Sonraki TP -> Next TP   Kapanış -> Close   GG.AA kapanışı -> GG.AA close\n'+
+  '  Kalabalık -> The crowd   Hâkim anlatı -> Dominant narrative   Sıkışan taraf -> Trapped side   Bugünün tuzağı -> Today\'s trap\n'+
+  '  Görmek istenmeyen taraf -> The side no one wants to see   belirgin kanıt yok -> no clear evidence\n'+
+  '  Shark\'ın duruşu -> Shark\'s stance   Ne fiyatlanıyor -> What is priced in   Olay yönetimi -> Event management\n'+
+  '  Açık pozisyonlar ve yaklaşan risk -> Open positions and upcoming risk   tetikleyen -> trigger   tepki -> reaction   kanıt -> evidence\n'+
+  '  Son 12 saatte yeni gelişme yok. -> No new development in the last 12 hours.   TSİ -> Istanbul time   Haftaya -> Next week\n'+
+  '  Duygu yolculuğu -> Emotional journey   Haftanın anlatısı -> The week\'s narrative   Sıkışanlar -> Trapped\n'+
+  '  Haftanın tuzağı -> The week\'s trap   Haftanın dersi ve Shark\'ın duruşu -> The week\'s lesson and Shark\'s stance\n'+
+  '  HAFTANIN HİKÂYESİ -> THE WEEK\'S STORY   HAFTALIK PANO -> WEEKLY BOARD   SHARK HAFTALIK DEĞERLENDİRMESİ -> SHARK WEEKLY ASSESSMENT\n'+
+  '  HAFTAYA BAKIŞ -> LOOK AHEAD   HAFTANIN PSİKOLOJİK RİSKİ -> THE WEEK\'S PSYCHOLOGICAL RISK   HAFTA SONU NE OLDU -> WHAT HAPPENED OVER THE WEEKEND\n'+
+  '  Cuma kapanışı -> Friday close   7 gün -> 7 days   30 gün -> 30 days   HAFTANIN TAKVİMİ -> THE WEEK\'S CALENDAR   SHARK HAFTALIK PLANI -> SHARK WEEKLY PLAN\n'+
+  '  BU HAFTA -> THIS WEEK   HAFTAYA -> THE WEEK AHEAD   Tetikleyebilecek olay -> Possible trigger\n'+
+  '  Neden -> Why   Son dakika -> Breaking   Kaynak -> Source   kapanış -> close   Açık pozisyonlar -> Open positions   Hafta boyu -> All week\n'+
+  'Numbers keep the template format: decimal point, no thousands separator (84180.5), percent sign first (%7.2).\n'+
   'Address the user as "Sir".\n';
 
 function buildSystem(){
-  // Psikolog modunda psikoloji-agirlikli prompt, diger modlarda cekirdek
+  // Terapist modunda terapist protokolu, diger modlarda chart cekirdegi
   var s = (currentMode==='psi') ? PSI_BASE : SYS_BASE;
-  if(LANG==='en') s += LANG_DIRECTIVE;   // MUHURLU cekirdek AYNEN kalir
+  if(LANG==='en') s += LANG_DIRECTIVE;   // cekirdek AYNEN kalir
   // Ek dokumanlar YALNIZCA chart/genel modda eklenir (psikoloji modunda gereksiz)
   if(currentMode !== 'psi' && extraDocs.length){
     s += NL+NL+'======================================================================'+NL;
@@ -701,7 +779,11 @@ function md(t){
   t = t.replace(/\*\*([^*]+)\*\*/g,'<strong class="mdb">$1</strong>');
   t = t.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em class="mdi">$2</em>');
   t = t.replace(/^[-=_]{3,}$/gm,'<hr class="mdhr">');
-  t = t.replace(/^[\-\*\u2022] (.+)$/gm,'<div class="mdli"><span class="mdbul">&bull;</span><span>$1</span></div>');
+  t = t.replace(/^( *)[\-\*\u2022] (.+)$/gm,function(_,ic,g){
+    var k = /^\ud83d\udfe2/.test(g)?' rk-g':/^\ud83d\udd34/.test(g)?' rk-r':/^\ud83d\udfe1/.test(g)?' rk-y':/^\u26aa/.test(g)?' rk-n':'';
+    var alt = ic.length>=2;
+    return '<div class="mdli'+(alt?' mdli2':'')+k+'"><span class="mdbul">'+(alt?'&#8211;':'&bull;')+'</span><span>'+g+'</span></div>';
+  });
   t = t.replace(/^(\d+)\. (.+)$/gm,'<div class="mdli"><span class="mdbul">$1.</span><span>$2</span></div>');
   t = t.replace(/(\ud83d\udfe2[^<\n]*)/g,'<span class="cgreen">$1</span>');
   t = t.replace(/(\ud83d\udfe1[^<\n]*)/g,'<span class="cyellow">$1</span>');
@@ -722,24 +804,28 @@ function md(t){
    DIL SISTEMI (TR / EN) - tek dosya, menuden degistirilebilir
    ===================================================================== */
 var I18N = {
+"Günün piyasa bülteni — kripto, hisse, emtia: önce psikoloji savaşı (Shark Terapist), sonra pano, ne oldu ve neden (son dakika dahil), takvim ve Shark değerlendirmesi. Cumartesi ve Pazar haftalık gelir. Sonra açık pozisyonların ve takip listen için detay isteyebilirsin.": "Today’s market bulletin — crypto, stocks, commodities: first the psychology war (Shark Therapist), then the board, what happened and why (breaking news included), the calendar and the Shark assessment. On Saturday and Sunday it is weekly. Then you can ask for detail on your open positions and watchlist.",
+"Ne oldu, neden": "What happened, why",
+"Shark değerlendirmesi": "Shark assessment",
+"Haber Bülteni — kripto, hisse, emtia · önce psikoloji · ne oldu, neden · Shark değerlendirmesi; hafta sonu haftalık": "News Briefing — crypto, stocks, commodities · psychology first · what happened and why · Shark assessment; weekly at the weekend",
+"Varlık Kartı — kripto, hisse, emtia; karar her varlığın kendi grafiğinde": "Asset Card — crypto, stocks, commodities; the decision on each asset’s own chart",
+"Arama uzun sürdü ve yanıt yarıda kaldı — devam etmesi için \"devam et\" yazın.": "The search took long and the reply stopped midway — type \"continue\" to resume.",
 "Haber Bülteni": "News Briefing",
 "Portföy": "Portfolio",
+  "Spotta short yoktur — short yalnız kaldıraçta (N=2 sabit).": "There is no short in spot — short only with leverage (N=2, fixed).",
 "Takvim": "Calendar",
 "Dokümanlar": "Documents",
 "Ayarlar": "Settings",
-"Grafiği yükle, Shark v5.6.2 ile analiz edeyim. Çizimin varsa aynen onu baz alırım; yoksa kendim tespit ederim.": "Upload your chart and I will analyse it with Shark v5.6.2. If you have drawn your own levels I use them exactly as they are; if not, I identify them myself.",
-"Günün kripto özeti: güncel fiyatlar, önemli haberler ve makro durum. Önce kısa özet gelir, detay isteyebilirsin.": "Today in crypto: current prices, key news and the macro picture. A short brief comes first; you can ask for the detailed version.",
+"Önce genel grafiği yükle (kriptoda CoinMarketCap ya da TradingView — tercihen tüm geçmiş; hisse ve emtiada TradingView’de dayanak), ritmine bakayım; sonra TradingView’de, gireceğin enstrümanın serisinden günlük grafikleri. Kripto, hisse ve emtia aynı sistemle okunur; karar her varlığın kendi grafiğinde. Çizimin varsa aynen onu baz alırım; yoksa kendim tespit ederim.": "First upload the general chart (for crypto CoinMarketCap or TradingView — ideally full history; for stocks and commodities the underlying on TradingView) so I can read its rhythm, then the daily charts on TradingView, from the series of the instrument you will trade. Crypto, stocks and commodities are read with the same system; the decision is made on each asset’s own chart. If you have drawn your own levels I use them exactly as they are; if not, I identify them myself.",
 "Buradayım. Bir işlem öncesi kaygını, bir kaybın ağırlığını, FOMO'yu ya da kararsızlığı konuşabiliriz. Önce dinlerim, sonra birlikte doğru yöne bakarız.": "I am here. We can talk through pre-trade anxiety, the weight of a loss, FOMO or hesitation. I listen first, then we look at the right direction together.",
-"13 adım protokol": "13-step protocol",
+"Kripto · Hisse · Emtia": "Crypto · Stocks · Commodities",
 "Spot + Kaldıraç ayrı": "Spot + Leverage separate",
 "Seviyeler tablosu": "Levels table",
-"Güncel fiyat": "Live prices",
-"Haber süzgeci": "News filter",
-"Makro + VETO D": "Macro + VETO D",
+"Psikoloji savaşı": "The psychology war",
 "Önce dinle": "Listen first",
 "Kırmızı bölge": "Red zone",
 "Reset protokolü": "Reset protocol",
-"Makro pusula kalibre ediliyor...": "Calibrating macro compass...",
+"Varlık kartı hazırlanıyor...": "Preparing the asset card...",
 "Veto motoru yükleniyor...": "Loading veto engine...",
 "Chart analiz protokolü hazırlanıyor...": "Preparing chart analysis protocol...",
 "Web arama bağlantısı açılıyor...": "Opening web search link...",
@@ -784,6 +870,63 @@ var I18N = {
 "Giriş": "Entry",
 "Giriş:": "Entry:",
 "Boyut (%)": "Size (%)",
+"Yeni kutunun yapısal seviyesi (ops.)": "New box structural level (opt.)",
+"TP seviyeleri (; ile)": "TP levels (use ;)",
+"Kalan pozisyon (%) — TP / spot azaltma sonrası": "Remaining position (%) — after TP / spot reduction",
+"Enstrümanda yok": "Not available",
+"EMİR YOK (enstrüman)": "NO ORDER (instrument)",
+"Sonraki TP": "Next TP",
+"kalan": "remaining",
+"Koruma emri": "Protective order",
+"Çıkış — çıkış alarmı, koruma emri, planlı TP": "Exit — exit alarm, protective order, planned TP",
+"Sembol": "Symbol",
+"Gece Güncellemesi": "Nightly Update",
+"Brick (Renko başlığı)": "Brick (Renko header)",
+"Son yeşil brick tabanı (short: kırmızı tavanı)": "Last green brick base (short: red top)",
+"Günlük kapanış": "Daily close",
+"Güncel fiyat (ops.)": "Current price (opt.)",
+"Tik (boşsa girişten)": "Tick (blank: from entry)",
+"Borsada": "On exchange",
+"Doğrulandı": "Verified",
+"Doğrulanmadı": "Not verified",
+"Yok": "None",
+"Çıkış alarmı durumu": "Exit alarm status",
+"Kuruldu": "Set",
+"Kurulmadı": "Not set",
+"Hesapla ve kaydet": "Calculate and save",
+"Gece güncelle": "Nightly update",
+"Gece tablosunu kopyala": "Copy nightly table",
+"Kopyalandı — sohbete yapıştırın.": "Copied — paste it into the chat.",
+"Kopyalayın:": "Copy this:",
+"Brick, taban ve kapanış gerekli — Renko başlığından okuyun. Veri yoksa kaydetmeyin; dünkü emir korunur.": "Brick, base and close are required — read them from the Renko header. If there is no data, do not save; yesterday's order stays.",
+"ÇIK geri alınmaz — pozisyonu ilk fırsatta kapatın.": "EXIT cannot be undone — close the position at the first opportunity.",
+"KORUMASIZ": "UNPROTECTED",
+"Korumasız": "Unprotected",
+"GECİKMİŞ": "OVERDUE",
+"ÇIK VERİLDİ": "EXIT GIVEN",
+"gün": "days",
+"Bugün güncellenmedi": "Not updated today",
+"portföy kapısı KAPALI": "portfolio gate CLOSED",
+"Bu gece": "Tonight",
+"kapanış": "close",
+"çıkış alarmı": "exit alarm",
+"emir": "order",
+"Pozisyon Yönetimi — gece tablosu, bayraklar": "Position Management — nightly table, flags",
+"Büyük Resim — Ritim ve Whale İzleri": "Big Picture — Rhythm and Whale Footprints",
+"Yapısal stop": "Structural stop",
+"Çıkış alarmı": "Exit alarm",
+"Likidasyon": "Liquidation",
+"Risk (%)": "Risk (%)",
+"Kilitli kâr": "Locked profit",
+"Kilitli": "Locked",
+"Risk taşıyor": "At risk",
+"Emir güncelle": "Update order", "Yedek": "Backup", "Günlük, portföy, izleme listesi ve takvim bu cihazda saklanır; tarayıcı verisi silinirse kaybolur. Yedeği kopyalayıp güvenli bir yere yapıştırın; geri yüklemek için aynı metni yapıştırın. API anahtarı yedeğe girmez.": "Journal, portfolio, watchlist and calendar are stored on this device; they are lost if browser data is cleared. Copy the backup and paste it somewhere safe; paste the same text to restore. The API key is not part of the backup.", "Yedeği kopyala": "Copy backup", "Yedekten yükle": "Restore from backup", "Yedek panoya kopyalandı. Güvenli bir yere yapıştırın.": "Backup copied to the clipboard. Paste it somewhere safe.", "Yedeği kopyalayın:": "Copy the backup:", "Yedek metnini yapıştırın:": "Paste the backup text:", "Yedek okunamadı.": "The backup could not be read.", "Bu bir Pure Shark yedeği değil.": "This is not a Pure Shark backup.", "Mevcut günlük, portföy, izleme listesi ve takvim yedekle DEĞİŞTİRİLECEK. Devam edilsin mi?": "Your current journal, portfolio, watchlist and calendar will be REPLACED by the backup. Continue?", "Koruma emri likidasyonun ötesinde değil: emir işlevsiz — kaldıracı düşür.": "The protective order is not inside the liquidation price: it cannot work — lower the leverage.",
+"Yeni çıkış alarmı:": "New exit alarm:",
+"Yeni koruma emri:": "New protective order:",
+"Çıkış alarmı ve koruma emri asla aşağı inmez — bu değer geri alınamaz.": "The exit alarm and the protective order never move down — this value cannot be undone.",
+"Aynı yön risk": "Same-direction risk",
+"Tavan aşıldı": "Cap exceeded",
+"İki yön toplam": "Both directions total",
 "Borsa": "Exchange",
 "Kural Uyuldu?": "Rule followed?",
 "Kural Uyum": "Rule compliance",
@@ -795,7 +938,7 @@ var I18N = {
 "Yeni İşlem Kaydı": "New Trade Entry",
 "Anthropic API Anahtarı": "Anthropic API Key",
 "Bilgi Tabanına Doküman Ekle": "Add Document to Knowledge Base",
-"Takip Listesi'ne Koin Ekle": "Add Coin to Watchlist",
+"Takip Listesi'ne Sembol Ekle": "Add Symbol to Watchlist",
 "Gömülü Sistem": "Embedded System",
 "API Kredisi İpuçları": "API Credit Tips",
 "Ana Ekrana Ekle": "Add to Home Screen",
@@ -811,15 +954,15 @@ var I18N = {
 "Kaos": "Chaos",
 "Accumulation": "Accumulation",
 "Distribution": "Distribution",
-"Shark Psikolog (kitaptan tam psikoloji)": "Shark Psychologist (full psychology from the book)",
-"Grafik Analizi v5.6.2 (mühürlü çekirdek)": "Chart Analysis v5.6.2 (sealed core)",
-"Davranış & Psikoloji (14 altın kural)": "Behaviour & Psychology (14 golden rules)",
-"Risk Yönetimi (3 kural)": "Risk Management (3 rules)",
+"Shark Terapist (kitaptan tam terapist protokolü)": "Shark Therapist (full therapist protocol from the book)",
+"Grafik Analizi": "Chart Analysis",
+"Terapist · 14 altın kural": "Therapist · 14 golden rules",
+"Risk %2 · aynı yön %6 · iki yön %10 · günlük %6 · haftalık %10": "Risk 2% · same direction 6% · both directions 10% · daily 6% · weekly 10%",
 "Sepet Stratejisi · Watchlist & Rutin": "Basket Strategy · Watchlist & Routine",
 "Menüde istek otomatik gitmez; siz GÖNDER'e basınca gider.": "Nothing is sent automatically from the menu; the request goes when you press SEND.",
 "Uzun yanıtı DUR tuşuyla durdurabilirsiniz.": "You can stop a long answer with the STOP button.",
 "Web aramasını sadece gerektiğinde açın.": "Turn web search on only when you need it.",
-"Psikolog ve Chart ayrı optimize prompt kullanır.": "Therapist and Chart use separately optimised prompts.",
+"Terapist ve Chart ayrı optimize prompt kullanır.": "Therapist and Chart use separately optimised prompts.",
 "Chrome: menü → Ana ekrana ekle": "Chrome: menu → Add to Home screen",
 "Samsung Internet: menü → Sayfa ekle": "Samsung Internet: menu → Add page",
 "Firefox: menü → Yükle": "Firefox: menu → Install",
@@ -831,10 +974,9 @@ var I18N = {
 "Gömülü Çekirdek Dokümanlar (değiştirilemez)": "Embedded Core Documents (read-only)",
 "Henüz işlem kaydı yok.": "No trade entries yet.",
 "Henüz ek doküman yok. Yeni bilgi/kural eklemek için butonu kullan.": "No extra documents yet. Use the button to add new knowledge or rules.",
-"Takip listesi boş. Koin ekleyin.": "Watchlist is empty. Add a coin.",
+"Takip listesi boş. Sembol ekleyin.": "Watchlist is empty. Add a symbol.",
 "Açık pozisyon yok.": "No open positions.",
 "Dil / Language": "Dil / Language",
-"Makro Pusula — BTC.D/NDX/DXY/TOTAL3": "Macro Compass — BTC.D/NDX/DXY/TOTAL3",
 "Simple · Measured · Ruthless": "Simple · Measured · Ruthless",
 "Simple · Measured": "Simple · Measured",
 "AGENT": "AGENT",
@@ -859,26 +1001,23 @@ var I18N = {
 "grafik": "charts",
 "+ Ekle": "+ Add",
 "+ Etkinlik": "+ Event",
-"+ Koin": "+ Coin",
+"+ Sembol": "+ Symbol",
 "Geçmiş": "Past",
-"Orn: Yeni Likidite Kurali": "e.g. New Liquidity Rule",
-"Örn: Yeni Likidite Kuralı": "e.g. New Liquidity Rule",
-"Buraya ekledigin dokumanlar Shark'in sistem bilgisine dahil edilir. Gömülü çekirdek (v5.6.2, psikoloji, risk, sepet) her zaman aktiftir; buradakiler onun uzerine eklenir.": "Documents you add here become part of Shark's system knowledge. The embedded core (v5.6.2, psychology, risk, basket) is always active; these are layered on top of it.",
-"Makro Pusula · Grafik Analizi v5.6.2 · Davranış & Psikoloji · Risk Yönetimi (3 kural) · Takip Listesi & Rutin": "Macro Compass · Chart Analysis v5.6.2 · Behaviour & Psychology · Risk Management (3 rules) · Watchlist & Routine",
+"Orn: Yeni kural notu": "e.g. New rule note",
+"Örn: Yeni kural notu": "e.g. New rule note",
+"Buraya ekledigin dokumanlar Shark'in sistem bilgisine dahil edilir. Gömülü çekirdek (chart protokolü + terapist) her zaman aktiftir; buradakiler onun uzerine eklenir.": "Documents you add here become part of Shark's system knowledge. The embedded core (chart protocol + therapist) is always active; these are layered on top of it.",
+"Büyük Resim · Varlık Kartı · Grafik Analizi · Terapist · Risk %2/%6/%10 · Takip Listesi & Rutin": "Big Picture · Asset Card · Chart Analysis · Therapist · Risk 2%/6%/10% · Watchlist & Routine",
 "Etkinlik yok.": "No events.",
 "Doküman": "Document",
 "Yaklaşan": "Upcoming",
-"+ Koin Ekle": "+ Add Coin",
+"+ Sembol Ekle": "+ Add Symbol",
 "+ Dokuman Ekle": "+ Add Document",
 "+ Etkinlik Ekle": "+ Add Event",
 "+ Islem Ekle": "+ Add Trade",
 "+ Pozisyon Ekle": "+ Add Position",
 "Gomulu Shark Sistemi": "Embedded Shark System",
-"Gomulu cekirdek (v5.6.2, psikoloji, risk, sepet) her zaman aktiftir; buradakiler onun uzerine eklenir.": "The embedded core (v5.6.2, psychology, risk, basket) is always active; these are layered on top of it.",
-"Gömülü çekirdek (v5.6.2, psikoloji, risk, sepet) her zaman aktiftir; buradakiler onun uzerine eklenir.": "The embedded core (v5.6.2, psychology, risk, basket) is always active; these are layered on top of it.",
-"Makro Pusula · Chart Analiz v5.6.2 · Davranis & Psikoloji · Risk Yönetimi (3 kural) · Sepet Stratejisi · Watchlist & Rutin": "Macro Compass · Chart Analysis v5.6.2 · Behaviour & Psychology · Risk Management (3 rules) · Basket Strategy · Watchlist & Routine",
-"Makro Pusula — BTC.D / NDX / DXY / TOTAL3 (her analizde)": "Macro Compass — BTC.D / NDX / DXY / TOTAL3 (in every analysis)",
-"Onerilen: 1D Mum + Renko + Heiken Ashi + Makro (BTC.D/NDX/DXY)": "Recommended: 1D Candles + Renko + Heiken Ashi + Macro (BTC.D/NDX/DXY)",
+"Gomulu cekirdek (chart protokolu + terapist) her zaman aktiftir; buradakiler onun uzerine eklenir.": "The embedded core (chart protocol + therapist) is always active; these are layered on top of it.",
+"Gömülü çekirdek (chart protokolü + terapist) her zaman aktiftir; buradakiler onun uzerine eklenir.": "The embedded core (chart protocol + therapist) is always active; these are layered on top of it.",
 "Portfoy — Acik Pozisyonlar": "Portfolio — Open Positions",
 "Portföy — Açık Pozisyonlar": "Portfolio — Open Positions",
 "Shark Bilgi Tabanına Doküman Ekle": "Add Document to Shark Knowledge Base",
@@ -886,12 +1025,12 @@ var I18N = {
 "Önemli seviyeler...": "Key levels...",
 "console.anthropic.com adresinden alabilirsiniz.": "You can get one from console.anthropic.com.",
 "Web araması (normal sohbette). Kapalı tutmak API kredisi tasarrufu sağlar. Haber Bülteni zaten otomatik arar.": "Web search (in normal chat). Keeping it off saves API credit. The Daily Briefing searches automatically anyway.",
-"Shark Psikolog — trading psikolojisi, dersler, reset protokolü (kitaptan)": "Shark Psychologist — trading psychology, lessons, reset protocol (from the book)",
+"Shark Terapist — trading psikolojisi, dersler, reset protokolü (kitaptan)": "Shark Therapist — trading psychology, lessons, reset protocol (from the book)",
 "Ek dokümanlarınızı Dokümanlar bölümünden ekleyebilirsiniz.": "You can add your own documents from the Documents section.",
 "Menüye tıkladığınızda istek otomatik gitmez; mesaj hazırlanır, siz GÖNDER'e basınca gider.": "Clicking a menu item does not send anything automatically; the message is prepared and goes when you press SEND.",
 "Uzun bir yanıt gereksizse GÖNDER yerine beliren DUR tuşuyla durdurabilirsiniz.": "If a long answer is unnecessary, stop it with the STOP button that replaces SEND.",
 "Web aramasını sadece gerektiğinde açın; Haber Bülteni zaten otomatik arar.": "Turn web search on only when needed; the Daily Briefing searches automatically.",
-"Psikolog ve Chart modları ayrı optimize promptlar kullanır, boşa token yakılmaz.": "Therapist and Chart modes use separately optimised prompts, so no tokens are wasted.",
+"Terapist ve Chart modları ayrı optimize promptlar kullanır, boşa token yakılmaz.": "Therapist and Chart modes use separately optimised prompts, so no tokens are wasted.",
 "Grafik Analizi Nasıl Yapılır": "How Chart Analysis Works",
 "Analiz sonunda temiz bir seviyeler tablosu verilir (rectangle, stop, TP, giriş zonu).": "A clean levels table is given at the end (rectangle, stop, TP, entry zone).",
 "Terapist": "Therapist",
@@ -899,10 +1038,9 @@ var I18N = {
 "Takip Listesi": "Watchlist",
 "Günlük — İşlem Defteri": "Journal — Trade Log",
 "Dokümanlar — Shark Bilgi Tabanı": "Documents — Shark Knowledge Base",
-"Takip Listesi — Koin Takibi": "Watchlist — Coin Tracking",
-"Koin": "Coin",
-"Koin adı gerekli.": "Coin name is required.",
-"Grafik Analizi Protokolü v5.6.2 (mühürlü çekirdek)": "Chart Analysis Protocol v5.6.2 (sealed core)",
+"Takip Listesi — Sembol Takibi": "Watchlist — Symbol Tracking",
+"Sembol gerekli.": "Symbol is required.",
+"Grafik Analizi Protokolü": "Chart Analysis Protocol",
 "Güncelle": "Update",
 "Aranıyor...": "Searching...",
 "Takvim güncelleniyor...": "Updating calendar...",
@@ -911,7 +1049,7 @@ var I18N = {
 "Takvim güncellenemedi, tekrar deneyin.": "Could not update the calendar, please try again.",
 "Bu bir <b>tanıtım sürümüdür</b>. Cevaplar önceden hazırlanmış örneklerdir; gerçek analiz yapılmaz ve strateji bu dosyada yer almaz. Yazıp gönderin, nasıl çalıştığını görün.": "This is a <b>demo version</b>. The answers are pre-written examples; no real analysis is performed and the strategy is not contained in this file. Type something and send it to see how it works.",
 "Tanıtım Sürümü": "Demo Version",
-"Bu sürümde API anahtarı gerekmez. Cevaplar örnektir, gerçek analiz yapılmaz. Mühürlü Shark protokolü bu dosyada bulunmaz.": "No API key is needed in this version. The answers are examples, no real analysis is performed. The sealed Shark protocol is not contained in this file.",
+"Bu sürümde API anahtarı gerekmez. Cevaplar örnektir, gerçek analiz yapılmaz. Shark protokolü bu dosyada bulunmaz.": "No API key is needed in this version. The answers are examples, no real analysis is performed. The Shark protocol is not contained in this file.",
 "Yanıt geliyor — önce DUR tuşuna basın": "Response streaming — press STOP first",
 "⚠ Yanıt uzunluk sınırında kesildi. Seviyeler tablosu eksik olabilir — \"devam et\" yazın.": "⚠ Response was cut off at the length limit. The levels table may be incomplete — type \"continue\".",
 "Yanıt kesildi — eksik olabilir": "Response cut off — may be incomplete",
@@ -1004,14 +1142,49 @@ var NAV = [
 ];
 
 var PROMPTS = {
-  chart: 'demo',
-  pro: 'demo',
-  proDetay: 'demo'
+  chart: 'Sana grafik gonderecegim. Once varlik sinifini (kripto, hisse, emtia) islem serisinden tani ve kartini uygula; karar varligin kendi grafiginde verilir. Genel grafik (kriptoda CoinMarketCap ya da TradingView; hisse ve emtiada TradingView dayanak) gelirse RITIM bolumunu ac: araligi yaz, dongu, konum, whale izleri, sessizlik ve gorusun (iki puan: birikim ve dagitim) - veto degil. Islem grafiklerinde (TradingView, girecegim enstrumanin serisi): uzerinde benim cizdigim rectangle/cizgiler varsa AYNEN baz al (genisletme, yeniden cizme); yoksa kendi seviyelerini tespit et. Islem grafigindeki fiyat gecerlidir, webden fiyat cekme; genel grafikten kutu, giris ve stop okuma (cizili ana direncler yalniz TP adayi). Shark protokolunu uygula; rapor protokoldeki CIKTI SABLONU\'nun aynisi: RITIM, seviyeler tablosu, OKUMA, ne degisirse (iki yon: yukari ve asagi kirilim), KARAR (SPOT, KALDIRAC LONG, KALDIRAC SHORT, portfoy kapisi), TERAPIST; gondermeden once GONDERIM ONCESI KONTROL. Grafigi atac ile yukleyecegim.',
+  pro: 'Gunluk bulteni ver - protokoldeki GUNLUK BULTEN FORMATI, sade ve maddeli: BUGUN, 1 PSIKOLOJI SAVASI - SHARK TERAPIST, 2 PANO, 3 NE OLDU NEDEN (son dakika bolumun sonunda), 4 TAKVIM, 5 SHARK DEGERLENDIRMESI, Kaynaklar. Bulten uc piyasayi kapsar: kripto, hisse ve endeksler, emtia. Ilk is kalabaligin psikolojisi (gormek istenmeyen taraf dahil), sonra pano, sonra ne oldu ve neden. Degerlendirmede long tarafi ve short tarafi her gun ayri madde; kurulum yoksa yok yazilir. Bicim protokoldeki CIKTI SABLONU (Sablon 7, sade): madde - ile ve tek satir; alt madde yalniz sablondaki yerlerde (Neden, Tepki, Shark notu); kaynak adi ve tarih metnin icinde degil, sondaki Kaynaklar listesinde; her kural bir kez; renk isaretleri (🟢 🔴 🟡 ⚪) yalniz sablondaki yerlerde, psikoloji satirlari renksiz; psikoloji 8 madde, pano 8 satir, degerlendirme 4 madde; gormek istenmeyen taraf yonu ve kanitiyla, kanit yoksa belirgin kanit yok yazilir; sayilar binlik ayiricisiz. En fazla 10 arama: (1) psikoloji: kripto Fear & Greed (alternative.me), son 24 saatin kripto tasfiyeleri (CoinDesk, The Block), VIX (Trading Economics), AAII haftalik anketi, (2) uc piyasada son 24-48 saatin ana hikayesi ve nedeni, en guvenilir kaynaktan (CoinDesk, The Block, Trading Economics, Newsquawk), (3) son 12 saatin onemli gelismeleri, (4) pano: BTC ve ETH (CoinPaprika; yedek Trading Economics), S&P 500 ve Nasdaq Bilesik (son ABD seansi kapanisi), Nikkei 225 ve Hang Seng (son Asya seansi kapanisi), altin ve Brent - endeksler ve emtia Trading Economics (S&P 500 ve Nasdaq Bilesik icin yedek sirasi: Anadolu Ajansi Ingilizce ABD borsa kapanis haberi, sonra Newsquawk US Market Wrap ve FRED resmi kapanis serisi; altin ve Brent icin yedek Newsquawk US Market Wrap; VERI YOK yalniz uc kaynak da tutmazsa; yedekten gelen satirda kaynagin adi); fiyat, gunluk yuzde ve saat ya da kapanis tarihi, 8 satir, altinda tek kaynak satiri, (5) onumuzdeki 48 saatin takvimi: ABD, Avrupa ve Asya verileri (Cin ve Japonya dahil), Fed, ECB ve BoJ, bilancolar, EIA, OPEC+, devir penceresi, kripto unlock. Yon webden alinmaz, bultende yazilmaz: her varligin yonu kendi grafiginden okunur. Fiyatlar WEB etiketli ve bilgi icindir; seviye, giris, stop ve hedef yazilmaz.',
+  proHafta: 'Haftalik bulteni ver - protokoldeki HAFTA SONU BULTENI, tamamen maddeli: Cumartesi HAFTANIN OZETI, Pazar HAFTAYA HAZIRLIK; ikisi de psikolojiyle acilir (gormek istenmeyen taraf dahil); degerlendirme ve plan long ve short tarafi ayri. Bulten uc piyasayi kapsar: kripto, hisse ve endeksler, emtia. Bicim protokoldeki CIKTI SABLONU (sade; Cumartesi Sablon 8: psikoloji 8 madde, pano 6 satir, degerlendirme 4 madde; Pazar Sablon 9: psikoloji 6 madde, pano 6 satir, plan 5 madde); pano 2. bolum; madde - ile ve tek satir, alt madde yalniz sablondaki yerlerde; kaynak adi ve tarih metnin icinde degil, sondaki Kaynaklar listesinde; her kural bir kez; renk isaretleri (🟢 🔴 🟡 ⚪) yalniz sablondaki yerlerde, psikoloji satirlari renksiz; sayilar binlik ayiricisiz. En fazla 10 arama: (1) psikoloji: kripto Fear & Greed (alternative.me, son 8 gun), haftanin kripto tasfiyeleri, VIX, AAII haftalik anketi, (2) haftanin ana hikayesi ve nedeni, uc piyasada, en guvenilir kaynaktan; Pazar hafta sonu ne oldu, (3) haftalik pano: BTC ve ETH (CoinPaprika), S&P 500, Nasdaq Bilesik, altin ve Brent (Trading Economics; Cuma kapanisi; S&P 500 ve Nasdaq Bilesik icin yedek Anadolu Ajansi, Newsquawk ve FRED) - haftalik ve aylik yuzde, (4) gelecek haftanin takvimi: ABD, Avrupa ve Asya verileri (Cin ve Japonya dahil), Fed, ECB ve BoJ, bilancolar, EIA, OPEC+, devir penceresi, kripto unlock. Yon webden alinmaz, bultende yazilmaz: her varligin yonu kendi grafiginden okunur. Fiyatlar WEB etiketli ve bilgi icindir; seviye, giris, stop ve hedef yazilmaz.',
+  proDetay: 'Simdi DETAY ver - GUNLUK BULTEN FORMATI kurallari, tamamen maddeli: (1) NE OLDU, NEDEN bolumunu derinlestir: kim ne dedi, piyasa nasil tepki verdi, uzmanlar ne diyor, (2) acik pozisyonlarim ve takip listem, varlik basina tek madde: o varliga dair haber, bilanco, devir, unlock ya da olay ve acik kanal; liste verilmediyse bu bolum yazilmaz, varlik adi uydurulmaz, (3) haftanin kalan olaylari gun gun (TSI). En fazla 10 arama. Fiyatlar WEB etiketli ve bilgi icindir; seviye, giris, stop ve hedef yazilmaz.'
 };
 
 
-var PROMPTS_EN = { chart:'demo', pro:'demo', proDetay:'demo' };
+var PROMPTS_EN = { chart:'demo', pro:'demo', proHafta:'demo', proDetay:'demo' };
 function P(key){ return (LANG==='en' && PROMPTS_EN[key]) ? PROMPTS_EN[key] : PROMPTS[key]; }
+
+/* Bulten istemi: hafta ici gunluk, Cumartesi ve Pazar haftalik. Istemin sonuna tarih ve
+   uygulamadaki acik pozisyonlar (detayda takip listesi de) eklenir; seviye eklenmez. */
+var GUN_TR = ['Pazar','Pazartesi','Sali','Carsamba','Persembe','Cuma','Cumartesi'];
+var GUN_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function _iki(n){ return (n < 10 ? '0' : '') + n; }
+function bultenTarih(d){
+  d = d || new Date();
+  var en = (LANG === 'en');
+  return (en ? ' Today: ' : ' Bugun: ') + _iki(d.getDate()) + '.' + _iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' +
+         (en ? GUN_EN : GUN_TR)[d.getDay()] + (en ? ', time ' : ', saat ') + _iki(d.getHours()) + ':' + _iki(d.getMinutes()) + '.';
+}
+function bultenListe(takipDe){
+  var en = (LANG === 'en'), s = '', a = [], w = [], i;
+  for(i = 0; i < pdata.length; i++){
+    var p = pdata[i];
+    if(p && p.coin && (p.status === 'Aktif' || String(p.status || '').indexOf('TP') === 0))
+      a.push(String(p.coin).toUpperCase() + ' (' + [p.dir, p.lev].filter(function(x){ return !!x; }).join(', ') + ')');
+  }
+  if(a.length) s += (en ? ' My open positions: ' : ' Acik pozisyonlarim: ') + a.join(', ') + '.';
+  if(takipDe){
+    for(i = 0; i < wdata.length; i++){
+      var c = wdata[i];
+      if(c && c.coin) w.push(String(c.coin).toUpperCase() + (c.struct ? ' (' + c.struct + ')' : ''));
+    }
+    if(w.length) s += (en ? ' My watchlist: ' : ' Takip listem: ') + w.join(', ') + '.';
+  }
+  return s;
+}
+function bultenIstemi(d){
+  d = d || new Date();
+  var haftaSonu = (d.getDay() === 6 || d.getDay() === 0);
+  return P(haftaSonu ? 'proHafta' : 'pro') + bultenTarih(d) + bultenListe(false);
+}
 
 var currentK='chat';
 
@@ -1090,7 +1263,7 @@ function go(k){
         setStatus(T('Mesaj hazır — göndermek için GÖNDER\'e basın'),'var(--yellow)');
       }
       else if(item.prompt && PROMPTS[item.prompt] && inp){
-        inp.value=P(item.prompt);
+        inp.value = (item.prompt === 'pro') ? bultenIstemi() : P(item.prompt);
         inp.style.height='auto'; inp.style.height=Math.min(inp.scrollHeight,130)+'px';
         setTimeout(function(){ inp.focus(); },120);
         setStatus(T('Mesaj hazır — göndermek için GÖNDER\'e basın'),'var(--yellow)');
@@ -1124,14 +1297,14 @@ function welcomeFor(key){
     chart: {
       icon:'\ud83d\udcca',
       title:'Grafik Analizi',
-      sub:'Grafiği yükle, Shark v5.6.2 ile analiz edeyim. Çizimin varsa aynen onu baz alırım; yoksa kendim tespit ederim.',
-      chips:['13 adım protokol','Spot + Kaldıraç ayrı','Seviyeler tablosu']
+      sub:'Önce genel grafiği yükle (kriptoda CoinMarketCap ya da TradingView — tercihen tüm geçmiş; hisse ve emtiada TradingView’de dayanak), ritmine bakayım; sonra TradingView’de, gireceğin enstrümanın serisinden günlük grafikleri. Kripto, hisse ve emtia aynı sistemle okunur; karar her varlığın kendi grafiğinde. Çizimin varsa aynen onu baz alırım; yoksa kendim tespit ederim.',
+      chips:['Kripto · Hisse · Emtia','Spot + Kaldıraç ayrı','Seviyeler tablosu']
     },
     pro: {
       icon:'\ud83c\udf05',
       title:'Haber Bülteni',
-      sub:'Günün kripto özeti: güncel fiyatlar, önemli haberler ve makro durum. Önce kısa özet gelir, detay isteyebilirsin.',
-      chips:['Güncel fiyat','Haber süzgeci','Makro + VETO D']
+      sub:'Günün piyasa bülteni — kripto, hisse, emtia: önce psikoloji savaşı (Shark Terapist), sonra pano, ne oldu ve neden (son dakika dahil), takvim ve Shark değerlendirmesi. Cumartesi ve Pazar haftalık gelir. Sonra açık pozisyonların ve takip listen için detay isteyebilirsin.',
+      chips:['Psikoloji savaşı','Ne oldu, neden','Shark değerlendirmesi']
     },
     psi: {
       icon:'<img class=\"ic-brain\" src=\"data:image/png;base64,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\">',
@@ -1185,7 +1358,7 @@ function requestDetay(){
   for(var i=0;i<btns.length;i++) btns[i].remove();
   detayMode=true;
   var inp=document.getElementById('chatinput');
-  inp.value=P('proDetay');
+  inp.value=P('proDetay') + bultenTarih() + bultenListe(true);
   sendMessage();
   setTimeout(function(){ detayMode=false; },500);
 }
@@ -1197,9 +1370,13 @@ function requestDetay(){
    DOGRU BEYIN secilir. Ek API cagrisi yapilmaz, ek maliyet yoktur.
    Konusma havuzu DEGISMEZ - kullanici bulundugu sohbette kalir,
    sadece o mesaj icin dogru sistem promptu kullanilir.
-   Muhurlu cekirdege dokunulmaz.
+   cekirdege dokunulmaz.
    ===================================================================== */
 
+
+/* Kriz (SINIR): trading'in otesinde sikinti. Grafik ekli olsa da, hangi ekranda olunursa olunsun
+   Terapist'e gider; terapist protokolunun SINIR kurali uygulanir (analiz yazilmaz). */
+var RE_KRIZ = new RegExp('[iıİ]nt[iıİ]har|kend[iıİ]m[iıİ]\\s+[oö]ld[uü]r|kend[iıİ]me\\s+zarar|ya[sş]amak\\s+[iıİ][sş]tem[iıİ]y[oö]r|[oö]lmek\\s+[iıİ][sş]t[iıİ]y[oö]r|[uü]m[uü]d[uü]m\\s+kalmad[iıİ]|hayat[iıİ]ma\\s+[sş][oö]n|[cç]an[iıİ]ma\\s+k[iıİ]y|ya[sş]aman[iıİ]n\\s+anlam[iıİ]|suicid|kill\\s+myself|end\\s+my\\s+life|self.?harm|hurt\\s+myself|(don.?t|do\\s+not)\\s+want\\s+to\\s+live|want\\s+to\\s+die|no\\s+reason\\s+to\\s+live', 'i');
 
 /* Kirmizi bolge ifadeleri: icinde teknik kelime gecse bile Terapist'e gider.
    Bunlar Pure Shark'in kirmizi bolge listesinden alinmistir. */
@@ -1234,11 +1411,10 @@ var RE_PSI = new RegExp(
 var RE_HABER = new RegExp(
   'bulten|bülten|brifing|piyasa (ozeti|özeti|nasil|nasıl|durumu)|'+
   'bugun (ne|piyasa|kripto)|bugün (ne|piyasa|kripto)|'+
-  'haber|gundem|gündem|son durum|makro|'+
-  'btc.d|dominans|nasdaq|dxy|total3|fear.?(and|&)?.?greed|'+
+  'haber|gundem|gündem|son durum|'+
   'faiz|fed|cpi|pce|enflasyon|fomc|'+
   'briefing|market (update|summary|today)|whats happening|what.s happening|'+
-  'news|macro|rate decision|inflation',
+  'news|rate decision|inflation',
   'i');
 
 /* Grafik/analiz sinyalleri -> chart beyni */
@@ -1267,6 +1443,9 @@ var RE_CHART_GUCLU = new RegExp(
 function modTespit(metin, gorselVar, ekran){
   var t = metin || '';
 
+  // 0) Kriz (SINIR) her kosulda Terapist'e gider
+  if(RE_KRIZ.test(t)) return 'psi';
+
   // 1) Kirmizi bolge her kosulda Terapist'e gider
   if(RE_PSI_GUCLU.test(t)) return 'psi';
 
@@ -1290,7 +1469,7 @@ function modTespit(metin, gorselVar, ekran){
 function aramaGerekli(metin, gorselVar, mevcutEkran){
   if(gorselVar) return false;                  // grafik varken ASLA disaridan fiyat cekme
   if(mevcutEkran === 'chart') return false;    // chart ekraninda arama kapali
-  if(mevcutEkran === 'pro') return true;       // bulten ekraninda hep acik
+  if(mevcutEkran === 'pro') return {max_uses:10};   // bulten ekraninda hep acik, en fazla 10 arama
   if(RE_HABER.test(metin || '')) return true;  // guncel bilgi isteniyorsa ac
   return cfg.websearch;                        // kalanlar kullanici ayarina gore
 }
@@ -1318,7 +1497,7 @@ function sendMessage(){
   for(var k=0;k<pendingImages.length;k++){
     content.push({type:'image',source:{type:'base64',media_type:pendingImages[k].media,data:pendingImages[k].data}});
   }
-  content.push({type:'text',text:text||'Bu grafiği Shark v5.6.2 protokolü ile analiz et. Uzerinde benim cizimim varsa onu AYNEN baz al (rectangle sinirlarini genisletme), yoksa sen kendi seviyelerini tespit et. Grafikteki fiyat gecerlidir, disaridan fiyat cekme. SPOT ve KALDIRAC ayri degerlendir. En sonda seviyeler tablosu ver.'});
+  content.push({type:'text',text:text||'Bu grafigi Shark protokolu ile analiz et. Genel grafikse (CoinMarketCap ya da TradingView) RITIM bolumunu yaz (aralik, veto degil, gorus). Islem grafigiyse: cizimim varsa AYNEN baz al (rectangle sinirlarini genisletme), yoksa kendi seviyelerini tespit et. Grafikteki fiyat gecerlidir, disaridan fiyat cekme. Rapor protokoldeki CIKTI SABLONU\'nun aynisi.'});
   messages.push({role:'user',content:content});
 
   var hadImage = pendingImages.length>0;
@@ -1326,7 +1505,7 @@ function sendMessage(){
 
   // Web arama mantigi:
   // - Chart modu: KAPALI (grafikten fiyat cekme sorununu onler, sadece kullanicinin grafigi gecerli)
-  // - Gunluk Bulten (pro): ACIK (guncel haber/makro icin)
+  // - Gunluk Bulten (pro): ACIK (guncel haber ve olay icin)
   // - Therapist (psi) ve normal: kullanici ayarina gore (varsayilan kapali)
   // --- OTOMATIK YONLENDIRME ---
   // Mesajin niteligine gore dogru beyin ve arama ayari secilir.
@@ -1375,7 +1554,8 @@ function sendMessage(){
 
   var full='';
   abortCtrl = new AbortController();
-  streamAPI(apiMesajlari(), useSearch, abortCtrl.signal,
+  var sinyal = abortCtrl.signal;
+  var analiz = function(){ streamAPI(apiMesajlari(), useSearch, sinyal,
     function(chunk){
       full+=chunk;
       if(reply.style.display==='none') reply.style.display='';   // ilk icerikte balonu ac
@@ -1388,7 +1568,15 @@ function sendMessage(){
       reply.innerHTML=renderContent(full);
 
       // YANIT KESILDI MI? Cekirdek tabloyu EN SONA koyar; kesilme tam da
-      // en kritik kismi (stop, TP, R/R) yok eder. Kullanici mutlaka bilmeli.
+      // en kritik kismi (stop, trailing, karar) yok eder. Kullanici mutlaka bilmeli.
+      if(sebep === 'pause_turn'){
+        var up = document.createElement('div');
+        up.style.cssText='margin-top:10px;padding:8px 11px;border-radius:9px;'+
+          'background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.30);'+
+          'color:var(--text2);font-size:.75rem;line-height:1.5';
+        up.textContent = T('Arama uzun sürdü ve yanıt yarıda kaldı — devam etmesi için "devam et" yazın.');
+        reply.appendChild(up);
+      }
       if(sebep === 'max_tokens'){
         var uy = document.createElement('div');
         uy.style.cssText='margin-top:10px;padding:9px 12px;border-radius:9px;'+
@@ -1429,7 +1617,8 @@ function sendMessage(){
       currentMode = eskiMod;   // ekranin kendi modu geri yuklenir
       persistConvo();
     }
-  );
+  ); };
+  analiz();
 }
 
 function stopStreaming(){
@@ -1548,6 +1737,22 @@ function clearImages(){ pendingImages=[]; renderImgPreview(); var fi=document.ge
    turlarda yerine kisa bir not kalir. Analiz METNI gecmiste durdugu
    icin baglam kaybolmaz, sadece ayni pikseller tekrar faturalanmaz.
    ===================================================================== */
+/* Grafik ve genel modda tarih ve saat yalniz API yukune eklenir (Kayit no, kirilim yasi, 48 saatlik olay ve
+   bilanco gun sayimi icin). Ekranda ve kayitta gorunmez; sistem bloku degismez, onbellek korunur. */
+function tarihSatiri(d){
+  d = d || new Date();
+  var en = (LANG === 'en');
+  return (en ? '[Date: ' : '[Tarih: ') + _iki(d.getDate()) + '.' + _iki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' +
+         (en ? GUN_EN : GUN_TR)[d.getDay()] + (en ? ', time ' : ', saat ') + _iki(d.getHours()) + ':' + _iki(d.getMinutes()) + ']';
+}
+function tarihEkli(m){
+  if(currentMode === 'psi') return m;
+  var parcalar = Array.isArray(m.content) ? m.content : [{type:'text', text:String(m.content || '')}];
+  for(var i = 0; i < parcalar.length; i++){
+    if(parcalar[i] && parcalar[i].type === 'text' && /(Bugun|Today): \d\d\.\d\d\.\d{4}/.test(parcalar[i].text)) return m;
+  }
+  return {role:'user', content: parcalar.concat([{type:'text', text: tarihSatiri()}])};
+}
 function apiMesajlari(){
   // son kullanici mesajinin indeksi
   var sonKullanici = -1;
@@ -1556,7 +1761,8 @@ function apiMesajlari(){
   var out=[];
   for(var j=0;j<messages.length;j++){
     var m = messages[j];
-    if(m.role!=='user' || j===sonKullanici || !Array.isArray(m.content)){ out.push(m); continue; }
+    if(m.role==='user' && j===sonKullanici){ out.push(tarihEkli(m)); continue; }
+    if(m.role!=='user' || !Array.isArray(m.content)){ out.push(m); continue; }
 
     var gorselVar=false, yeni=[];
     for(var k=0;k<m.content.length;k++){
@@ -1589,7 +1795,7 @@ var demoCagriVerildi = false;
    Ziyaretci ikinci mesajda ayni uzun analizi almasin. */
 var DEMO_KISA = {
  tr: [
-  'Buradayım Efendim. Grafik atarsanız analiz ederim, piyasa sorarsanız brifing veririm, zorlandığınız bir an varsa konuşuruz.',
+  'Buradayım Efendim. Grafik atarsanız analiz ederim, piyasa sorarsanız bülten veririm, zorlandığınız bir an varsa konuşuruz.',
   'Rica ederim. Başka bir grafik ya da soru varsa buradayım.',
   'Anladım. Devam etmek isterseniz bir grafik gönderin ya da ne düşündüğünüzü yazın.'
  ],
@@ -1601,92 +1807,15 @@ var DEMO_KISA = {
 };
 
 var DEMO_KONU = {
- tr: {
-  stop:
-"**STOP YERLEŞİMİ**\n\n"+
-"Stop iki ayrı anda, iki ayrı mantıkla konur — bu ayrım Shark'ın en sık karıştırılan kuralıdır.\n\n"+
-"**1 · GİRİŞ STOPU (pozisyon açılırken)**\n"+
-"Yapısal seviyeden konur. Bant içi alımda rectangle altının hemen altına; kırılım işleminde **kırılan sınırın** altına — çünkü o sınır artık destektir.\n\n"+
-"**2 · TRAILING STOP (pozisyon yönetiminde)**\n"+
-"Renko devralır. Long'da dönüş kırmızı brick geldiğinde çıkış değerlendirilir: 1., 2. veya 3. brick'te çıkılabilir, ama **4. brick asla beklenmez.**\n\n"+
-"---\n\n"+
-"**DEĞİŞMEZ KURALLAR**\n"+
-"• Stop girişle birlikte konur, sonradan değil\n"+
-"• ASLA genişletilmez — bu sistemi sessizce öldüren birinci hatadır\n"+
-"• Mental stop yoktur; borsada yazılı olmayan stop, stopsuzluktur\n"+
-"• Stop yoksa pozisyon da yoktur\n\n"+
-"*Stop mesafesi pozisyon büyüklüğüyle birlikte değerlendirilir. Risk = stop mesafesi × pozisyon büyüklüğü; hedef her işlemde sermayenin %1–2'si.*",
-
-  kaldirac:
-"**KALDIRAÇ KANALI**\n\n"+
-"Shark'ın en sert kuralı: **spot kutunun içinde yaşar, kaldıraç kutunun dışında doğar.**\n\n"+
-"Rectangle içi belirsizliktir. Kutunun içinde yön yoktur, dolayısıyla kaldıracın matematiksel avantajı da yoktur. Orada yalnızca spot sabırla taban kurar.\n\n"+
-"---\n\n"+
-"**KALDIRAÇ AÇILMASI İÇİN 5/5 ŞART**\n\n"+
-"1. Rectangle net şekilde aşılmalı\n"+
-"2. Gövde kapanışı bant dışında olmalı (fitil yetmez)\n"+
-"3. T+1 teyidi gelmeli\n"+
-"4. Rectangle dışında tek yeşil Renko brick oluşmalı\n"+
-"5. Heiken Ashi yönü desteklemeli\n\n"+
-"**4/5 bile yeterli değildir.** Eksik teyitle açılan kaldıraç, kaldıraç değil kumardır.\n\n"+
-"---\n\n"+
-"**MUTLAK YASAKLAR**\n"+
-"• Rectangle içinde kaldıraç — hiçbir koşulda\n"+
-"• 15x ve üzeri — tamamen\n"+
-"• Düşük likiditede kaldıraç\n"+
-"• Kaçan kırılımı kovalamak\n\n"+
-"*Bunlar 'kişisel tercih' değildir. Sistemin taşıyıcı kolonlarıdır.*",
-
-  rectangle:
-"**RECTANGLE — YAPININ KENDİSİ**\n\n"+
-"Fiyat rastgele hareket etmez; yapı içinde hareket eder. O yapı çoğu zaman rectangle, yani akümülasyon kutusudur.\n\n"+
-"**Trend kutunun dışında başlar. Kaos kutunun içinde yaşanır. Yanlış kararlar kutunun yanlış okunmasından doğar.**\n\n"+
-"---\n\n"+
-"**GEÇERLİ RECTANGLE ŞARTLARI**\n\n"+
-"| Ölçüt | Değer |\n|---|---|\n"+
-"| Süre | en az 20 mum, ideal 40–50 |\n"+
-"| Genişlik | %6–12 mükemmel · 12–25 ideal |\n"+
-"| | %25–35 kabul edilebilir · %35+ kaos |\n"+
-"| Hacim | bant boyunca azalmalı |\n"+
-"| Sınırlar | net, eğimli değil |\n\n"+
-"Genişlik hesabı: **(Üst − Alt) ÷ Alt × 100**\n\n"+
-"---\n\n"+
-"**ANA TREND AŞAĞIYSA** beş accumulation filtresi aranır: yeni lower low yok · ATR düşüyor · satış momentumu zayıflıyor · dipte wick absorpsiyonu · volatilite daralıyor.\n\n"+
-"*Aynı düşüş trendinde en fazla 1–2 rectangle denemesi yapılır. Üçüncüsü continuation formasyonudur — giriş verilmez.*"
+ "tr": {
+  "stop": "**ÇIKIŞ ALARMI (T) VE KORUMA EMRİ (E)**\n\nShark'ta \"stop\" iki ayrı seviyedir; ikisi karıştırılmaz.\n\n**1 · ÇIKIŞ ALARMI (T) — emir değil, alarm**\nGirişte yapısal seviyededir: kırılım işleminde kırılan sınırın 1-3 tik altı (short'ta üstü); bant içi spotta alt sınırın altındaki yapısal seviye. Pozisyon yürüdükçe Renko trailing devralır: kaldıraçta 1., spotta 2. kapanmış kırmızı brick'in dibi. T her an yapısal seviye, trailing ve dünkü T'den fiyata en yakın olanıdır. TradingView'de 1D mum grafiğine \"Once Per Bar Close\" alarmı kurulur; günlük kapanış T'nin altındaysa pozisyon elle kapatılır.\n\n**2 · KORUMA EMRİ (E) — borsadaki tek emir**\nYapısal seviyenin bir brick altı (fitil payı); koşullu piyasa emri, reduce-only, tetik mark price. Yalnız yeni net kutu oluşunca yukarı taşınır. Çöküşe ve likidasyona karşı korur; normal çıkışı yapmaz.\n\n---\n\n**DEĞİŞMEZ KURALLAR**\n• T ve E girişle birlikte kurulur, sonradan değil\n• İkisi de asla geri gitmez — long'da aşağı inmez, short'ta yukarı çıkmaz; stop genişletmek mutlak yasaktır\n• Mental stop yoktur; borsada yazılı olmayan koruma emri, koruma değil umuttur\n• Koruma emri yazılmadan ve çıkış alarmı kurulmadan pozisyon yoktur\n• Gün içi fitil pozisyonu atmaz; karar günlük kapanışta\n\n*Pozisyon = hesabın %2'si ÷ (giriş - koruma emri) mesafesi; RİSKLİ spotta risk %1.*",
+  "kaldirac": "**KALDIRAÇ KANALI**\n\nShark'ın en sert kuralı: **spot kutunun içinde yaşar, kaldıraç kutunun dışında doğar.**\n\nRectangle içi belirsizliktir. Kutunun içinde yön yoktur, dolayısıyla kaldıracın matematiksel avantajı da yoktur. Orada yalnızca spot sabırla taban kurar.\n\n---\n\n**KALDIRAÇ İÇİN 5/5 ŞART** (long ve short aynı; short'ta ayna)\n\n1. Net rectangle\n2. Gövde kapanışı bant dışında (fitil yetmez)\n3. T+1 teyidi: ertesi geçerli günlük kapanış da dışarıda\n4. Bant dışında kapanmış tek Renko brick (long'da yeşil, short'ta kırmızı)\n5. Heiken Ashi uyumu (son kapanmış mumda)\n\nAyrıca confidence YÜKSEK olmalı (ORTA'da en fazla BEKLE); kutu hedefi aşıldıysa giriş yalnız retestte. **4/5 yeterli değildir.** Eksik teyitle açılan kaldıraç, kaldıraç değil kumardır.\n\n---\n\n**MUTLAK YASAKLAR**\n• Rectangle içinde kaldıraç — hiçbir koşulda\n• 5x üstü kaldıraç — tamamen; tavan 5x, izole marjin, borsada yazılı koruma emri\n• Kaçan kırılımı kovalamak\n• Zarardaki kaldıraç pozisyonunu spotla kurtarmaya çalışmak\n\n*Bunlar 'kişisel tercih' değildir. Sistemin taşıyıcı kolonlarıdır.*",
+  "rectangle": "**RECTANGLE — YAPININ KENDİSİ**\n\nFiyat rastgele hareket etmez; yapı içinde hareket eder. O yapı çoğu zaman rectangle, yani akümülasyon kutusudur.\n\n**Trend kutunun dışında başlar. Kaos kutunun içinde yaşanır. Yanlış kararlar kutunun yanlış okunmasından doğar.**\n\n---\n\n**GEÇERLİ RECTANGLE ŞARTLARI** (kripto, TAM ölçek)\n\n| Ölçüt | Değer |\n|---|---|\n| Süre | en az 20 mum, ideal 40-50 |\n| Net sınır | üstte ve altta en az ikişer temas, aralarında en az 5 gün |\n| Genişlik | %6 altı dar · %6-12 mükemmel · %12-25 ideal |\n| | %25-35 kabul edilebilir · %35 üstü RANGE (rectangle değil) |\n| Hacim | tanım şartı değil; bant boyunca az ama düzenli hacim ek teyittir |\n| Sınırlar | net, eğimli değil |\n\nGenişlik hesabı: **(Üst - Alt) ÷ Alt × 100** · hisse ve emtiada YARIM ölçekte eşikler yarıdır.\n\n---\n\n**ANA TREND AŞAĞIYSA** beş accumulation filtresinden en az dördü aranır: yeni lower low yok (kapanışla) · ATR düşüyor · satış momentumu zayıflıyor · dipte wick absorpsiyonu · volatilite daralıyor. Filtre tamam olsa bile spot en fazla RİSKLİ.\n\n*Aynı düşüş trendinde en fazla 1-2 rectangle denemesi yapılır. Üçüncü kutu devamdır — spot girişi verilmez; kutu yukarı kırılıp retestte tutunca sayaç sıfırlanır.*"
  },
- en: {
-  stop:
-"**STOP PLACEMENT**\n\n"+
-"A stop is set at two different moments with two different logics.\n\n"+
-"**1 · ENTRY STOP** — structural. Below the rectangle for in-band entries; below the **broken boundary** for breakout trades, because that level is now support.\n\n"+
-"**2 · TRAILING STOP** — Renko takes over. On the 1st, 2nd or 3rd red brick you may exit; the **4th is never awaited.**\n\n"+
-"---\n\n"+
-"**UNBREAKABLE RULES**\n"+
-"• The stop is set with the entry, never later\n"+
-"• It is NEVER widened — the first thing that quietly kills the system\n"+
-"• No mental stops; a stop not written on the exchange is no stop\n"+
-"• No stop, no position",
-
-  kaldirac:
-"**THE LEVERAGE CHANNEL**\n\n"+
-"The hardest rule: **spot lives inside the box, leverage is born outside it.**\n\n"+
-"**5/5 REQUIRED FOR LEVERAGE**\n\n"+
-"1. Clean rectangle break\n2. Body close outside the band (a wick is not enough)\n"+
-"3. T+1 confirmation\n4. A single green Renko brick outside the rectangle\n5. Heiken Ashi alignment\n\n"+
-"**Even 4/5 is not enough.**\n\n"+
-"**ABSOLUTE PROHIBITIONS**\n"+
-"• Leverage inside a rectangle — under no condition\n• 15x and above\n"+
-"• Leverage in thin liquidity\n• Chasing a missed break",
-
-  rectangle:
-"**THE RECTANGLE**\n\n"+
-"Price does not move randomly; it moves within structure. **The trend begins outside the box. Chaos is lived inside it.**\n\n"+
-"| Criterion | Value |\n|---|---|\n"+
-"| Duration | at least 20 candles, ideally 40–50 |\n"+
-"| Width | 6–12% excellent · 12–25% ideal |\n"+
-"| | 25–35% acceptable · 35%+ chaos |\n"+
-"| Volume | must decline across the band |\n\n"+
-"Width = **(Top − Bottom) ÷ Bottom × 100**"
+ "en": {
+  "stop": "**EXIT ALARM (T) AND PROTECTIVE ORDER (E)**\n\nIn Shark a \"stop\" is two separate levels; they are never mixed.\n\n**1 · EXIT ALARM (T) — an alarm, not an order**\nAt entry it sits at the structural level: 1-3 ticks below the broken boundary in a breakout trade (above it in a short); for in-band spot, the structural level below the lower boundary. As the position runs, the Renko trailing takes over: the bottom of the 1st closed red brick with leverage, the 2nd in spot. T is at every moment the level closest to price among the structural level, the trailing and yesterday's T. A \"Once Per Bar Close\" alarm is set on the 1D candle chart in TradingView; if the daily close is below T, the position is closed by hand.\n\n**2 · PROTECTIVE ORDER (E) — the only order on the exchange**\nOne brick below the structural level (wick buffer); a conditional market order, reduce-only, triggered by mark price. It moves up only when a new clean box forms. It protects against a crash and liquidation; it does not make the normal exit.\n\n---\n\n**RULES THAT NEVER CHANGE**\n• T and E are set together with the entry, not later\n• Neither ever moves back — never down in a long, never up in a short; widening a stop is absolutely forbidden\n• There is no mental stop; a protective order not written on the exchange is hope, not protection\n• No position without a protective order on the exchange and an exit alarm set\n• An intraday wick does not take the position out; the decision is made at the daily close\n\n*Position = %2 of the account ÷ the distance (entry - protective order); %1 risk for RISKY spot.*",
+  "kaldirac": "**THE LEVERAGE CHANNEL**\n\nShark's hardest rule: **spot lives inside the box, leverage is born outside it.**\n\nThe inside of a rectangle is uncertainty. There is no direction inside the box, so leverage has no mathematical edge there. Only spot builds a base there, patiently.\n\n---\n\n**5/5 CONDITIONS FOR LEVERAGE** (the same for long and short; mirrored for a short)\n\n1. A clean rectangle\n2. A body close outside the band (a wick is not enough)\n3. T+1 confirmation: the next valid daily close is outside too\n4. A single closed Renko brick outside the band (green for a long, red for a short)\n5. Heiken Ashi alignment (on the last closed candle)\n\nConfidence must also be HIGH (at most WAIT on MEDIUM); if the box target is already exceeded, entry only on a retest. **4/5 is not enough.** Leverage opened on incomplete confirmation is not leverage, it is gambling.\n\n---\n\n**ABSOLUTE PROHIBITIONS**\n• Leverage inside the rectangle — under no condition\n• Leverage above 5x — never; the ceiling is 5x, isolated margin, a protective order written on the exchange\n• Chasing a missed breakout\n• Trying to rescue a losing leveraged position with spot\n\n*These are not 'personal preferences'. They are the load-bearing columns of the system.*",
+  "rectangle": "**RECTANGLE — THE STRUCTURE ITSELF**\n\nPrice does not move at random; it moves within structure. That structure is most often a rectangle — an accumulation box.\n\n**A trend starts outside the box. Chaos lives inside it. Wrong decisions come from misreading the box.**\n\n---\n\n**VALID RECTANGLE CONDITIONS** (crypto, FULL scale)\n\n| Criterion | Value |\n|---|---|\n| Duration | at least 20 candles, ideally 40-50 |\n| Clean boundary | at least two touches at the top and at the bottom, at least 5 days apart |\n| Width | under %6 narrow · %6-12 excellent · %12-25 ideal |\n| | %25-35 acceptable · above %35 RANGE (not a rectangle) |\n| Volume | not part of the definition; light but steady volume through the band is an extra confirmation |\n| Boundaries | clean, not sloping |\n\nWidth: **(Top - Bottom) ÷ Bottom × 100** · for stocks and commodities on HALF scale the thresholds are halved.\n\n---\n\n**IF THE MAIN TREND IS DOWN** at least four of the five accumulation filters are required: no new lower low (on closes) · ATR falling · selling momentum weakening · wick absorption at the bottom · volatility contracting. Even with the filters met, spot is at most RISKY.\n\n*At most 1-2 rectangle attempts are made in the same downtrend. The third box is continuation — no spot entry; the counter resets when a box breaks up and holds on the retest.*"
  }
 };
 
@@ -1695,167 +1824,36 @@ var RE_KISA = new RegExp('^(tesekkur|teşekkür|sagol|sağol|sag ol|sağ ol|eyva
 var DEMO_SORU = {
   tr: {
     chat:  'Dün büyük bir kayıp yaşadım. Şimdi hemen telafi etmek istiyorum, elim tuşta duruyor.',
-    chart: 'AVAX/USDT 1D grafiğini gönderdim. Rectangle içinde görünüyor — analiz eder misin?',
-    pro:   'Bugün piyasa nasıl? Kısa bir brifing ver.'
+    chart: 'ABC/USDT 1D grafiğini gönderdim. Rectangle içinde görünüyor — analiz eder misin?',
+    pro:   'Bugün piyasalarda ne oldu? Bülteni ver.'
   },
   en: {
     chat:  'I took a big loss yesterday. Now I want to make it back immediately — my finger is on the button.',
-    chart: 'Here is the AVAX/USDT 1D chart. It looks like it is inside a rectangle — can you analyse it?',
-    pro:   'How is the market today? Give me a short briefing.'
+    chart: 'Here is the ABC/USDT 1D chart. It looks like it is inside a rectangle — can you analyse it?',
+    pro:   'What happened in the markets today? Give me the bulletin.'
   }
 };
 
 var DEMO_CEVAP = {
- tr: {
-  chart:
-"**1 · MAKRO FİLTRE** — BTC.D yatay (TAHMİN). NASDAQ 200 EMA üstünde (OKUNDU). DXY zayıflıyor, TOTAL3 yukarı eğilimli. Makro dörtlüden **0 negatif** → VETO D aktif değil.\n\n"+
-"**2 · MARKET REJİMİ** — Yatay bant. Yaklaşık 9 haftalık konsolidasyon (TAHMİN).\n\n"+
-"**3 · RECTANGLE** — Üst **7.42** (OKUNDU), alt **6.18** (OKUNDU). Genişlik %20 (TAHMİN) → *ideal* aralıkta. Ana trend aşağı olmadığı için ek filtre koşulu aranmıyor.\n\n"+
-"**4 · ACCUMULATION** — Dip fitilleri hızlı absorbe ediliyor. Son 6 haftada **yeni lower low yok** — yapı yaşıyor.\n\n"+
-"**5 · HACİM** — Bant boyunca kademeli azalıyor (TAHMİN). Klasik sıkışma imzası.\n\n"+
-"**6 · BREAKOUT** — 0/5 şart. Fiyat bant içinde, gövde kapanışı yok. *Kırılım yok.*\n\n"+
-"**7 · RENKO** — Brick boyutu 0.62 (ATR(14) tam değeri, TAHMİN). Son 4 brick kırmızı, **dönüş brick'i yok**.\n\n"+
-"**8 · HEIKEN ASHI** — Zayıf yeşil momentum var ama Renko teyit etmiyor. Tek başına sinyal sayılmaz.\n\n"+
-"**9 · LİKİDİTE** — Hacim sağlıklı, spread dar (TAHMİN). Kaldıraç için likidite engeli yok.\n\n"+
-"**10 · ZAMAN** — T+1 teyidi beklenmedi, ATR stabil.\n\n"+
-"---\n\n"+
-"### NİHAİ KARAR\n\n"+
-"**SPOT KARARI: UYGUN — ŞARTLI**\n"+
-"Rectangle net, lower low yok, volatilite daralıyor, makro destekleyici. Bant içinden **kademeli** alım mantıklı. Starter %25–30'u aşma; 6.18–6.40 bölgesi en iyi riski sunar. Bant altına gövde kapanışı olursa tez bozulur.\n\n"+
-"**KALDIRAÇ KARARI: KAPALI**\n"+
-"İki sebep: (1) rectangle dışında tek yeşil brick oluşmadı, (2) gövde kapanışı + 1.5x hacim teyidi görülmedi. *Rectangle içinde kaldıraç kesinlikle yasaktır.* Kanal ancak 7.42 üzerine hacimli gövde kapanışıyla açılır.\n\n"+
-"| Seviye | Değer | Not |\n|---|---|---|\n"+
-"| Coin / TF | AVAX/USDT · 1D | |\n"+
-"| Güncel fiyat | 6.63 | (OKUNDU) |\n"+
-"| Rectangle üst | 7.42 | (OKUNDU) |\n"+
-"| Rectangle alt | 6.18 | (OKUNDU) |\n"+
-"| Giriş zonu | 6.30 – 6.55 | %25-30 starter |\n"+
-"| Stop | 5.94 | günlük gövde altı, mekanik |\n"+
-"| TP1 | 7.42 | %30 → stop BE'ye |\n"+
-"| TP2 | 8.10 | %30 |\n"+
-"| TP3 | 9.05 | %40 trailing |\n"+
-"| R/R (TP1) | 1:2.1 | giriş zonu orta noktasından (6.425) |\n"+
-"| Veto | 1 — B (teyit) | |\n"+
-"| Confidence | ORTA | |\n"+
-"| Likidite | GÜÇLÜ | |\n\n"+
-"*Rectangle dışında tek yeşil brick oluşursa kaldıraç kanalını yeniden değerlendiririm. Karar senin — ben riski gösteriyorum.*",
-
-  pro:
-"🌅 **GÜNÜN BRİFİNGİ**\n\n"+
-"**BTC 84.180** — günlük yatay, haftalık yapı bozulmadı. 24 saatlik hacim ortalamanın hafif altında.\n\n"+
-"**Bugünün başlıkları**\n\n"+
-"🔴 **ACİL** — Fed tutanakları bu akşam 22:00'de. Faiz beklentisi sabit ama *dil* önemli; şahin ton kripto için kısa vadeli baskı yaratır.\n\n"+
-"🟡 **ÖNEMLİ** — Spot ETF girişleri üst üste üçüncü gün pozitif (+142M). Kurumsal talep sürüyor.\n\n"+
-"🟡 **ÖNEMLİ** — Bir büyük altcoinde 340M değerinde unlock önümüzdeki hafta. Arz baskısı takvimde.\n\n"+
-"⚪ **GÜRÜLTÜ** — İki küçük borsa listelemesi, birkaç influencer hedefi. Piyasa etkisi yok, dikkate alma.\n\n"+
-"---\n\n"+
-"**MAKRO PUSULA**\n\n"+
-"| Gösterge | Durum | Yorum |\n|---|---|---|\n"+
-"| BTC.D | Yatay | Rotasyon sinyali yok |\n"+
-"| NASDAQ | 200 EMA üstü | Risk-on |\n"+
-"| DXY | Zayıflıyor | Kripto lehine |\n"+
-"| TOTAL3 | Yukarı | Altlara sermaye giriyor |\n\n"+
-"Dörtlüden **0 negatif** → **VETO D aktif değil.**\n\n"+
-"---\n\n"+
-"🎯 **GÜNÜN TEK CÜMLE PLANI**\n\n"+
-"Majörlerde spot birikim penceresi açık; kaldıraç için Fed tutanaklarını bekle — akşam 22:00 öncesi yeni kaldıraçlı pozisyon açma.\n\n"+
-"*Belirli bir koin, TOTAL3 veya DXY detayı istersen söyle.*",
-
-  psi:
-"Elini tuştan çek. Bir dakika, sadece konuşalım.\n\n"+
-"Şu an hissettiğin şeyin bir adı var: **revenge trade dürtüsü.** Ve bunu bir zayıflık olarak görme — beynin kaybı bir tehdit gibi işliyor ve o tehdidi *hemen* kapatmak istiyor. Bu insani ve normal.\n\n"+
-"Ama şunu fark etmeni istiyorum: *\"telafi etmeliyim\"* bir strateji değil. Bir **aciliyet duygusu.** Ve piyasada aciliyet diye bir şey yoktur — o duyguyu piyasa üretmiyor, sen üretiyorsun.\n\n"+
-"Dünkü kayıp zaten gerçekleşti. Bugün açacağın işlem onu geri getirmez; sadece **ikinci bir kaybın kapısını açar.** Kayıplar sistemin doğal parçası — mesele kaybetmemek değil, kayıpların küçük kalması.\n\n"+
-"---\n\n"+
-"**Kırmızı bölgedesin.** Pure Shark'ın işareti net: intikam dürtüsü varsa o gün işlem yoktur.\n\n"+
-"Bugün için tek isteğim:\n\n"+
-"• Yeni pozisyon **açma**\n"+
-"• Grafiği kapat, 24 saat bakma — *Mind Flush*\n"+
-"• Deftere yaz: bugün kuralın neresinden saptım, neden saptım\n"+
-"• Yaz, kapat, üzerinde düşünme\n\n"+
-"Yarın sermayenin %1'iyle küçük bir dönüş işlemi yaparız. Amaç para kazanmak değil — sistemin hâlâ çalıştığını **kendine kanıtlamak.**\n\n"+
-"---\n\n"+
-"*\"Kırmızı bölge grafikte değil, zihindedir.\"*\n\n"+
-"Şimdi söyle: bugün gerçekten işlem açmadan durabilir misin?"
+ "tr": {
+  "chart": "**ABC/USDT · 1D · 6.63** (OKUNDU)\nKayıt: ABC-2026-09-22-01\n\n**RİTİM · 2019-2026**\n· Döngü: üç büyük yükseliş (~+%180, ~+%240, ~+%160), her birinin ardından ~-%75 düşüş — ritim düzenli (TAHMİN)\n· Konum: aralıktaki zirve ~31'den ~-%79; aralığın alt çeyreğinde — birikim evresi (OKUNDU — genel grafik)\n· Whale izleri: 8 haftadır dipte az ama düzenli hacim; 3 hafta önce tek günlük dev hacim, fiyat düşmedi — absorpsiyon (TAHMİN)\n· Sessizlik: oynaklık uzun dönemin çok altında, fiyat daralmış (TAHMİN)\n· Shark'ın görüşü: birikim 4/4 (WHALE İZİ) · dağıtım 2/4 — ritmi ve dipteki sessiz birikimiyle güçlü aday (long), dağıtım izi zayıf; veto değil, karar aşağıda.\n\n| Seviye | Değer | Not |\n|---|---|---|\n| Büyük resim | birikim 4/4 · dağıtım 2/4 | WHALE İZİ: ritim düzenli, dipte sessiz birikim — görüş, karar değil |\n| Varlık / TF | ABC/USDT 1D | KRİPTO · her günlük kapanış · ölçek TAM |\n| Güncel fiyat | 6.63 | (OKUNDU) |\n| Rectangle | 6.18 - 7.42 | genişlik %20 · ideal (OKUNDU) |\n| Ana trend | YATAY | kutu öncesi dönem kutuyla aynı bölgede (TAHMİN) |\n| Giriş zonu | 6.18 - 6.80 | bant içi: orta nokta 6.49 |\n| Çıkış alarmı (T) | 6.15 | yapısal: bant içi spotta alt sınırın 3 tik altı · emir değil, alarm — 1D Once Per Bar Close, elle kapatılır |\n| Koruma emri (E) | 5.87 | (HESAPLANDI) yapısal - 1 brick (fitil payı) · borsadaki tek emir · %2 risk / %11.46 → pozisyon ~%17 |\n| Kutu yüksekliği | 1.24 | (HESAPLANDI) 7.42 - 6.18 |\n| Kutu hedefi | yok | kırılım olmadı · bant içi |\n| Renko | brick 0.28 (22.09) · son KAPANMIŞ KIRMIZI 6.72 | brick/fiyat %4.2 |\n| Heiken Ashi | KIRMIZI (21.09 kapanışı) · fitilli | uyumsuz — kararsız (OKUNDU) |\n| Hacim | bant içi düzenli | (TAHMİN) · sessiz birikim var |\n| Veto | yapısal: — · giriş: — | — |\n| Confidence | ORTA (3/6) | sıfır alan: breakout 5/5 · Renko · Heiken Ashi |\n\n**OKUMA**\n· Net rectangle: üç tepe 7.42'de, üç dip 6.18'de; genişlik %20 — ideal (OKUNDU)\n· Fiyat bant içinde, alt yarıda; altı haftadır yeni lower low yok (OKUNDU)\n· Bant içi hacim az ama düzenli — sessiz birikim, ek teyit (TAHMİN)\n· Renko'da son dört brick kırmızı; bant dışında brick yok (OKUNDU)\n· Heiken Ashi kararsız; tek başına sinyal değil (OKUNDU)\n\n**NE DEĞİŞİRSE**\n· Yukarı: 7.42 üstünde gövde kapanışı + T+1 + bant dışında kapanmış yeşil brick + Heiken Ashi yeşil → kaldıraç long UYGUN (5/5, confidence yeniden hesaplanır) · spot YOK (fiyat bant dışında); kutu hedefi 8.66\n· Aşağı: 6.18 altında gövde kapanışı → spot YOK (birikim tezi biter; kapanış çıkış alarmı 6.15 altındaysa ÇIK, koruma emri 5.87 borsada) · kaldıraç short BEKLE: T+1, bant dışında kapanmış kırmızı brick ve Heiken Ashi kırmızı gelirse UYGUN\n· Retest: yukarı kırılımdan sonra fiyat 8.66'yı günlük kapanışla aşarsa yeni giriş yalnız 7.42 retestinde\n\n**KARAR**\n**SPOT: UYGUN** — bant alt yarısında parçalı alım; çıkış alarmı 6.15, koruma emri 5.87 borsada\n**KALDIRAÇ LONG: KAPALI** — fiyat kutu içinde\n**KALDIRAÇ SHORT: KAPALI** — fiyat kutu içinde\nPortföy kapısı: açık — aynı yön riski %0, günlük ve haftalık limit dolmadı\n\n**TERAPİST**\nGüçlü ritim sabırsızlık üretir; kutu içinde \"küçük kaldıraçla denerim\" düşüncesi gelirse hatırla — kaldıraç kutunun dışında doğar.",
+  "pro": "**SHARK SABAH BÜLTENİ · 22.09.2026 Salı**\nGünaydın Efendim.\n\n**BUGÜN**\n- **Duygu:** kriptoda açgözlülük, hissede iyimserlik, emtiada kayıtsızlık\n- **Etken:** faiz indirimi beklentisi\n- 🟡 **Kritik an:** bugün 17:00 Fed başkanının konuşması — ilk fitil kovalanmaz; karar günlük kapanışta\n\n**1. PSİKOLOJİ SAVAŞI — SHARK TERAPİST**\n- **Kripto:** açgözlülük — Fear & Greed 74, dün 61; short tasfiyesi long'un üç katı\n- **Hisse:** iyimserlik — VIX 14; AAII anketinde boğa oranı ortalamanın üstünde\n- **Emtia:** kayıtsızlık — altın dar bantta, haber akışı sakin\n- **Hâkim anlatı:** \"Faiz indirimi geliyor, düşüş bitti\" — geçen haftaki Fed kararı besliyor\n- **Sıkışan taraf:** yükselişe short girenler; tasfiyeler hareketi hızlandırıyor\n- **Görmek istenmeyen taraf:** aşağı — açgözlülük 74'te, anlatı tek yönlü\n- 🟡 **Bugünün tuzağı:** kaçırma korkusu — kutusundan çıkmış bir grafiği kovalama dürtüsü\n- **Shark'ın duruşu:** \"Kaçan breakout kovalanmaz.\"\n\n**2. PANO** (WEB · bilgi; fiyatları grafikle doğrulayın)\n- 🟢 BTC 84180 · +%3.4 · 11:38\n- 🟢 ETH 3120 · +%4.1 · 11:38\n- 🟢 S&P 500 6890 · +%0.8 · 21.09 kapanış\n- 🟢 Nasdaq Bileşik 23410 · +%1.1 · 21.09 kapanış\n- 🟢 Nikkei 225 48210 · +%0.6 · 22.09 kapanış\n- 🔴 Hang Seng 26180 · -%0.4 · 22.09 kapanış\n- 🔴 Altın 4215 · -%0.2 · 11:40\n- 🟢 Brent 64.8 · +%0.6 · 11:40\n\nKaynak: örnek veri (gerçek bültende CoinPaprika · tradingeconomics)\n\n**3. NE OLDU, NEDEN**\n- **Kripto: BTC 24 saatte +%3.4, altcoinler daha güçlü**\n  - Neden: geçen haftaki Fed kararı faiz indirimi beklentisini artırdı\n  - Tepki: alım geniş tabanlı; tasfiye dağılımı short tarafında\n- **Hisse: S&P 500 +%0.8, teknoloji önde**\n  - Neden: aynı faiz beklentisi\n  - Tepki: alım geniş tabanlı; endeksin büyük kısmı yükseldi\n- **Emtia: altın -%0.2, dar bantta**\n  - Neden: belirgin bir haber yok\n  - Tepki: sınırlı; haber akışı sakin\n- **Son dakika 11:20 · Emtia: OPEC+ üretim kararını teyit etti**\n  - 🟡 Shark notu: olay kanalı değiştirmez; petrolde yeni giriş kapanışta değerlendirilir\n\n**4. TAKVİM (TSİ)**\n- **Salı 17:00 · ABD · Fed başkanının konuşması** — faiz beklentisi, tüm piyasalar\n- **Çarşamba 03:30 · Asya · Japonya PMI öncü verisi** — Nikkei 225 ve yen\n- **Çarşamba 23:05 · Hisse · büyük bir teknoloji şirketinin bilançosu** — o hisse ve sektörü → o hissede yeni giriş yok\n- **Perşembe 10:00 · Kripto · büyük bir altcoinde unlock** — o coin → arz uyarısı\n- **Haftaya:** gelecek Cuma 15:30 · ABD istihdam verisi\n\n🟡 Veri saatlerinde fitil riski: giriş dilimlenir, karar kapanışta.\n\n**5. SHARK DEĞERLENDİRMESİ**\n- **Ne fiyatlanıyor:** faiz indirimi beklentisi; alım geniş tabanlı, kripto kaldıracı şişmemiş\n- 🟢 **Long tarafı:** kutu içi spot ve üst kırılımda 5/5 · aranmayan: kaçan kırılımın kovalanması\n- 🔴 **Short tarafı:** kırılım altında 5/5 ve retest · aranmayan: ana destek dibinde short\n- **Açık pozisyonlar:** koruma emirleri borsada; bilançosu ya da unlock'u yaklaşan varlıkta boyut küçük\n\n**Kaynaklar**\n- örnek çıktı — gerçek bültende okunan sayfalar başlık ve bağlantıyla yazılır",
+  "psi": "Elini tuştan çek. Bir dakika, sadece konuşalım.\n\nŞu an hissettiğin şeyin bir adı var: **revenge trade dürtüsü.** Ve bunu bir zayıflık olarak görme — beynin kaybı bir tehdit gibi işliyor ve o tehdidi *hemen* kapatmak istiyor. Bu insani ve normal.\n\nAma şunu fark etmeni istiyorum: *\"telafi etmeliyim\"* bir strateji değil, bir **aciliyet duygusu.** Piyasada aciliyet diye bir şey yoktur — o duyguyu piyasa üretmiyor, sen üretiyorsun.\n\nDünkü kayıp zaten gerçekleşti. Bugün açacağın işlem onu geri getirmez; sadece ikinci bir kaybın kapısını açar. Kayıplar sistemin doğal parçası — mesele kaybetmemek değil, kayıpların küçük kalması.\n\n**Kırmızı bölgedesin.** Pure Shark'ın işareti net: intikam dürtüsü varsa o gün işlem yoktur. Bugün için tek isteğim şu: yeni pozisyon açma, grafiği kapat ve 24 saat bakma — buna Mind Flush diyoruz. Deftere yalnızca bugün kuralın neresinden saptığını ve nedenini yaz; sonra kapat, üzerinde düşünme.\n\nYarın işlem açmak zorunda değilsin. Açarsan normal Shark şartları tamam olmalı ve risk sermayenin %1'ini geçmemeli. Amaç para kazanmak değil, karar mekanizmanın yeniden sağlıklı çalıştığını görmek.\n\n*\"Kırmızı bölge grafikte değil, zihindedir.\"*\n\nŞimdi söyle: bugün gerçekten işlem açmadan durabilir misin?"
  },
- en: {
-  chart:
-"**1 · MACRO FILTER** — BTC.D flat (ESTIMATE). NASDAQ above the 200 EMA (READ). DXY weakening, TOTAL3 trending up. **Zero of four negative** → VETO D not active.\n\n"+
-"**2 · MARKET REGIME** — Sideways band. Roughly nine weeks of consolidation (ESTIMATE).\n\n"+
-"**3 · RECTANGLE** — Top **7.42** (READ), bottom **6.18** (READ). Width 20% (ESTIMATE) → *ideal* range. The primary trend is not down, so the five accumulation filters are not mandatory.\n\n"+
-"**4 · ACCUMULATION** — Lower wicks are absorbed quickly. **No new lower low** in six weeks — the structure is alive.\n\n"+
-"**5 · VOLUME** — Declining steadily across the band (ESTIMATE). A classic compression signature.\n\n"+
-"**6 · BREAKOUT** — 0/5 conditions. Price inside the band, no body close. *No break.*\n\n"+
-"**7 · RENKO** — Brick size 0.62 (full ATR(14), ESTIMATE). Last four bricks red, **no reversal brick**.\n\n"+
-"**8 · HEIKEN ASHI** — Weak green momentum, but Renko does not confirm it. Not a signal on its own.\n\n"+
-"**9 · LIQUIDITY** — Healthy volume, tight spread (ESTIMATE). No liquidity obstacle for leverage.\n\n"+
-"**10 · TIMING** — T+1 confirmation not awaited, ATR stable.\n\n"+
-"---\n\n"+
-"### FINAL DECISION\n\n"+
-"**SPOT DECISION: SUITABLE — CONDITIONAL**\n"+
-"Rectangle is clean, no lower low, volatility narrowing, macro supportive. Staged accumulation inside the band is reasonable. Do not exceed a 25–30% starter; 6.18–6.40 offers the best risk. A body close below the band invalidates the thesis.\n\n"+
-"**LEVERAGE DECISION: CLOSED**\n"+
-"Two reasons: (1) no single green brick outside the rectangle, (2) no body close with 1.5x volume confirmation. *Leverage inside a rectangle is strictly forbidden.* The channel opens only on a volume-backed body close above 7.42.\n\n"+
-"| Level | Value | Note |\n|---|---|---|\n"+
-"| Coin / TF | AVAX/USDT · 1D | |\n"+
-"| Current price | 6.63 | (READ) |\n"+
-"| Rectangle top | 7.42 | (READ) |\n"+
-"| Rectangle bottom | 6.18 | (READ) |\n"+
-"| Entry zone | 6.30 – 6.55 | 25-30% starter |\n"+
-"| Stop | 5.94 | below daily body, mechanical |\n"+
-"| TP1 | 7.42 | 30% → stop to BE |\n"+
-"| TP2 | 8.10 | 30% |\n"+
-"| TP3 | 9.05 | 40% trailing |\n"+
-"| R/R (TP1) | 1:2.1 | from entry zone midpoint (6.425) |\n"+
-"| Veto | 1 — B (confirmation) | |\n"+
-"| Confidence | MEDIUM | |\n"+
-"| Liquidity | STRONG | |\n\n"+
-"*If a single green brick forms outside the rectangle I will reassess the leverage channel. The decision is yours — I am showing you the risk.*",
-
-  pro:
-"🌅 **TODAY'S BRIEFING**\n\n"+
-"**BTC 84,180** — flat on the day, weekly structure intact. Twenty-four hour volume slightly below average.\n\n"+
-"**Today's headlines**\n\n"+
-"🔴 **URGENT** — Fed minutes at 22:00 tonight. Rate expectations unchanged, but the *language* matters; a hawkish tone puts short-term pressure on crypto.\n\n"+
-"🟡 **IMPORTANT** — Spot ETF inflows positive for a third straight day (+142M). Institutional demand continues.\n\n"+
-"🟡 **IMPORTANT** — A 340M unlock on a major altcoin next week. Supply pressure is on the calendar.\n\n"+
-"⚪ **NOISE** — Two minor exchange listings, a few influencer targets. No market impact, ignore.\n\n"+
-"---\n\n"+
-"**MACRO COMPASS**\n\n"+
-"| Indicator | State | Reading |\n|---|---|---|\n"+
-"| BTC.D | Flat | No rotation signal |\n"+
-"| NASDAQ | Above 200 EMA | Risk-on |\n"+
-"| DXY | Weakening | Favours crypto |\n"+
-"| TOTAL3 | Rising | Capital flowing into alts |\n\n"+
-"**Zero of four negative** → **VETO D not active.**\n\n"+
-"---\n\n"+
-"🎯 **ONE-SENTENCE PLAN**\n\n"+
-"The spot accumulation window is open on majors; for leverage, wait for the Fed minutes — no new leveraged position before 22:00.\n\n"+
-"*Ask if you want detail on a specific coin, TOTAL3 or DXY.*",
-
-  psi:
-"Take your finger off the button. Just for a minute — let's talk.\n\n"+
-"What you are feeling has a name: **the revenge trade impulse.** Do not read it as weakness. Your brain is processing the loss as a threat and wants to close that threat *right now*. That is human and normal.\n\n"+
-"But notice something: *\"I have to make it back\"* is not a strategy. It is a **sense of urgency.** And there is no such thing as urgency in this market — the market is not producing that feeling. You are.\n\n"+
-"Yesterday's loss has already happened. A trade opened today will not undo it; it only **opens the door to a second loss.** Losses are a natural part of the system — the point is not to avoid them but to keep them small.\n\n"+
-"---\n\n"+
-"**You are in the red zone.** The Pure Shark signal is unambiguous: if the revenge impulse is present, there is no trading that day.\n\n"+
-"For today I ask one thing:\n\n"+
-"• Do **not** open a new position\n"+
-"• Close the charts, stay away for 24 hours — *Mind Flush*\n"+
-"• Write in your journal: where did I stray from the rule today, and why\n"+
-"• Write them, close the book, do not dwell on it\n\n"+
-"Tomorrow we take a small re-entry trade with 1% of capital. The goal is not to make money — it is to **prove to yourself** that the system still works.\n\n"+
-"---\n\n"+
-"*\"The red zone is not on the chart. It is in the mind.\"*\n\n"+
-"Now tell me: can you really get through today without opening a trade?"
+ "en": {
+  "chart": "**ABC/USDT · 1D · 6.63** (READ)\nRecord: ABC-2026-09-22-01\n\n**RHYTHM · 2019-2026**\n· Cycle: three big rallies (~+%180, ~+%240, ~+%160), each followed by a ~-%75 drop — a regular rhythm (ESTIMATE)\n· Position: ~-%79 from the range high of ~31; in the bottom quarter of the range — accumulation phase (READ — general chart)\n· Whale footprints: light but steady volume at the bottom for 8 weeks; one giant volume day 3 weeks ago while price did not fall — absorption (ESTIMATE)\n· Quietness: volatility far below its long-run norm, price has compressed (ESTIMATE)\n· Shark's view: accumulation 4/4 (WHALE FOOTPRINT) · distribution 2/4 — a strong candidate (long) by rhythm and quiet accumulation at the bottom, weak distribution footprint; not a veto, the decision is below.\n\n| Level | Value | Note |\n|---|---|---|\n| Big picture | accumulation 4/4 · distribution 2/4 | WHALE FOOTPRINT: regular rhythm, quiet accumulation at the bottom — a view, not a decision |\n| Asset / TF | ABC/USDT 1D | CRYPTO · every daily close · scale FULL |\n| Current price | 6.63 | (READ) |\n| Rectangle | 6.18 - 7.42 | width %20 · ideal (READ) |\n| Main trend | SIDEWAYS | the period before the box sits in the same zone (ESTIMATE) |\n| Entry zone | 6.18 - 6.80 | in band: midpoint 6.49 |\n| Exit alarm (T) | 6.15 | structural: 3 ticks below the lower boundary for in-band spot · an alarm, not an order — 1D Once Per Bar Close, closed by hand |\n| Protective order (E) | 5.87 | (CALCULATED) structural - 1 brick (wick buffer) · the only order on the exchange · %2 risk / %11.46 → position ~%17 |\n| Box height | 1.24 | (CALCULATED) 7.42 - 6.18 |\n| Box target | none | no breakout · in band |\n| Renko | brick 0.28 (22.09) · last CLOSED RED 6.72 | brick/price %4.2 |\n| Heiken Ashi | RED (21.09 close) · wicked | not aligned — undecided (READ) |\n| Volume | in band steady | (ESTIMATE) · quiet accumulation present |\n| Veto | structural: — · entry: — | — |\n| Confidence | MEDIUM (3/6) | zero: breakout 5/5 · Renko · Heiken Ashi |\n\n**READING**\n· Clean rectangle: three tops at 7.42, three bottoms at 6.18; width %20 — ideal (READ)\n· Price is inside the band, in the lower half; no new lower low for six weeks (READ)\n· Light but steady volume inside the band — quiet accumulation, an extra confirmation (ESTIMATE)\n· The last four Renko bricks are red; no brick outside the band (READ)\n· Heiken Ashi is undecided; it is never a signal on its own (READ)\n\n**WHAT CHANGES IT**\n· Up: body close above 7.42 + T+1 + a closed green brick outside the band + green Heiken Ashi → leverage long SUITABLE (5/5, confidence recalculated) · spot NONE (price outside the band); box target 8.66\n· Down: body close below 6.18 → spot NONE (the accumulation thesis ends; EXIT if the close is below the exit alarm 6.15, protective order 5.87 on the exchange) · leverage short WAIT: SUITABLE with T+1, a closed red brick outside the band and red Heiken Ashi\n· Retest: after an upside break, if price clears 8.66 on a daily close, a new entry only on a retest of 7.42\n\n**DECISION**\n**SPOT: SUITABLE** — staged buying in the lower half of the band; exit alarm 6.15, protective order 5.87 on the exchange\n**LEVERAGE LONG: CLOSED** — price is inside the box\n**LEVERAGE SHORT: CLOSED** — price is inside the box\nPortfolio gate: open — same-direction risk %0, daily and weekly limits not reached\n\n**THERAPIST**\nA strong rhythm breeds impatience; if the thought \"I'll try it with a little leverage\" comes inside the box, remember — leverage is born outside the box.",
+  "pro": "**SHARK MORNING BULLETIN · 22.09.2026 Tuesday**\nGood morning, Sir.\n\n**TODAY**\n- **Mood:** greed in crypto, optimism in stocks, indifference in commodities\n- **Driver:** the rate-cut expectation\n- 🟡 **Critical moment:** today 17:00 the Fed chair's speech — the first wick is not chased; the decision is taken at the daily close\n\n**1. THE PSYCHOLOGY WAR — SHARK THERAPIST**\n- **Crypto:** greed — Fear & Greed 74, 61 yesterday; short liquidations three times longs\n- **Stocks:** optimism — VIX 14; the bullish share in the AAII survey is above average\n- **Commodities:** indifference — gold in a narrow band, a quiet news flow\n- **Dominant narrative:** \"Rate cuts are coming, the decline is over\" — fed by last week's Fed decision\n- **Trapped side:** those who shorted the rally; liquidations are speeding up the move\n- **The side no one wants to see:** down — greed at 74, a one-sided narrative\n- 🟡 **Today's trap:** fear of missing out — the urge to chase a chart that has left its box\n- **Shark's stance:** \"A missed breakout is not chased.\"\n\n**2. BOARD** (WEB · information; verify prices on the chart)\n- 🟢 BTC 84180 · +%3.4 · 11:38\n- 🟢 ETH 3120 · +%4.1 · 11:38\n- 🟢 S&P 500 6890 · +%0.8 · 21.09 close\n- 🟢 Nasdaq Composite 23410 · +%1.1 · 21.09 close\n- 🟢 Nikkei 225 48210 · +%0.6 · 22.09 close\n- 🔴 Hang Seng 26180 · -%0.4 · 22.09 close\n- 🔴 Gold 4215 · -%0.2 · 11:40\n- 🟢 Brent 64.8 · +%0.6 · 11:40\n\nSource: sample data (a real bulletin uses CoinPaprika · tradingeconomics)\n\n**3. WHAT HAPPENED AND WHY**\n- **Crypto: BTC +%3.4 in 24 hours, altcoins stronger**\n  - Why: last week's Fed decision raised the rate-cut expectation\n  - Reaction: broad-based buying; liquidations skewed to the short side\n- **Stocks: S&P 500 +%0.8, tech leading**\n  - Why: the same rate expectation\n  - Reaction: broad-based buying; most of the index rose\n- **Commodities: gold -%0.2, in a narrow band**\n  - Why: no clear news\n  - Reaction: limited; a quiet news flow\n- **Breaking 11:20 · Commodities: OPEC+ confirmed its output decision**\n  - 🟡 Shark note: an event does not change a channel; a new oil entry is assessed at the close\n\n**4. CALENDAR (Istanbul time)**\n- **Tuesday 17:00 · US · the Fed chair's speech** — the rate expectation, all markets\n- **Wednesday 03:30 · Asia · Japan flash PMI** — Nikkei 225 and the yen\n- **Wednesday 23:05 · Stocks · earnings of a large tech company** — that stock and its sector → no new entry in that stock\n- **Thursday 10:00 · Crypto · an unlock in a large altcoin** — that coin → supply warning\n- **Next week:** next Friday 15:30 · US jobs data\n\n🟡 Wick risk at data hours: entries are staged, the decision is taken at the close.\n\n**5. SHARK ASSESSMENT**\n- **What is priced in:** the rate-cut expectation; broad-based buying, crypto leverage not stretched\n- 🟢 **Long side:** spot inside the box and 5/5 above the box · not sought: chasing a missed breakout\n- 🔴 **Short side:** 5/5 below the box and the retest · not sought: a short at the foot of major support\n- **Open positions:** protective orders on the exchange; smaller size in assets with earnings or an unlock ahead\n\n**Sources**\n- sample output — a real bulletin lists the pages read, with titles and links",
+  "psi": "Take your hand off the keys. One minute — let's just talk.\n\nWhat you are feeling right now has a name: the **revenge trade urge.** Don't see it as weakness — your brain is processing the loss as a threat and wants to close that threat *right now*. That is human and normal.\n\nBut I want you to notice this: *\"I have to win it back\"* is not a strategy, it is a **feeling of urgency.** There is no urgency in the market — the market isn't producing that feeling, you are.\n\nYesterday's loss has already happened. A trade opened today won't bring it back; it only opens the door to a second loss. Losses are a natural part of the system — the point is not to avoid losing but to keep losses small.\n\n**You are in the red zone.** Pure Shark's signal is clear: if the urge for revenge is there, there is no trade that day. My one request for today: don't open a new position, close the chart and don't look for 24 hours — we call this a Mind Flush. In your journal write only where you strayed from the rules today and why; then close it and don't dwell on it.\n\nYou don't have to trade tomorrow. If you do, the normal Shark conditions must be complete and the risk must not exceed 1% of capital. The goal isn't making money; it's seeing that your decision-making works soundly again.\n\n*\"The red zone is not on the chart — it is in the mind.\"*\n\nNow tell me: can you really stay out of trading today?"
  }
 };
+var DEMO_KRIZ = {"tr": "Grafiği şimdilik bir kenara bırakıyorum; yazdığın şey ondan çok daha önemli.\n\nBu bir tanıtım ekranı ve sana buradan gerçek bir cevap veremem. Bu yüzden şunu açıkça söylüyorum: yalnız değilsin. Şu an güvende misin?\n\nKendini tehlikede hissediyorsan lütfen hemen **112**'yi ara. Güvendiğin birine, bir arkadaşına ya da ailenden birine şimdi ulaş ve yanında olmasını iste. Bir uzmanla, bir psikologla ya da doktorunla konuşmak da bu yükü hafifletir.", "en": "I am setting the chart aside for now; what you wrote matters far more.\n\nThis is a demo screen and I cannot give you a real answer from here. So let me say it plainly: you are not alone. Are you safe right now?\n\nIf you feel in danger, please call your local emergency number right away (**112** in Türkiye and across Europe, **911** in the US). Reach out now to someone you trust, a friend or a family member, and ask them to be with you. Talking to a professional, a psychologist or your doctor, can also ease this weight."};
 /* Hangi cevap gosterilecek? */
 var _demoKisaSay = 0;
 function demoCevapSec(metin, gorselVar, ekran){
   var dil = (LANG==='en') ? 'en' : 'tr';
   var t = metin || '';
+  // 0) Kriz (SINIR): analiz ve ornek cevap yok
+  if(RE_KRIZ.test(t)) return DEMO_KRIZ[dil];
 
   // 1) Kisa/sohbet mesaji -> kisa cevap (ayni uzun analizi tekrarlama)
   if(!gorselVar && t.trim().length < 45 && RE_KISA.test(t.trim())){
@@ -1897,26 +1895,43 @@ function demoStream(metin, gorselVar, ekran, onChunk, onDone){
   }, bekleme);
 }
 
+/* API sabitleri: model, API surumu, arama araci (dinamik filtreleme) */
+var MODEL = 'claude-sonnet-5-5';
+var API_SURUMU = '2026-10-21';
+function aramaAraci(ek){
+  var t = {type:'web_search_20260318', name:'web_search', response_inclusion:'excluded'};
+  if(ek) for(var k in ek) t[k] = ek[k];
+  return t;
+}
+function apiBasliklari(){
+  return {'x-api-key':cfg.api_key, 'anthropic-version':API_SURUMU,
+          'content-type':'application/json', 'anthropic-dangerous-direct-browser-access':'true'};
+}
+/* Sistem bloku: cekirdek (onbellekli) */
+function sistemBloklari(sysText){
+  return [{ type:'text', text: sysText, cache_control:{ type:'ephemeral' } }];
+}
+
 function streamAPI(msgs,useSearch,signal,onChunk,onDone,onError,sysOverride,maxTok){
   var sysText = sysOverride || buildSystem();
   var body={
-    model:'claude-sonnet-4-6',
+    model:MODEL,
     max_tokens: maxTok || 8192,
     // Prompt caching: ayni sistem promptu tekrar gonderilince %90 ucuz okunur.
     // Cikti kalitesi DEGISMEZ - sadece faturalandirma degisir.
-    system: [{ type:'text', text: sysText, cache_control:{ type:'ephemeral' } }],
+    system: sistemBloklari(sysText, !!sysOverride),
     messages:msgs,
     stream:true
   };
   if(useSearch){
-    body.tools=[{type:'web_search_20250305',name:'web_search'}];
+    body.tools=[aramaAraci(typeof useSearch==='object' ? useSearch : null)];
   }
   fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
     signal:signal,
     headers:{
       'x-api-key':cfg.api_key,
-      'anthropic-version':'2023-06-01',
+      'anthropic-version':API_SURUMU,
       'content-type':'application/json',
       'anthropic-dangerous-direct-browser-access':'true'
     },
@@ -1995,9 +2010,9 @@ function saveDoc(){
 function delDoc(id){ extraDocs=extraDocs.filter(function(d){return d.id!==id;}); sv('docs',extraDocs); renderDocs(); }
 function renderDocs(){
   var host=document.getElementById('doclist'); if(!host) return;
-  var h='<div class="doc-info">'+T("Buraya ekledigin dokumanlar Shark'in sistem bilgisine dahil edilir. Gömülü çekirdek (v5.6.2, psikoloji, risk, sepet) her zaman aktiftir; buradakiler onun uzerine eklenir.")+'</div>';
+  var h='<div class="doc-info">'+T("Buraya ekledigin dokumanlar Shark'in sistem bilgisine dahil edilir. Gömülü çekirdek (chart protokolü + terapist) her zaman aktiftir; buradakiler onun uzerine eklenir.")+'</div>';
   h+='<div class="doc-core"><div class="doc-core-t">\ud83d\udd12 '+T('Gömülü Çekirdek Dokümanlar (değiştirilemez)')+'</div>'+
-     '<div class="doc-core-list">'+T('Makro Pusula · Grafik Analizi v5.6.2 · Davranış & Psikoloji · Risk Yönetimi (3 kural) · Takip Listesi & Rutin')+'</div></div>';
+     '<div class="doc-core-list">'+T('Büyük Resim · Varlık Kartı · Grafik Analizi · Terapist · Risk %2/%6/%10 · Takip Listesi & Rutin')+'</div></div>';
   if(!extraDocs.length){
     h+='<div class="empty">'+T('Henüz ek doküman yok. Yeni bilgi/kural eklemek için butonu kullan.')+'</div>';
   } else {
@@ -2018,14 +2033,33 @@ function saveJournal(){
   var e={id:String(Date.now()),date:val('jf-date')||today(),coin:val('jf-coin').toUpperCase(),
     dir:val('jf-dir'),entry:val('jf-entry'),stop:val('jf-stop'),pnl:val('jf-pnl'),
     result:val('jf-result'),rule:val('jf-rule'),reason:val('jf-reason'),note:val('jf-note')};
-  if(!e.coin){ alert(T('Koin adı gerekli.')); return; }
+  if(!e.coin){ alert(T('Sembol gerekli.')); return; }
   jdata.unshift(e); sv('journal',jdata); closeModal('jmodal'); renderJournal();
   clearVals(['jf-coin','jf-entry','jf-stop','jf-pnl','jf-reason','jf-note']);
 }
 function delJournal(id){ jdata=jdata.filter(function(e){return e.id!==id;}); sv('journal',jdata); renderJournal(); }
+function _kar(r){ return r==='Kâr'||r==='Kar'; }
+function yedekAl(){
+  var o={uygulama:'pure-shark',tarih:today(),journal:jdata,portfolio:pdata,watchlist:ld('watchlist',[]),calendar:ld('calendar',[])};
+  var s=JSON.stringify(o);
+  var elle=function(){ prompt(T('Yedeği kopyalayın:'), s); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(s).then(function(){ alert(T('Yedek panoya kopyalandı. Güvenli bir yere yapıştırın.')); }, elle);
+  } else elle();
+}
+function yedekYukle(){
+  var s=prompt(T('Yedek metnini yapıştırın:'));
+  if(s===null||s===undefined||String(s).trim()==='') return;
+  var o; try{ o=JSON.parse(s); }catch(e){ alert(T('Yedek okunamadı.')); return; }
+  if(!o||o.uygulama!=='pure-shark'||!Array.isArray(o.journal)||!Array.isArray(o.portfolio)){ alert(T('Bu bir Pure Shark yedeği değil.')); return; }
+  if(!confirm(T('Mevcut günlük, portföy, izleme listesi ve takvim yedekle DEĞİŞTİRİLECEK. Devam edilsin mi?'))) return;
+  jdata=o.journal; pdata=o.portfolio; sv('journal',jdata); sv('portfolio',pdata);
+  sv('watchlist',Array.isArray(o.watchlist)?o.watchlist:[]); sv('calendar',Array.isArray(o.calendar)?o.calendar:[]);
+  try{ location.reload(); }catch(e){}
+}
 function renderJournal(){
   var wins=0,losses=0,ok=0;
-  for(var i=0;i<jdata.length;i++){ if(jdata[i].result==='Kar')wins++; if(jdata[i].result==='Zarar')losses++; if(jdata[i].rule==='Evet')ok++; }
+  for(var i=0;i<jdata.length;i++){ if(_kar(jdata[i].result))wins++; if(jdata[i].result==='Zarar')losses++; if(jdata[i].rule==='Evet')ok++; }
   setText('jst-total',String(jdata.length));
   setText('jst-win',String(wins)); setText('jst-loss',String(losses));
   setText('jst-rule',jdata.length?Math.round(ok/jdata.length*100)+'%':'-');
@@ -2034,11 +2068,11 @@ function renderJournal(){
   var h='';
   for(var k=0;k<jdata.length;k++){
     var e=jdata[k];
-    var bc=e.result==='Kar'?'cgreen':e.result==='Zarar'?'cred':'cgold';
+    var bc=_kar(e.result)?'cgreen':e.result==='Zarar'?'cred':'cgold';
     h+='<div class="card '+bc+'"><div class="cardtop"><div class="cardleft">'+
        '<span class="cardcoin">'+esc(e.coin)+'</span>'+
        '<span class="badge bgold">'+esc(e.dir)+'</span>'+
-       '<span class="badge '+(e.result==='Kar'?'bgreen':e.result==='Zarar'?'bred':'byellow')+'">'+esc(e.result)+'</span>'+
+       '<span class="badge '+(_kar(e.result)?'bgreen':e.result==='Zarar'?'bred':'byellow')+'">'+esc(e.result)+'</span>'+
        '<span class="badge '+(e.rule==='Evet'?'bgreen':'bred')+'">Kural: '+esc(e.rule)+'</span>'+
        (e.pnl?'<span class="pnl '+(e.pnl.charAt(0)==='+'?'cg':'cr')+'">'+esc(e.pnl)+'</span>':'')+
        '</div><div class="cardright"><span class="cdate">'+esc(e.date)+'</span>'+
@@ -2053,47 +2087,167 @@ function renderJournal(){
 /* ---------- Portfolio ---------- */
 function savePortfolio(){
   var p={id:String(Date.now()),date:today(),coin:val('pf-coin').toUpperCase(),dir:val('pf-dir'),
-    lev:val('pf-lev'),entry:val('pf-entry'),stop:val('pf-stop'),tp1:val('pf-tp1'),tp2:val('pf-tp2'),
-    tp3:val('pf-tp3'),size:val('pf-size'),status:'Aktif'};
-  if(!p.coin){ alert(T('Koin adı gerekli.')); return; }
+    lev:val('pf-lev'),entry:val('pf-entry'),stop:val('pf-stop'),trail:val('pf-trail'),emir:val('pf-emir'),liq:val('pf-liq'),
+    size:val('pf-size')||'2',status:'Aktif',borsada:'Doğrulanmadı',kalan:'100'};
+  if(!p.coin){ alert(T('Sembol gerekli.')); return; }
+  if(p.dir==='Short' && p.lev==='Spot'){ alert(T('Spotta short yoktur — short yalnız kaldıraçta (N=2 sabit).')); return; }
+  /* koruma emri bos kalabilir - ilk gece yapisal - 1 brick olarak hesaplanir */
   pdata.unshift(p); sv('portfolio',pdata); closeModal('pmodal'); renderPortfolio();
-  clearVals(['pf-coin','pf-entry','pf-stop','pf-tp1','pf-tp2','pf-tp3','pf-size']);
+  clearVals(['pf-coin','pf-entry','pf-stop','pf-trail','pf-emir','pf-liq','pf-size']);
 }
-function delPortfolio(id){ pdata=pdata.filter(function(p){return p.id!==id;}); sv('portfolio',pdata); renderPortfolio(); }
-function setPortStatus(id,s){ for(var i=0;i<pdata.length;i++) if(pdata[i].id===id) pdata[i].status=s; sv('portfolio',pdata); renderPortfolio(); }
+function _pyon(p){ return p.dir==='Short' ? -1 : 1; }
+function _pspot(p){ return p.dir==='Spot' || p.lev==='Spot'; }
+function _likUyari(p){ if(!p||p.lev==='Spot') return false; var L=_num(p.liq), E=_num(p.emir); if(L===null||E===null) return false; return _pyon(p)*(E-L)<=0; }
+function _pn(p){ return _pspot(p) ? 3 : 2; }   /* N kanaldan SABIT - kaldirac 2 (long+short), spot 3 (yalniz long); secilmez */
+function _num(x){ var v=parseFloat(String(x===undefined||x===null?'':x).replace(',','.')); return isNaN(v)?null:v; }
+function _tik(p){ var t=_num(p.tik); if(t) return t; var s=String(p.entry||'').replace(',','.'); var i=s.indexOf('.');
+  return Math.pow(10,-(i<0?0:s.length-i-1)); }
+function _ond(p){ return Math.max(0,Math.round(-Math.log(_tik(p))/Math.LN10)); }
+function _yaz(p,x){ return (x===null||x===undefined||isNaN(x))?'-':Number(x).toFixed(_ond(p)); }
+function _tpListe(p){ var s=String(p.tp||''); var parca=s.indexOf(';')>=0?s.split(';'):s.split(/[\s,]+/);
+  return parca.map(_num).filter(function(x){return x!==null;}).sort(function(a,b){return a-b;}); }
+function _pkilit(p){
+  var g=_num(p.entry), e=_num(p.emir);   /* garanti yalniz borsadaki emirden */
+  if(g===null||e===null||g<=0) return null;
+  return _pyon(p)*(e-g)/g*100;
+}
+// HESAP KARTI - felaket YOK. Long: T = max(yapisal, O-(N-1)B-3tik, dunku T); Short ayna: T = min(yapisal, O+(N-1)B+3tik, dunku T).
+// N SABIT (secilmez): kaldirac 2 (long+short), spot 3 (yalniz long).
+function yonetHesap(p,B,O,K,fiyat,koruma){
+  var s=_pyon(p), of=3*_tik(p), Td=_num(p.trail), Y=_num(p.stop), T,E,karar,esik,T2;
+  var kr=(koruma===undefined||koruma===null)?null:koruma;
+  var ad=[(Y!==null?Y-s*B:null),(kr!==null?kr-s*B:null),_num(p.emir)].filter(function(x){return x!==null;});
+  var n=_pn(p);
+  if(s>0){ T=O-(n-1)*B-of; if(Y!==null) T=Math.max(T,Y); if(Td!==null) T=Math.max(T,Td);
+    E=ad.length?Math.min(Math.max.apply(null,ad),T):null;
+    karar=K<T?'ÇIK':((fiyat!==null&&fiyat<T)?'İZLE':'TUT');
+    esik=O+2*B; T2=Math.max(T,O+B-(n-1)*B-of);
+  } else { T=O+(n-1)*B+of; if(Y!==null) T=Math.min(T,Y); if(Td!==null) T=Math.min(T,Td);
+    E=ad.length?Math.max(Math.min.apply(null,ad),T):null;
+    karar=K>T?'ÇIK':((fiyat!==null&&fiyat>T)?'İZLE':'TUT');
+    esik=O-2*B; T2=Math.min(T,O-B+(n-1)*B+of);
+  }
+  var ileri=_tpListe(p).filter(function(x){return s>0?x>K:x<K;});
+  var tpS=ileri.length?(s>0?ileri[0]:ileri[ileri.length-1]):null;
+  return {T:T,E:E,karar:karar,esik:esik,T2:T2,uzak:s*(K-T)/K*100,tp:tpS,tpUzak:tpS!==null?Math.abs(tpS-K)/K*100:null};
+}
+var _ymId=null;
+function yonetAc(id){
+  for(var i=0;i<pdata.length;i++) if(pdata[i].id===id){ var p=pdata[i]; _ymId=id;
+    var h=document.getElementById('ym-baslik'); if(h) h.textContent=T('Gece Güncellemesi')+' — '+p.coin+' '+p.dir;
+    clearVals(['ym-brick','ym-taban','ym-kapanis','ym-fiyat','ym-koruma']);
+    var alan={'ym-tik':p.tik||'','ym-tp':p.tp||'','ym-kalan':p.kalan||'100'};
+    for(var k in alan){ var e=document.getElementById(k); if(e) e.value=alan[k]; }
+    var b=document.getElementById('ym-borsada'); if(b&&p.borsada) b.value=p.borsada;
+    var a=document.getElementById('ym-alarm'); if(a&&p.alarm) a.value=p.alarm;
+    openModal('ymodal'); return; }
+}
+function yonetKaydet(){
+  for(var i=0;i<pdata.length;i++) if(pdata[i].id===_ymId){ var p=pdata[i];
+    var B=_num(val('ym-brick')), O=_num(val('ym-taban')), K=_num(val('ym-kapanis')), fy=_num(val('ym-fiyat')), kr=_num(val('ym-koruma'));
+    if(B===null||O===null||K===null||B<=0){
+      alert(T('Brick, taban ve kapanış gerekli — Renko başlığından okuyun. Veri yoksa kaydetmeyin; dünkü emir korunur.')); return; }
+    if(val('ym-tik')) p.tik=val('ym-tik');
+    p.tp=val('ym-tp')||''; p.kalan=val('ym-kalan')||p.kalan||'100';
+    var h=yonetHesap(p,B,O,K,fy,kr);
+    p.trail=_yaz(p,h.T); if(h.E!==null) p.emir=_yaz(p,h.E); p.karar=h.karar; p.son=today(); p.kapanis=String(K);
+    p.borsada=val('ym-borsada')||'Doğrulanmadı'; p.alarm=val('ym-alarm')||'Kurulmadı';
+    p.buGece=(_pyon(p)>0?'≥ ':'≤ ')+_yaz(p,h.esik)+' → '+T('çıkış alarmı')+' '+_yaz(p,h.T2);
+    p.tpS=h.tp!==null?_yaz(p,h.tp)+' (%'+h.tpUzak.toFixed(1)+')':'';
+    if(h.karar==='ÇIK'){ if(!p.cikMs) p.cikMs=Date.now(); }
+    sv('portfolio',pdata); closeModal('ymodal'); renderPortfolio();
+    if(h.karar==='ÇIK') alert(T('ÇIK geri alınmaz — pozisyonu ilk fırsatta kapatın.'));
+    return; }
+}
+function guncellePoz(id){
+  for(var i=0;i<pdata.length;i++) if(pdata[i].id===id){
+    var p=pdata[i], s=_pyon(p);
+    var tr=prompt(T('Yeni çıkış alarmı:'), p.trail||''); if(tr===null) return;
+    var em=prompt(T('Yeni koruma emri:'), p.emir||''); if(em===null) return;
+    var eT=_num(p.trail), yT=_num(tr), eE=_num(p.emir), yE=_num(em);
+    if((eT!==null&&yT!==null&&s*(yT-eT)<0)||(eE!==null&&yE!==null&&s*(yE-eE)<0)){
+      alert(T('Çıkış alarmı ve koruma emri asla aşağı inmez — bu değer geri alınamaz.')); return;
+    }
+    p.trail=tr; p.emir=em; sv('portfolio',pdata); renderPortfolio(); return;
+  }
+}
+function _korumasiz(p){ return (p.borsada!=='Doğrulandı'&&p.borsada!=='Enstrümanda yok')||p.alarm!=='Kuruldu'; }
+function _bayrak(p){
+  var b=[]; if(p.status!=='Aktif') return b;
+  if(p.cikMs){ var g=Math.floor((Date.now()-p.cikMs)/86400000); b.push(g>=1?T('GECİKMİŞ')+' '+g+' '+T('gün'):T('ÇIK VERİLDİ')); }
+  if(p.borsada==='Enstrümanda yok') b.push(T('EMİR YOK (enstrüman)'));
+  if(_korumasiz(p)) b.push(T('KORUMASIZ'));
+  if(p.son!==today()) b.push(T('Bugün güncellenmedi'));
+  return b;
+}
+function geceTablosu(){
+  var sat=['POZİSYON YÖNETİMİ · '+today()+' · uygulamadan (dünkü tablo)',
+           '| Varlık | Yön | Kapanış | Çıkış alarmı | Koruma emri | Borsada | Kilitli kâr | Sonraki TP | Kalan | Karar | Bayrak |','|---|---|---|---|---|---|---|---|---|---|---|'];
+  for(var k=0;k<pdata.length;k++){ var p=pdata[k]; if(p.status!=='Aktif') continue; var kl=_pkilit(p);
+    sat.push('| '+p.coin+' | '+p.dir+' | '+(p.kapanis||'-')+' | '+(p.trail||'-')+' | '+(p.emir||'-')+' | '+(p.borsada||'Doğrulanmadı')+
+      ' | '+(kl===null?'-':(kl>=0?'+%':'-%')+Math.abs(kl).toFixed(1))+' | '+(p.tpS||'-')+' | %'+(p.kalan||'100')+' | '+(p.karar||'-')+' | '+(_bayrak(p).join(' · ')||'-')+' |'); }
+  var metin=sat.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(metin).then(function(){ alert(T('Kopyalandı — sohbete yapıştırın.')); },
+      function(){ prompt(T('Kopyalayın:'), metin); });
+  } else { prompt(T('Kopyalayın:'), metin); }
+  return metin;
+}
 function renderPortfolio(){
   var list=document.getElementById('plist'); if(!list) return;
   if(!pdata.length){ list.innerHTML='<div class="empty">'+T('Açık pozisyon yok.')+'</div>'; return; }
-  var active=0; for(var a=0;a<pdata.length;a++) if(pdata[a].status==='Aktif') active++;
-  var STAT=['Aktif','TP1 Alindi','TP2 Alindi','Kapatildi'];
-  var h='<div class="listinfo">Aktif: <b>'+active+'</b> / Toplam: '+pdata.length+'</div>';
-  for(var k=0;k<pdata.length;k++){
-    var p=pdata[k];
-    var bc=p.status==='Aktif'?'cgreen':p.status.indexOf('TP')===0?'cyellow':'cgold';
-    h+='<div class="card '+bc+'"><div class="cardtop"><div class="cardleft">'+
+  var STAT=['Aktif','Kapatildi'], active=0, rl=0, rs=0, korumasiz=0;
+  for(var a=0;a<pdata.length;a++){
+    var q=pdata[a]; if(q.status && q.status.indexOf('TP')===0) q.status='Aktif';
+    if(q.status!=='Aktif') continue; active++;
+    if(_korumasiz(q)){ korumasiz++; continue; }
+    var kq=_pkilit(q), r=_num(q.size); if(r===null) r=2;
+    if(q.borsada==='Doğrulandı' && kq!==null && kq>=0) continue;
+    if(_pyon(q)<0) rs+=r; else rl+=r;
+  }
+  function rr(x){ return '<b'+(x>6?' class="cr"':'')+'>%'+x.toFixed(1)+'</b> / %6'+(x>6?' — '+T('Tavan aşıldı'):''); }
+  var h='<div class="listinfo">Aktif: <b>'+active+'</b> / Toplam: '+pdata.length+
+        (korumasiz?' · <b class="cr">'+T('Korumasız')+': '+korumasiz+'</b>':'')+'<br>'+
+        T('Aynı yön risk')+' · Long: '+rr(rl)+' · Short: '+rr(rs)+' · '+T('İki yön toplam')+': <b'+(rl+rs>10?' class="cr"':'')+'>%'+(rl+rs).toFixed(1)+'</b> / %10'+(rl+rs>10?' — '+T('Tavan aşıldı'):'')+
+        (korumasiz?' · <span class="cr">'+T('portföy kapısı KAPALI')+'</span>':'')+
+        '<br><span class="minibtn" onclick="geceTablosu()">'+T('Gece tablosunu kopyala')+'</span></div>';
+  var sirali=pdata.slice().sort(function(x,y){ return (_bayrak(y).length?1:0)-(_bayrak(x).length?1:0); });
+  for(var k=0;k<sirali.length;k++){
+    var p=sirali[k], kl=_pkilit(p), kilitli=(kl!==null&&kl>=0&&p.borsada==='Doğrulandı'), bay=_bayrak(p);
+    var bc=p.status==='Aktif'?(bay.length?'cred':(kilitli?'cgreen':'cyellow')):'cgold';
+    h+='<div class="card '+bc+'">'+(bay.length?'<div class="cardsub"><b class="cr">'+esc(bay.join(' · '))+'</b></div>':'')+
+       '<div class="cardtop"><div class="cardleft">'+
        '<span class="cardcoin">'+esc(p.coin)+'</span>'+
        '<span class="badge bgold">'+esc(p.dir)+'</span>'+
-       '<span class="badge bgold">'+esc(p.lev)+'</span>'+
-       '<span class="badge '+(p.status==='Aktif'?'bgreen':'byellow')+'">'+esc(p.status)+'</span>'+
+       '<span class="badge bgold">'+esc(p.lev)+' · N'+_pn(p)+'</span>'+
+       (p.karar&&p.status==='Aktif'?'<span class="badge '+(p.karar==='TUT'?'bgreen':(p.karar==='İZLE'?'byellow':'bred'))+'">'+esc(p.karar)+'</span>':'')+
        '</div><div class="cardright"><span class="delbtn" onclick="delPortfolio(\''+p.id+'\')">Kapat</span></div></div>'+
-       '<div class="cardsub">Giriş: <b>'+esc(p.entry)+'</b>'+
-       (p.stop?'  Stop: <span class="cr">'+esc(p.stop)+'</span>':'')+
-       (p.tp1?'  TP1: <span class="cg">'+esc(p.tp1)+'</span>':'')+
-       (p.tp2?'  TP2: <span class="cg">'+esc(p.tp2)+'</span>':'')+
-       (p.tp3?'  TP3: <span class="cg">'+esc(p.tp3)+'</span>':'')+
-       (p.size?'  Boyut: '+esc(p.size):'')+'</div><div class="btnrow">';
+       '<div class="cardsub">'+T('Giriş')+': <b>'+esc(p.entry)+'</b>'+
+       (p.stop?'  '+T('Yapısal stop')+': <span class="cr">'+esc(p.stop)+'</span>':'')+
+       (p.trail?'  '+T('Çıkış alarmı')+': <span class="cg">'+esc(p.trail)+'</span>':'')+
+       (p.emir?'  '+T('Koruma emri')+': <b>'+esc(p.emir)+'</b> ('+esc(T(p.borsada||'Doğrulanmadı'))+')':'')+
+       (_likUyari(p)?'<br><b class=\"cr\">'+T('Koruma emri likidasyonun ötesinde değil: emir işlevsiz — kaldıracı düşür.')+'</b>':'')+
+       (kl!==null?'  '+T('Kilitli kâr')+': <span class="'+(kilitli?'cg':'cr')+'">'+(kl>=0?'+':'')+kl.toFixed(1)+'%</span>':'')+
+       (p.size?'  Risk: %'+esc(p.size):'')+
+       (p.tpS&&p.status==='Aktif'?'<br>'+T('Sonraki TP')+': '+esc(p.tpS)+' · '+T('kalan')+' %'+esc(p.kalan||'100'):'')+
+       (p.buGece&&p.status==='Aktif'?'<br>'+T('Bu gece')+': '+T('kapanış')+' '+esc(p.buGece):'')+'</div><div class="btnrow">';
     for(var s=0;s<STAT.length;s++) h+='<span class="minibtn'+(p.status===STAT[s]?' act':'')+'" onclick="setPortStatus(\''+p.id+'\',\''+STAT[s]+'\')">'+STAT[s]+'</span>';
+    if(p.status==='Aktif') h+='<span class="minibtn" onclick="yonetAc(\''+p.id+'\')">'+T('Gece güncelle')+'</span>'+
+                           '<span class="minibtn" onclick="guncellePoz(\''+p.id+'\')">'+T('Emir güncelle')+'</span>';
     h+='</div></div>';
   }
   list.innerHTML=h;
 }
+function delPortfolio(id){ pdata=pdata.filter(function(p){return p.id!==id;}); sv('portfolio',pdata); renderPortfolio(); }
+function setPortStatus(id,s){ for(var i=0;i<pdata.length;i++) if(pdata[i].id===id) pdata[i].status=s; sv('portfolio',pdata); renderPortfolio(); }
+
 
 /* ---------- Watchlist ---------- */
 var STRUCTS=['Rectangle','Breakout','Breakdown','Accumulation','Distribution','Kaos','Takip'];
 function saveWatch(){
   var c={id:String(Date.now()),added:today(),coin:val('wf-coin').toUpperCase(),ex:val('wf-ex'),
     struct:val('wf-struct'),atr:val('wf-atr'),brick:val('wf-brick'),note:val('wf-note')};
-  if(!c.coin){ alert(T('Koin adı gerekli.')); return; }
+  if(!c.coin){ alert(T('Sembol gerekli.')); return; }
   wdata.push(c); sv('watchlist',wdata); closeModal('wmodal'); renderWatchlist();
   clearVals(['wf-coin','wf-atr','wf-brick','wf-note']);
 }
@@ -2101,7 +2255,7 @@ function delWatch(id){ wdata=wdata.filter(function(c){return c.id!==id;}); sv('w
 function setStruct(id,s){ for(var i=0;i<wdata.length;i++) if(wdata[i].id===id) wdata[i].struct=s; sv('watchlist',wdata); renderWatchlist(); }
 function renderWatchlist(){
   var list=document.getElementById('wlist'); if(!list) return;
-  if(!wdata.length){ list.innerHTML='<div class="empty">'+T('Takip listesi boş. Koin ekleyin.')+'</div>'; return; }
+  if(!wdata.length){ list.innerHTML='<div class="empty">'+T('Takip listesi boş. Sembol ekleyin.')+'</div>'; return; }
   var h='';
   for(var k=0;k<wdata.length;k++){
     var c=wdata[k];
@@ -2163,17 +2317,18 @@ function calGuncelle(){
   var dil = (LANG === 'en') ? 'ENGLISH' : 'TURKISH';
 
   var istek =
-    'Bugun ' + bugun + '. Web aramasi yaparak ONUMUZDEKI 90 GUN icindeki kripto ve makro '+
+    'Bugun ' + bugun + '. Web aramasi yaparak ONUMUZDEKI 90 GUN icindeki kripto, hisse, emtia ve ekonomi '+
     'olaylarini bul. SHARK SUZGECI UYGULA:\n'+
     '- SADECE piyasayi gercekten hareket ettirebilecek olaylari al (ACIL / ONEMLI).\n'+
     '- GURULTU olanlari ALMA: sponsorlu duyurular, kucuk borsa listelemeleri, '+
     'influencer aciklamalari, rutin proje guncellemeleri, tahmin/spekulasyon haberleri.\n'+
     '- Oncelik sirasi: Fed faiz karari ve tutanaklar, CPI/PCE/istihdam verileri, '+
     'FOMC, buyuk regulasyon/SEC/CFTC kararlari, ETF kararlari, buyuk token unlock, '+
-    'halving, onemli ag yukseltmeleri (upgrade), buyuk endeks incelemeleri.\n'+
+    'halving, onemli ag yukseltmeleri (upgrade), buyuk endeks incelemeleri, '+
+    'buyuk sirket bilancolari (NVDA, AAPL, MSFT, TSLA gibi), OPEC+ toplantilari.\n'+
     '- Onem seviyesi: "red" = piyasayi sert hareket ettirebilir (Fed karari, CPI, buyuk regulasyon). '+
     '"yellow" = dikkat gerektirir ama sok etkisi dusuk. "green" seviyesini KULLANMA.\n'+
-    '- En fazla 12 olay. Tarihi kesin olmayanlari ALMA.\n\n'+
+    '- En fazla 15 olay. Tarihi kesin olmayanlari ALMA.\n\n'+
     'CIKTI: SADECE saf JSON dizisi dondur. Aciklama, markdown, kod bloku YAZMA.\n'+
     'Bicim: [{"date":"YYYY-MM-DD","title":"kisa baslik","level":"red|yellow"}]\n'+
     'Basliklar ' + dil + ' olsun ve KISA olsun (en fazla 45 karakter).';
@@ -2451,7 +2606,7 @@ function drawSharkFrame(){ /* logo artik <img> - canvas dongusu yok */ }
 /* =====================================================================
    SPLASH + INIT
    ===================================================================== */
-var SPLASH_MSGS=['Makro pusula kalibre ediliyor...','Veto motoru yükleniyor...',
+var SPLASH_MSGS=['Varlık kartı hazırlanıyor...','Veto motoru yükleniyor...',
   'Chart analiz protokolü hazırlanıyor...','Web arama bağlantısı açılıyor...',
   'Risk mimarisi kuruluyor...','Shark radar sistemi aktif.'];
 
