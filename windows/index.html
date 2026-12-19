@@ -860,8 +860,8 @@ var I18N = {
 "Liste okunuyor...": "Reading the list...",
 "OKX açık verisi · anahtar gerekmez · karar ve emir yok": "OKX public data · no key needed · no decisions, no orders",
 "Liste Türkçedir (bilgisayardaki radarla aynı metin).": "The list is in Turkish (the same text as the radar on the computer).",
-"Henüz günlük tarama yok. Tara düğmesiyle başlatın; yaklaşık 1-2 dakika sürer.": "No daily scan yet. Start it with Scan; it takes about 1-2 minutes.",
-"Haftalık büyük resim: hacimce ilk 100 coin, 1500 günlük geçmiş. Tara düğmesiyle başlatın; yaklaşık 2-3 dakika sürer.": "Weekly big picture: the top 100 coins by volume, 1500 days of history. Start it with Scan; it takes about 2-3 minutes.",
+"Henüz günlük tarama yok. Tara düğmesiyle başlatın; yaklaşık 30-60 saniye sürer.": "No daily scan yet. Start it with Scan; it takes about 30-60 seconds.",
+"Haftalık büyük resim: hacimce ilk 100 coin, 1500 günlük geçmiş. Tara düğmesiyle başlatın; yaklaşık 1 dakika sürer.": "Weekly big picture: the top 100 coins by volume, 1500 days of history. Start it with Scan; it takes about 1 minute.",
 "Bu tarayıcı radarı çalıştıramıyor. Uygulamayı güncel Chrome ya da Edge ile açın.": "This browser cannot run the radar. Open the app in an up-to-date Chrome or Edge.",
 "İnternet bağlantısı yok.": "No internet connection.",
 "Tarama durduruldu. Önceki liste duruyor.": "Scan stopped. The previous list is kept.",
@@ -4152,8 +4152,8 @@ function renderRadar(){
          '<div id="radarliste">' + SharkRadar.htmlListe(k.metin) + '</div>';
   } else if(RADAR.calisiyor !== tur){
     h += '<div class="empty">' + (tur === 'gunluk' ?
-      T('Henüz günlük tarama yok. Tara düğmesiyle başlatın; yaklaşık 1-2 dakika sürer.') :
-      T('Haftalık büyük resim: hacimce ilk 100 coin, 1500 günlük geçmiş. Tara düğmesiyle başlatın; yaklaşık 2-3 dakika sürer.')) + '</div>';
+      T('Henüz günlük tarama yok. Tara düğmesiyle başlatın; yaklaşık 30-60 saniye sürer.') :
+      T('Haftalık büyük resim: hacimce ilk 100 coin, 1500 günlük geçmiş. Tara düğmesiyle başlatın; yaklaşık 1 dakika sürer.')) + '</div>';
   }
   el.innerHTML = h;
   var b = document.getElementById('radarbtn'); if(b) b.textContent = RADAR.calisiyor ? T('Durdur') : T('Tara');
