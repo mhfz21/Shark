@@ -155,6 +155,26 @@ button,input,select,textarea{font-family:inherit;-webkit-appearance:none}
 .statv{font-size:1.4rem;font-weight:700;color:var(--gold)}
 .statl{font-size:.68rem;color:var(--text3);margin-top:2px}
 .empty{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;color:var(--text3);font-size:.84rem}
+.rsec{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.rsec .minibtn{font-size:.74rem;padding:6px 11px}
+.rprog{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;font-size:.78rem;color:var(--text2)}
+.rbar{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-top:8px}
+.rbar>i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.rhata{background:var(--bg3);border:1px solid var(--red);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;font-size:.8rem;color:var(--text)}
+.rkop{color:var(--gold2);cursor:pointer;text-decoration:underline}
+#radarliste .rbas{font-weight:700;color:var(--gold);font-size:.92rem;margin:4px 0 2px}
+#radarliste .ralt{color:var(--text3);font-size:.74rem;margin-bottom:10px}
+#radarliste h3.rb{font-size:.86rem;color:var(--gold2);margin:20px 0 8px;padding:8px 10px;background:var(--bg3);border-left:3px solid var(--gold);border-radius:6px}
+#radarliste h4{font-size:.8rem;font-weight:600;color:var(--text);margin:14px 0 6px;padding:6px 9px;border-radius:6px;background:var(--bg2);border-left:3px solid var(--text3)}
+#radarliste h4.ry{border-left-color:var(--green)} #radarliste h4.rk{border-left-color:var(--red)} #radarliste h4.rs{border-left-color:var(--yellow)}
+#radarliste ul.rl{list-style:none;margin:0 0 6px;padding:0}
+#radarliste ul.rl li{padding:8px 9px;border-bottom:1px solid var(--border);font-size:.8rem;line-height:1.5;color:var(--text2)}
+#radarliste ul.rl li b{color:var(--text);font-size:.84rem}
+#radarliste .rn{color:var(--text3);font-size:.72rem}
+#radarliste .rtv{display:block;margin-top:3px;font-size:.74rem;color:var(--text3)}
+#radarliste .rtv a{color:var(--gold2);text-decoration:none;margin-left:2px}
+#radarliste p.rp{font-size:.78rem;color:var(--text3);line-height:1.55;margin:8px 0}
+#radarliste p.ra{font-size:.74rem;color:var(--text3);margin-top:18px;line-height:1.5}
 .listinfo{font-size:.78rem;color:var(--text3);margin-bottom:9px}
 .card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;margin-bottom:8px}
 .card.cgreen{border-left:3px solid var(--green)}
@@ -375,6 +395,11 @@ textarea.mfi{resize:vertical;min-height:120px;font-family:inherit;line-height:1.
 <div class="screen" id="scr-calendar">
   <div class="schead"><span class="sctitle">Piyasa Takvimi</span><button class="scbtn" id="calbtn" onclick="calGuncelle()">Güncelle</button><button class="scbtn" onclick="openModal('cmodal')">+ Etkinlik</button></div>
   <div class="scbody"><div id="clist"></div></div>
+</div>
+
+<div class="screen" id="scr-radar">
+  <div class="schead"><span class="sctitle">Shark Radar</span><button class="scbtn" id="radarbtn" onclick="radarDugme()">Tara</button></div>
+  <div class="scbody"><div id="radarbody"></div></div>
 </div>
 
 <div class="screen" id="scr-docs">
@@ -783,6 +808,28 @@ function md(t){
    DIL SISTEMI (TR / EN) - tek dosya, menuden degistirilebilir
    ===================================================================== */
 var I18N = {
+"Tara": "Scan",
+"Durdur": "Stop",
+"Günlük liste": "Daily list",
+"Haftalık büyük resim": "Weekly big picture",
+"Taranıyor": "Scanning",
+"Son tarama": "Last scan",
+"Metni kopyala": "Copy text",
+"dk": "min",
+"sn": "s",
+"Mumlar okunuyor": "Reading candles",
+"Büyük resim okunuyor": "Reading the big picture",
+"Liste okunuyor...": "Reading the list...",
+"OKX açık verisi · anahtar gerekmez · karar ve emir yok": "OKX public data · no key needed · no decisions, no orders",
+"Liste Türkçedir (bilgisayardaki radarla aynı metin).": "The list is in Turkish (the same text as the radar on the computer).",
+"Henüz günlük tarama yok. Tara düğmesiyle başlatın; yaklaşık 1-2 dakika sürer.": "No daily scan yet. Start it with Scan; it takes about 1-2 minutes.",
+"Haftalık büyük resim: hacimce ilk 100 coin, 1500 günlük geçmiş. Tara düğmesiyle başlatın; yaklaşık 2-3 dakika sürer.": "Weekly big picture: the top 100 coins by volume, 1500 days of history. Start it with Scan; it takes about 2-3 minutes.",
+"Bu tarayıcı radarı çalıştıramıyor. Uygulamayı güncel Chrome ya da Edge ile açın.": "This browser cannot run the radar. Open the app in an up-to-date Chrome or Edge.",
+"İnternet bağlantısı yok.": "No internet connection.",
+"Tarama durduruldu. Önceki liste duruyor.": "Scan stopped. The previous list is kept.",
+"Tarama tamamlanamadı": "The scan could not be completed",
+"Liste panoya kopyalandı": "List copied to the clipboard",
+"istek yanıtsız kaldı; o varlıklar bu listede eksik olabilir. Yeniden taramak için Tara.": "requests went unanswered; those assets may be missing from this list. Press Scan to rescan.",
 "Günün piyasa bülteni — kripto, hisse, emtia: önce psikoloji savaşı (Shark Terapist), sonra pano, ne oldu ve neden (son dakika dahil), takvim ve Shark değerlendirmesi. Cumartesi ve Pazar haftalık gelir. Sonra açık pozisyonların ve takip listen için detay isteyebilirsin.": "Today’s market bulletin — crypto, stocks, commodities: first the psychology war (Shark Therapist), then the board, what happened and why (breaking news included), the calendar and the Shark assessment. On Saturday and Sunday it is weekly. Then you can ask for detail on your open positions and watchlist.",
 "Ne oldu, neden": "What happened, why",
 "Shark değerlendirmesi": "Shark assessment",
@@ -1105,6 +1152,7 @@ var NAV = [
   {ic:'<img class="ic-brain" src="data:image/png;base64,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">', lb:'Terapist', k:'chat', type:'chat', mode:'psi'},
   {ic:'\ud83d\udcca', lb:'Grafik Analizi', k:'chart',   type:'chat', prompt:'chart'},
   {ic:'\ud83c\udf05', lb:'Haber Bülteni', k:'pro',    type:'chat', prompt:'pro'},
+  {ic:'\ud83d\udce1', lb:'Shark Radar', k:'radar',    type:'screen'},
   {sep:true},
   {ic:'\ud83d\udcd4', lb:'Günlük', k:'journal',      type:'screen'},
   {ic:'\ud83d\udcc8', lb:'Portföy', k:'portfolio',    type:'screen'},
@@ -1214,6 +1262,7 @@ function go(k){
     else if(k==='watchlist') renderWatchlist();
     else if(k==='calendar') renderCalendar();
     else if(k==='docs') renderDocs();
+    else if(k==='radar'){ renderRadar(); radarOtomatik(); }
     else if(k==='settings'){ var ai=document.getElementById('apikey'); if(ai) ai.value=cfg.api_key||''; var ws=document.getElementById('wschk'); if(ws) ws.checked=!!cfg.websearch; }
   } else {
     var chat=document.getElementById('scr-chat'); if(chat) chat.classList.add('active');
@@ -2532,6 +2581,1581 @@ if('serviceWorker' in navigator){
       });
     }).catch(function(e){ /* SW opsiyonel, hata olsa da app calisir */ });
   });
+}
+</script>
+<script>
+/* SHARK RADAR · uygulama motoru
+   Bilgisayardaki Shark Radar · Tüm Piyasalar'ın (shark_scanner.py + shark_piyasa.py + radar_calistir.py) JavaScript
+   karşılığı: aynı kurallar, aynı veri (OKX açık piyasa verisi), aynı metin. Sabitler Python dosyalarından üretilir
+   (RADAR_SABIT). Karar vermez; emir vermez; anahtar istemez. */
+(function (kok) {
+'use strict';
+var K = {"AYAR":{"piyasa":"SPOT","coin_limiti":200,"min_hacim_usdt":0,"pencere":45,"kirilim_bari":3,"mum_sayisi":300,"renko_pencere":150,"tik_carpani":3,"kaldirac_trailing_n":2,"spot_trailing_n":3,"tik_yedek_orani":0.001,"risk_yuzde":2.0,"risk_kucuk":1.0,"yon_risk_tavani":6.0,"toplam_risk_tavani":10.0,"gunluk_limit":6.0,"haftalik_limit":10.0,"kaldirac_tavani":5,"yapi_genislik_max":35.0,"kalite_genislik":25.0,"yapi_dengesizlik":0.55,"yapi_egim_max":25.0,"hacim_cv_max":0.8,"hacim_spike_kat":3.0,"fitil_orani":0.5,"accum_min":4,"ritim_gun":1500,"ritim_coin":100,"ritim_esik":0.4,"ritim_buyuk":1.0,"ritim_min_buyuk":2,"ritim_dip_konum":0.25,"ritim_buyuk_dusus":0.5,"dagitim_tepe_konum":0.5,"dagitim_satis_kat":1.2,"ritim_sessizlik":0.7,"ritim_hacim_orani":0.3,"yonet_dosyasi":"pozisyonlar.json","yonet_gun":3000,"whale_kat":4.0,"whale_son_gun":180,"bt_gun":1000,"bt_coin":60,"bt_komisyon":0.001,"cikti_klasoru":"shark_ciktilar","radar_kutu_aday":40,"radar_brick_min":0.3},"IZLEME":{"pencere_min":20,"pencere_max":50,"adim":5,"genislik_max":35.0,"bolge":0.15,"temas_ara":5,"egim_max":25.0,"egim_kutu":0.5,"salinim":3,"sahte_max":2,"sahte_gun":5,"cikis_gun":10,"aday":26,"gunluk_en_fazla":20},"IZLEME_GRUPLARI":[["cikis_ust","🟢","KUTUDAN YUKARI ÇIKIŞ (son 10 gün)"],["cikis_alt","🔴","KUTUDAN AŞAĞI ÇIKIŞ (son 10 gün)"],["sahte","🟡","SAHTE KIRILIMDAN SONRA KUTUYA DÖNEN (son 10 gün)"],["dipte","🟡","KUTU DİBİNDE (alt %25)"],["tepede","🟡","KUTU TEPESİNDE (üst %25)"]],"GUNLUK_BAR":"1Dutc","CEKIRDEK_MD5":"17ceea9328418086bfd63f928214d162","PIYASA":{"min_hacim_usdt":1000000,"gunluk_en_fazla":20,"yarim_esik":4.0,"devir_gunleri":[5,9]},"OLCEK":{"YARIM":{"range":17.5,"kalite":12.5},"TAM":{"range":35.0,"kalite":25.0}},"DUSUK_HACIM":{"adet":50,"en_fazla":5,"derinlik_yuzde":2.0},"SINIF_ADI":{"hisse":"hisse","fon":"endeks fonu","emtia":"emtia"},"ADAY_NOTU":{"hisse":"aday: bilanço ve dayanak hacmi Shark'ta","fon":"aday: dayanak hacmi Shark'ta","emtia":"aday: dayanak hacmi Shark'ta"},"KANAL_AYAR":["yapi_genislik_max","kalite_genislik","hacim_cv_max"],"EMTIA":{"XAU":["XCME",false,"COMEX:GC1!"],"XAG":["XCME",false,"COMEX:SI1!"],"XPT":["XCME",false,"NYMEX:PL1!"],"XPD":["XCME",false,"NYMEX:PA1!"],"XCU":["XCME",true,"COMEX:HG1!"],"CL":["IFEU",true,"NYMEX:CL1!"],"BZ":["IFEU",true,"ICEEUR:BRN1!"],"NG":["XCME",true,"NYMEX:NG1!"]},"HISSE_ABD":["AAOI","AAPL","ABBV","ACN","ADBE","ADI","AEHR","ALAB","AMAT","AMC","AMD","AMGN","AMZN","APLD","APP","ARM","ASML","ASTS","AVGO","AXTI","BAC","BB","BE","BIDU","BILI","BMNR","BRKB","BX","CBRS","CEG","CGNX","CIEN","COHR","COIN","COST","CRCL","CRDO","CRM","CRML","CRWD","CRWV","CSCO","CVNA","CYPH","DDOG","DELL","DIS","DJT","DKNG","EQT","FLEX","FLNC","FLY","FWDI","GE","GEV","GILD","GLW","GME","GOOGL","GPRO","GS","GTLB","HIMS","HOOD","HPE","HUT","IBKR","IBM","ILMN","INTC","INTU","IONQ","IREN","ISRG","JD","JNJ","JPM","KLAC","KO","LI","LITE","LLY","LRCX","LUNR","MARA","MCD","MDB","MELI","META","MP","MPWR","MRK","MRNA","MRVL","MSFT","MSTR","MU","NBIS","NET","NFLX","NIO","NKE","NOK","NOW","NVDA","NVO","OKLO","OKTA","ON","ONDS","ORCL","OSCR","OUST","OXY","PANW","PDD","PENG","PEP","PFE","PLTR","POET","PURR","PYPL","QCOM","QNT","RDDT","RDW","RIOT","RIVN","RKLB","ROK","RUM","SHAZ","SHOP","SIMO","SKHY","SMCI","SMR","SNDK","SNOW","SNPS","SOFI","SONY","STRC","TEAM","TEM","TER","TSEM","TSLA","TSM","TTMI","TTWO","TWLO","TWST","TXN","UMC","UNH","USAR","V","VICR","VRT","VST","WDC","WEN","WMT","XOM","ZM"],"HISSE_ABD_SEMBOL":{"QNT":"NASDAQ:QNT"},"FON_ABD":["BITO","BOT","BWET","DRAM","EIDO","EWJ","EWT","EWY","EWZ","EWZS","IBIT","IWM","KSTR","KWEB","QQQ","SHLD","SMH","SOXX","SPY","TLT","URNM","USO","XBI","XLE","XLF","XLV"],"HISSE_DIS":{"SKHYNIX":["XKRX","KRX:000660"],"SAMSUNG":["XKRX","KRX:005930"],"HYUNDAI":["XKRX","KRX:005380"],"NAVER":["XKRX","KRX:035420"],"LGELECTRONICS":["XKRX","KRX:066570"],"SOFTBANK":["XJPX","TSE:9984"],"KIOXIA":["XJPX","TSE:285A"],"MURATA":["XJPX","TSE:6981"],"XIAOMI":["XHKG","HKEX:1810"],"TENCENT":["XHKG","HKEX:700"],"MEITUAN":["XHKG","HKEX:3690"],"KUAISHOU":["XHKG","HKEX:1024"],"POPMART":["XHKG","HKEX:9992"],"BYD":["XHKG","HKEX:1211"],"LENOVO":["XHKG","HKEX:992"],"WUXIBIO":["XHKG","HKEX:2269"],"KBLAMINATES":["XHKG","HKEX:1888"],"ZHIPU":["XHKG",null],"MINIMAX":["XHKG",null],"ZHONGJI":["XSHE","SZSE:300308"],"GIGADEV":["XSHG","SSE:603986"],"CXMT":["XSHG","SSE:688825"],"UNITREE":["XSHG",null]},"KAPSAM_DISI":{"SOXL":"kaldıraçlı ya da ters fon","SOXS":"kaldıraçlı ya da ters fon","TQQQ":"kaldıraçlı ya da ters fon","SQQQ":"kaldıraçlı ya da ters fon","NVDL":"kaldıraçlı ya da ters fon","NVD":"kaldıraçlı ya da ters fon","MSTU":"kaldıraçlı ya da ters fon","TSLL":"kaldıraçlı ya da ters fon","AMDL":"kaldıraçlı ya da ters fon","KORU":"kaldıraçlı ya da ters fon","UVXY":"kaldıraçlı ya da ters fon","TMF":"kaldıraçlı ya da ters fon","SNXX":"kaldıraçlı ya da ters fon","MUU":"kaldıraçlı ya da ters fon","MVLL":"kaldıraçlı ya da ters fon","SKUU":"kaldıraçlı ya da ters fon","SKDD":"kaldıraçlı ya da ters fon","INTW":"kaldıraçlı ya da ters fon","RAM":"kaldıraçlı ya da ters fon","ANUU":"kaldıraçlı ya da ters fon","ANDD":"kaldıraçlı ya da ters fon","DAMD":"kaldıraçlı ya da ters fon","CSOPSKHYNIX2L":"kaldıraçlı ya da ters fon","CSOPSAMSUNG2L":"kaldıraçlı ya da ters fon","US100":"endeks","US500":"endeks","JP225":"endeks","KR200":"endeks","ANTHROPIC":"halka açık olmayan şirket","OPENAI":"halka açık olmayan şirket","SPCX":"halka açık olmayan şirket","MOONSHOT":"halka açık olmayan şirket","OURA":"halka açık olmayan şirket","H100":"protokolde olmayan emtia"},"TOKENIZE_ALTIN":["PAXG","XAUT"],"TATIL_YILLARI":[2025,2028],"TATIL":{"XNYS":"20250101 20250109 20250120 20250217 20250418 20250526 20250619 20250704 20250901 20251127 20251225 20260101 20260119 20260216 20260403 20260525 20260619 20260703 20260907 20261126 20261225 20270101 20270118 20270215 20270326 20270531 20270618 20270705 20270906 20271125 20271224 20280117 20280221 20280414 20280529 20280619 20280704 20280904 20281123 20281225","XKRX":"20250101 20250127 20250128 20250129 20250130 20250303 20250501 20250505 20250506 20250603 20250606 20250815 20251003 20251006 20251007 20251008 20251009 20251225 20251231 20260101 20260216 20260217 20260218 20260302 20260501 20260505 20260525 20260603 20260717 20260817 20260924 20260925 20261005 20261009 20261225 20261231 20270101 20270208 20270209 20270301 20270503 20270505 20270513 20270719 20270816 20270914 20270915 20270916 20271004 20271011 20271227 20271231 20280126 20280127 20280128 20280301 20280412 20280501 20280502 20280505 20280606 20280717 20280815 20281002 20281003 20281004 20281005 20281009 20281225 20281229","XJPX":"20250101 20250102 20250103 20250113 20250211 20250223 20250224 20250320 20250429 20250503 20250504 20250505 20250506 20250721 20250811 20250915 20250923 20251013 20251103 20251123 20251124 20251231 20260101 20260102 20260103 20260112 20260211 20260223 20260320 20260429 20260503 20260504 20260505 20260506 20260720 20260811 20260921 20260922 20260923 20261012 20261103 20261123 20261231 20270101 20270102 20270103 20270111 20270211 20270223 20270321 20270322 20270429 20270503 20270504 20270505 20270719 20270811 20270920 20270923 20271011 20271103 20271123 20271231 20280101 20280102 20280103 20280110 20280211 20280223 20280320 20280429 20280503 20280504 20280505 20280717 20280811 20280918 20280922 20281009 20281103 20281123 20281231","XHKG":"20250101 20250129 20250130 20250131 20250404 20250418 20250421 20250501 20250505 20250701 20251001 20251007 20251029 20251225 20251226 20260101 20260217 20260218 20260219 20260403 20260406 20260407 20260501 20260525 20260619 20260701 20261001 20261019 20261225 20270101 20270208 20270209 20270326 20270329 20270405 20270513 20270609 20270701 20270916 20271001 20271008 20271227 20280126 20280127 20280128 20280404 20280414 20280417 20280501 20280502 20280529 20281002 20281004 20281026 20281225 20281226","XSHG":"20250101 20250128 20250129 20250130 20250131 20250203 20250204 20250404 20250501 20250502 20250505 20250531 20250602 20251001 20251002 20251003 20251006 20251007 20251008 20260101 20260102 20260216 20260217 20260218 20260219 20260220 20260223 20260405 20260406 20260501 20260502 20260504 20260505 20260619 20260925 20261001 20261002 20261003 20261005 20261006 20261007 20270101 20270205 20270206 20270207 20270208 20270209 20270210 20270211 20270212 20270405 20270501 20270502 20270503 20270504 20270505 20270609 20270915 20271001 20271002 20271003 20271004 20271005 20271006 20271007 20280101 20280103 20280125 20280126 20280127 20280128 20280404 20280501 20280502 20280528 20280529 20281001 20281002 20281003 20281004","XSHE":"20250101 20250128 20250129 20250130 20250131 20250203 20250204 20250404 20250501 20250502 20250505 20250531 20250602 20251001 20251002 20251003 20251006 20251007 20251008 20260101 20260102 20260216 20260217 20260218 20260219 20260220 20260223 20260405 20260406 20260501 20260502 20260504 20260505 20260619 20260925 20261001 20261002 20261003 20261005 20261006 20261007 20270101 20270205 20270206 20270207 20270208 20270209 20270210 20270211 20270212 20270405 20270501 20270502 20270503 20270504 20270505 20270609 20270915 20271001 20271002 20271003 20271004 20271005 20271006 20271007 20280101 20280103 20280125 20280126 20280127 20280128 20280404 20280501 20280502 20280528 20280529 20281001 20281002 20281003 20281004","XCME":"20250101 20250109 20250418 20250704 20251127 20251225 20260101 20260403 20260704 20261126 20261225 20270101 20270326 20270705 20271125 20271224 20280101 20280414 20280704 20281123 20281225","IFEU":"20250101 20250418 20251225 20260101 20260403 20261225 20270101 20270326 20280414 20281225"},"GUN_ADI":["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"],"ADAY_BOLUMLERI":[["long","🟢","KALDIRAÇ LONG UYGUN (aday)"],["short","🔴","KALDIRAÇ SHORT UYGUN (aday)"],["spot","🟢","SPOT UYGUN (bant içi, aday)"],["t1","🟡","YARIN T+1 GELEBİLİR (aday)"],["kutuda","🟡","KUTUDA BEKLEYEN BİRİKİM ADAYLARI (kırılım yok, izlenir)"]],"ALT_NOT":"Karar ve seviyeler grafikten: varlığın beş grafiğini TradingView'den Shark projesine atın (kripto kaldıraçta OKX:<COIN>USDT.P; hisse ve emtiada işlem serisi OKX:<HİSSE>USDT.P, genel grafik ve hacim dayanaktan). Radar karar vermez. Yatırım tavsiyesi değildir."};
+var AYAR = K.AYAR, IZLEME = K.IZLEME, PIYASA = K.PIYASA, OLCEK = K.OLCEK, DUSUK_HACIM = K.DUSUK_HACIM;
+var IZLEME_GRUPLARI = K.IZLEME_GRUPLARI, GUNLUK_BAR = K.GUNLUK_BAR;
+var HISSE_ABD = new Set(K.HISSE_ABD), FON_ABD = new Set(K.FON_ABD);
+var GUN_MS = 86400000;
+function _var(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+// ================================================================ Python uyumu (ayni sonuc icin)
+var B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B5 = BigInt(5), B10 = BigInt(10);
+var _p10c = [B1], _p5c = [B1];
+function _p10(k) { while (_p10c.length <= k) _p10c.push(_p10c[_p10c.length - 1] * B10); return _p10c[k]; }
+function _p5(k) { while (_p5c.length <= k) _p5c.push(_p5c[_p5c.length - 1] * B5); return _p5c[k]; }
+var _dv = new DataView(new ArrayBuffer(8));
+function _tam(x) {                      // x >= 0 ve sonlu: [N, k], x = N / 10^k (tam deger)
+  _dv.setFloat64(0, x);
+  var hi = _dv.getUint32(0), lo = _dv.getUint32(4), us = (hi >>> 20) & 0x7ff;
+  var m = BigInt(hi & 0xfffff) * BigInt(4294967296) + BigInt(lo), e;
+  if (us === 0) e = -1074; else { m = m + BigInt(4503599627370496); e = us - 1075; }
+  if (e >= 0) return [m << BigInt(e), 0];
+  return [m * _p5(-e), -e];
+}
+function pyFixed(x, n, virgul) {        // format(x, '.nf') / ',.nf' — tam degerde yarim-cift yuvarlama
+  if (x !== x) return 'nan';
+  if (x === Infinity) return 'inf';
+  if (x === -Infinity) return '-inf';
+  var neg = x < 0 || (x === 0 && 1 / x < 0);
+  var t = _tam(Math.abs(x)), N = t[0], k = t[1], q;
+  if (k <= n) q = N * _p10(n - k);
+  else {
+    var d = _p10(k - n), r = N % d, yarim = d / B2;
+    q = N / d;
+    if (r > yarim || (r === yarim && q % B2 === B1)) q = q + B1;
+  }
+  var s = q.toString(), ip, fp = '';
+  if (n > 0) { while (s.length <= n) s = '0' + s; ip = s.slice(0, s.length - n); fp = s.slice(s.length - n); }
+  else ip = s;
+  if (virgul) ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + ip + (n > 0 ? '.' + fp : '');
+}
+function pyArti(x, n) { var s = pyFixed(x, n); return s.charAt(0) === '-' ? s : '+' + s; }    // '+.nf'
+function pyG(x) {                       // format(x, 'g')
+  if (x !== x) return 'nan';
+  if (x === Infinity) return 'inf';
+  if (x === -Infinity) return '-inf';
+  if (x === 0) return (1 / x < 0) ? '-0' : '0';
+  var neg = x < 0, t = _tam(Math.abs(x)), ds = t[0].toString(), us = ds.length - 1 - t[1], P = 6;
+  if (ds.length > P) {
+    var tut = BigInt(ds.slice(0, P)), kalan = BigInt(ds.slice(P)), yarim = _p10(ds.length - P) / B2;
+    if (kalan > yarim || (kalan === yarim && tut % B2 === B1)) tut = tut + B1;
+    ds = tut.toString();
+    if (ds.length > P) { ds = ds.slice(0, P); us += 1; }
+  }
+  ds = ds.replace(/0+$/, '') || '0';
+  var s;
+  if (us >= -4 && us < P) {
+    if (us >= 0) {
+      var tamk = ds.length > us + 1 ? ds.slice(0, us + 1) : ds + '0'.repeat(us + 1 - ds.length);
+      var kes = ds.length > us + 1 ? ds.slice(us + 1) : '';
+      s = tamk + (kes ? '.' + kes : '');
+    } else s = '0.' + '0'.repeat(-us - 1) + ds;
+  } else {
+    var ua = Math.abs(us);
+    s = ds.charAt(0) + (ds.length > 1 ? '.' + ds.slice(1) : '') + 'e' + (us < 0 ? '-' : '+') + (ua < 10 ? '0' : '') + ua;
+  }
+  return (neg ? '-' : '') + s;
+}
+function pyRound(x) {                   // round(x): yarim-cift, tam sayi
+  var f = Math.floor(x), d = x - f;
+  if (d > 0.5) return f + 1;
+  if (d < 0.5) return f;
+  return (f % 2 === 0) ? f : f + 1;
+}
+var _sayiRe = /^[+-]?(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[eE][+-]?\d+(?:_\d+)*)?$/;
+function pyFloat(s) {                   // float(s): gecersizse hata
+  if (typeof s === 'number') return s;
+  if (typeof s === 'boolean') return s ? 1 : 0;
+  if (typeof s !== 'string') throw new TypeError('float');
+  var t = s.trim();
+  if (_sayiRe.test(t)) return Number(t.replace(/_/g, ''));
+  var l = t.toLowerCase();
+  if (/^[+-]?(inf|infinity)$/.test(l)) return l.charAt(0) === '-' ? -Infinity : Infinity;
+  if (/^[+-]?nan$/.test(l)) return NaN;
+  throw new Error('ValueError: float');
+}
+function pyInt(s) {                     // int(s): yalniz tam sayi metni
+  if (typeof s === 'number') { if (!isFinite(s)) throw new Error('ValueError: int'); return Math.trunc(s); }
+  if (typeof s !== 'string') throw new TypeError('int');
+  var t = s.trim();
+  if (!/^[+-]?\d+(?:_\d+)*$/.test(t)) throw new Error('ValueError: int');
+  return Number(t.replace(/_/g, ''));
+}
+function pyDolu(v) {                    // Python dogruluk degeri (bos metin, 0, None, bos liste: yanlis)
+  if (v === null || v === undefined || v === false || v === 0 || v === '') return false;
+  if (Array.isArray(v)) return v.length > 0;
+  return true;
+}
+function pyOr(v, d) { return pyDolu(v) ? v : d; }
+function pySum(a) {                     // sum(): CPython 3.12+ float toplami (Neumaier telafisi)
+  var n = a.length;
+  if (!n) return 0;
+  var hi = 0 + a[0], lo = 0;
+  for (var i = 1; i < n; i++) {
+    var x = a[i], t = hi + x;
+    if (Math.abs(hi) >= Math.abs(x)) lo += (hi - t) + x; else lo += (x - t) + hi;
+    hi = t;
+  }
+  return (lo && isFinite(lo)) ? hi + lo : hi;
+}
+function _ort(x) { return x.length ? pySum(x) / x.length : 0.0; }
+function _ortl(a) { var s = 0.0; for (var i = 0; i < a.length; i++) s += a[i]; return a.length ? s / a.length : 0.0; }
+function _say(a) { var n = 0; for (var i = 0; i < a.length; i++) if (a[i]) n++; return n; }
+function _kars(a, b) {                  // Python demet karsilastirmasi
+  for (var i = 0; i < a.length && i < b.length; i++) {
+    var x = a[i], y = b[i];
+    if (typeof x === 'boolean') x = x ? 1 : 0;
+    if (typeof y === 'boolean') y = y ? 1 : 0;
+    if (x < y) return -1;
+    if (x > y) return 1;
+  }
+  return a.length - b.length;
+}
+function pySorted(arr, key) {           // sorted(arr, key=...): kararli
+  var z = arr.map(function (x, i) { return [key(x), i, x]; });
+  z.sort(function (a, b) { return _kars(a[0], b[0]) || (a[1] - b[1]); });
+  return z.map(function (x) { return x[2]; });
+}
+function pySort(arr, key) { var s = pySorted(arr, key); for (var i = 0; i < s.length; i++) arr[i] = s[i]; return arr; }
+function _min(a, f) { var m = Infinity; for (var i = 0; i < a.length; i++) { var v = f(a[i]); if (v < m) m = v; } return m; }
+function _max(a, f) { var m = -Infinity; for (var i = 0; i < a.length; i++) { var v = f(a[i]); if (v > m) m = v; } return m; }
+function _iki(n) { return (n < 10 ? '0' : '') + n; }
+
+// ================================================================ fiyat bicimi
+function fmt(x) {
+  if (x === null || x === undefined) return '—';
+  var a = Math.abs(x);
+  if (a >= 100) return pyFixed(x, 2, true);
+  if (a >= 1) return pyFixed(x, 4);
+  if (a >= 0.01) return pyFixed(x, 6);
+  return pyFixed(x, 8);
+}
+
+// ================================================================ olcum motoru (shark_scanner.py)
+function trSerisi(m) {
+  var tr = [m[0].h - m[0].l];
+  for (var i = 1; i < m.length; i++) {
+    var h = m[i].h, l = m[i].l, pc = m[i - 1].c;
+    tr.push(Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)));
+  }
+  return tr;
+}
+function atrSerisi(m, n) {
+  n = n || 14;
+  var out = []; for (var j = 0; j < m.length; j++) out.push(null);
+  if (m.length < n) return out;
+  var tr = trSerisi(m), s = pySum(tr.slice(0, n)) / n;
+  out[n - 1] = s;
+  for (var i = n; i < m.length; i++) { s = (s * (n - 1) + tr[i]) / n; out[i] = s; }
+  return out;
+}
+function atr(m, n) { n = n || 14; if (m.length < n + 1) return null; var a = atrSerisi(m, n); return a[a.length - 1]; }
+
+function renkoBricks(kap, brick) {
+  if (!brick || brick <= 0 || kap.length < 2) return [];
+  var e = brick * 1e-9, bricks = [], capa = kap[0], yon = 0, lo = capa, hi = capa, o;
+  for (var i = 1; i < kap.length; i++) {
+    var c = kap[i];
+    if (yon === 0) {
+      if (c >= capa + brick - e) { yon = 1; lo = capa; hi = capa + brick; }
+      else if (c <= capa - brick + e) { yon = -1; lo = capa - brick; hi = capa; }
+      else continue;
+      bricks.push({yon: yon, alt: lo, ust: hi, i: i});
+    }
+    for (;;) {
+      if (yon === 1) {
+        if (c >= hi + brick - e) { o = hi; lo = o; hi = o + brick; }
+        else if (c <= lo - brick + e) { o = lo; yon = -1; lo = o - brick; hi = o; }
+        else break;
+      } else {
+        if (c <= lo - brick + e) { o = lo; lo = o - brick; hi = o; }
+        else if (c >= hi + brick - e) { o = hi; yon = 1; lo = o; hi = o + brick; }
+        else break;
+      }
+      bricks.push({yon: yon, alt: lo, ust: hi, i: i});
+    }
+  }
+  return bricks;
+}
+
+function heikenAshi(m) {
+  var m60 = m.slice(-60);
+  if (m60.length < 3) return null;
+  var ha = [];
+  for (var i = 0; i < m60.length; i++) {
+    var x = m60[i], hc = (x.o + x.h + x.l + x.c) / 4.0;
+    var ho = i === 0 ? (x.o + x.c) / 2.0 : (ha[ha.length - 1].o + ha[ha.length - 1].c) / 2.0;
+    ha.push({o: ho, h: Math.max(x.h, ho, hc), l: Math.min(x.l, ho, hc), c: hc});
+  }
+  return ha;
+}
+function haUyum(m, yon) {
+  var ha = heikenAshi(m);
+  if (!ha) return [null, 'Heiken Ashi hesaplanamadı'];
+  var s = ha[ha.length - 1], govde = Math.abs(s.c - s.o), ok, fitil;
+  if (govde <= 0) return [false, 'Heiken Ashi gövdesiz (kararsız)'];
+  if (yon === 'long') {
+    ok = s.c > s.o; fitil = (Math.min(s.o, s.c) - s.l) / govde;
+    return [ok && fitil < 0.5, 'Heiken Ashi ' + (ok ? 'yeşil' : 'kırmızı') + ', alt fitil ' + pyFixed(fitil, 1) + 'x gövde'];
+  }
+  ok = s.c < s.o; fitil = (s.h - Math.max(s.o, s.c)) / govde;
+  return [ok && fitil < 0.5, 'Heiken Ashi ' + (ok ? 'kırmızı' : 'yeşil') + ', üst fitil ' + pyFixed(fitil, 1) + 'x gövde'];
+}
+function t1Teyidi(m, sinir, yon) {
+  if (m.length < 3) return ['YOK', 'yeterli mum yok'];
+  var dis = yon === 'long' ? function (c) { return c > sinir; } : function (c) { return c < sinir; };
+  var s = dis(m[m.length - 1].c), o = dis(m[m.length - 2].c);
+  if (o && s) return ['TEYITLI', 'kırılım sonrası ilk günlük kapanış da bant dışında'];
+  if (s) return ['BEKLENIYOR', 'kırılım son mumda — T+1 henüz oluşmadı'];
+  if (o) return ['BASARISIZ', 'kırılım sonrası bant içine dönüldü'];
+  return ['YOK', 'bant dışına kapanış yok'];
+}
+
+function rectangle(mumlar, pencere) {
+  if (mumlar.length < pencere) return null;
+  var p = mumlar.slice(-pencere);
+  var ust = _max(p, function (m) { return m.h; }), alt = _min(p, function (m) { return m.l; });
+  if (alt <= 0 || ust <= alt) return null;
+  var genislik = (ust - alt) / alt * 100;
+  var dilim = (ust - alt) / 3, sayac = [0, 0, 0];
+  p.forEach(function (m) { sayac[Math.max(0, Math.min(2, Math.trunc((m.c - alt) / dilim)))] += 1; });
+  var dengesizlik = Math.max(sayac[0], sayac[1], sayac[2]) / p.length;
+  var bolge = (ust - alt) * 0.15;
+  function _temas(kosul) {
+    var say = 0, son_i = -999;
+    for (var i = 0; i < p.length; i++) if (kosul(p[i])) { if (i - son_i >= 5) say += 1; son_i = i; }
+    return say;
+  }
+  var ust_temas = _temas(function (x) { return x.h >= ust - bolge; });
+  var alt_temas = _temas(function (x) { return x.l <= alt + bolge; });
+  var u = Math.max(1, Math.floor(p.length / 3));
+  var kc = function (x) { return x.c; };
+  var ilk = _ort(p.slice(0, u).map(kc)), son = _ort(p.slice(-u).map(kc));
+  var egim = ilk ? (son - ilk) / ilk * 100 : 0;
+  var lower_low = _min(p.slice(-u), kc) < _min(p.slice(0, -u), kc) * 0.995;
+  var v = p.map(function (m) { return m.v; });
+  var ort = _ort(v), med = v.slice().sort(function (a, b) { return a - b; })[Math.floor(v.length / 2)];
+  var cv = ort > 0 ? Math.sqrt(pySum(v.map(function (x) { var d = x - ort; return d * d; })) / v.length) / ort : 99;
+  var spike = med > 0 ? _max(v, function (x) { return x; }) / med : 99;
+  var hacim_duzenli = cv <= AYAR.hacim_cv_max && spike <= AYAR.hacim_spike_kat;
+  var sahte = 0;
+  p.forEach(function (x) {
+    if (x.h > ust * 0.995 && x.c < ust * 0.99) sahte += 1;
+    if (x.l < alt * 1.005 && x.c > alt * 1.01) sahte += 1;
+  });
+  var tr = trSerisi(p), k4 = Math.max(5, Math.floor(p.length / 4));
+  var a_genel = _ort(tr.slice(1)), a_son = _ort(tr.slice(-k4));
+  var atr_duzensiz = a_genel > 0 && (a_son > a_genel * 1.6 || a_son < a_genel * 0.45);
+  var uzun = 0;
+  p.forEach(function (x) { var g = Math.abs(x.c - x.o); if (((x.h - x.l) - g) > 2 * Math.max(g, 1e-12)) uzun += 1; });
+  var surekli_fitil = uzun / p.length >= AYAR.fitil_orani;
+  var y = Math.floor(p.length / 2);
+  var atr_dusuyor = _ort(tr.slice(-k4)) < _ort(tr.slice(1, y));
+  var kirmizi = function (x) { return x.c < x.o; }, govde = function (x) { return x.o - x.c; };
+  var kirmizi_ilk = p.slice(0, u).filter(kirmizi).map(govde), kirmizi_son = p.slice(-u).filter(kirmizi).map(govde);
+  var satis_zayif = kirmizi_ilk.length ? _ort(kirmizi_son) < _ort(kirmizi_ilk) : true;
+  var yakin_dip = p.filter(function (x) { return x.l <= alt + (ust - alt) * 0.15; });
+  var absorpsiyon = yakin_dip.filter(function (x) { return (x.h - x.l) > 0 && (x.c - x.l) / (x.h - x.l) >= 0.6; }).length >= 2;
+  var rng = function (x) { return x.h - x.l; };
+  var vol_daraliyor = _ort(p.slice(-u).map(rng)) < _ort(p.slice(0, u).map(rng));
+  var accum = _say([!lower_low, atr_dusuyor, satis_zayif, absorpsiyon, vol_daraliyor]);
+  var ana_trend = null, trend_fark = null;
+  if (mumlar.length >= pencere * 2) {
+    var onc = mumlar.slice(-pencere * 2, -pencere);
+    var k_ort = _ort(p.map(kc)), o_ort = _ort(onc.map(kc));
+    trend_fark = k_ort ? (o_ort / k_ort - 1) * 100 : 0.0;
+    ana_trend = k_ort < o_ort * 0.97 ? 'AŞAĞI' : (k_ort > o_ort * 1.03 ? 'YUKARI' : 'YATAY');
+  }
+  var ana_trend_asagi = ana_trend ? (ana_trend === 'AŞAĞI') : null;
+  return {ust: ust, alt: alt, genislik: genislik, dengesizlik: dengesizlik, egim: egim,
+          ust_temas: ust_temas, alt_temas: alt_temas, lower_low: lower_low, hacim_duzenli: hacim_duzenli,
+          sahte_cok: sahte >= 4, atr_duzensiz: atr_duzensiz, surekli_fitil: surekli_fitil,
+          accum: accum, ana_trend: ana_trend, trend_fark: trend_fark, ana_trend_asagi: ana_trend_asagi};
+}
+
+function _mumGecerli(m) {
+  if (!m || !m.length) return false;
+  var kon = m.slice(0, 3).concat(m.slice(-3)), ad = ['o', 'h', 'l', 'c', 'v'];
+  for (var i = 0; i < kon.length; i++) {
+    var x = kon[i];
+    if (!x || typeof x !== 'object' || Array.isArray(x)) return false;
+    for (var j = 0; j < ad.length; j++) {
+      if (!(ad[j] in x)) return false;
+      var v;
+      try { v = pyFloat(x[ad[j]]); } catch (e) { return false; }
+      if (v !== v || v === Infinity || v === -Infinity) return false;
+    }
+    if (x.h <= 0 || x.l <= 0 || x.c <= 0 || x.h < x.l) return false;
+  }
+  return true;
+}
+
+function kanalKarari(bant_ici, yapisal, disarida, conf, puan, yas, t1, t1_not, hedef_notu, n55, eksik) {
+  if (bant_ici) return ['KAPALI', 'fiyat kutu içinde'];
+  if (yapisal.length) return ['KAPALI', yapisal.join('; ')];
+  if (!disarida) return ['KAPALI', 'bu yönde kırılım yok — fiyat kutunun karşı tarafında'];
+  if (conf === 'DÜŞÜK') return ['KAPALI', 'confidence DÜŞÜK (' + puan + '/6)'];
+  if (yas !== null && yas > 30)
+    return ['BEKLE', 'kırılım ' + yas + ' günlük — 30 günü geçti; bu kutudan giriş yok (retest dahil), yeni kutu beklenir'];
+  if (t1 !== 'TEYITLI') return ['BEKLE', t1_not];
+  if (hedef_notu) return ['BEKLE', hedef_notu];
+  if (n55 < 5) return ['BEKLE', '5/5 eksik: ' + eksik.join(', ')];
+  if (conf !== 'YÜKSEK') return ['BEKLE', 'confidence ORTA (' + puan + '/6) — kaldıraçta UYGUN verilmez'];
+  return ['UYGUN', '5/5, confidence YÜKSEK (' + puan + '/6)'];
+}
+
+function sharkAnaliz(coin, mumlar, pencere, tik, atr_degeri) {
+  pencere = pencere || AYAR.pencere;
+  var K_ = AYAR.kirilim_bari;
+  if (mumlar.length < pencere + K_ + 20 || !_mumGecerli(mumlar)) return null;
+  var fiyat = mumlar[mumlar.length - 1].c, son = mumlar[mumlar.length - 1];
+  var brick = (atr_degeri !== undefined && atr_degeri !== null) ? atr_degeri : atr(mumlar);
+  var rc = rectangle(mumlar.slice(0, -K_), pencere);
+  if (rc === null) return null;
+  var ust = rc.ust, alt = rc.alt, h = ust - alt;
+  var bant_ici = alt <= fiyat && fiyat <= ust;
+  var kap = mumlar.slice(-AYAR.renko_pencere).map(function (m) { return m.c; });
+  var bricks = brick ? renkoBricks(kap, brick) : [];
+  var sb = bricks.length ? bricks[bricks.length - 1] : null;
+  var yapi = [];
+  if (rc.genislik > AYAR.yapi_genislik_max) yapi.push('range (genişlik %' + pyFixed(rc.genislik, 0) + ')');
+  if (rc.dengesizlik > AYAR.yapi_dengesizlik) yapi.push('fiyat bantta tek uca yığılmış');
+  if (Math.abs(rc.egim) > AYAR.yapi_egim_max) yapi.push('eğimli (%' + pyArti(rc.egim, 0) + ')');
+  if (rc.ust_temas < 2 || rc.alt_temas < 2) yapi.push('net sınır yok (tepe ' + rc.ust_temas + ', dip ' + rc.alt_temas + ' temas)');
+  var cevre = [['fake breakout geçmişi', rc.sahte_cok], ['ATR düzensiz', rc.atr_duzensiz], ['sürekli fitil', rc.surekli_fitil]]
+    .filter(function (x) { return x[1]; }).map(function (x) { return x[0]; });
+  var veri = (brick ? [] : ['ATR yok']).concat(bricks.length ? [] : ['Renko oluşmadı']);
+  var yapisal = [];
+  if (yapi.length) yapisal.push('yapı: ' + yapi.join(', '));
+  if (cevre.length >= 2) yapisal.push('çevre: ' + cevre.join(', '));
+  if (veri.length) yapisal.push('veri: ' + veri.join(', '));
+
+  function yonDegerlendir(yon) {
+    var long = yon === 'long', sinir = long ? ust : alt;
+    var dis = long ? function (c) { return c > ust; } : function (c) { return c < alt; };
+    var t1x = t1Teyidi(mumlar, sinir, yon), t1 = t1x[0], t1_not = t1x[1];
+    var hax = haUyum(mumlar, yon), ha_ok = hax[0], ha_not = hax[1];
+    var brick_ok, renko_yon, fitil, hedef, hedef_asildi;
+    if (long) {
+      brick_ok = !!(sb && sb.yon === 1 && sb.ust > ust); renko_yon = !!(sb && sb.yon === 1);
+      fitil = son.h > ust && son.c <= ust; hedef = ust + h; hedef_asildi = fiyat >= hedef;
+    } else {
+      brick_ok = !!(sb && sb.yon === -1 && sb.alt < alt); renko_yon = !!(sb && sb.yon === -1);
+      fitil = son.l < alt && son.c >= alt; hedef = alt - h; hedef_asildi = fiyat <= hedef;
+    }
+    var disarida = dis(fiyat);
+    var sartlar = {'rectangle net': !yapi.length, 'gövde bant dışında': disarida, 'T+1': t1 === 'TEYITLI',
+                   'dışarıda kapanmış brick': brick_ok, 'Heiken Ashi': !!ha_ok};
+    var n55 = _say(Object.keys(sartlar).map(function (k) { return sartlar[k]; }));
+    var yas = 0;
+    for (var i = mumlar.length - 1; i >= 0; i--) { if (dis(mumlar[i].c)) yas += 1; else break; }
+    var kriter = {'breakout 5/5': n55 === 5, 'bant içi hacim düzenli': rc.hacim_duzenli,
+                  'Renko uyumlu': disarida ? brick_ok : renko_yon, 'Heiken Ashi uyumlu': !!ha_ok};
+    kriter['genişlik ≤%' + pyG(AYAR.kalite_genislik)] = rc.genislik <= AYAR.kalite_genislik;
+    kriter['kırılım taze'] = disarida ? (yas < 10) : true;
+    var puan = _say(Object.keys(kriter).map(function (k) { return kriter[k]; }));
+    var conf = puan >= 4 ? 'YÜKSEK' : (puan >= 2 ? 'ORTA' : 'DÜŞÜK');
+    var hedef_notu = null;
+    if (hedef_asildi) {
+      hedef_notu = 'kutu hedefi ' + fmt(hedef) + ' aşıldı — giriş yalnızca retestte'
+        + (long && brick ? ' (bölge ' + fmt(ust) + '–' + fmt(ust + brick) + ')' :
+           (brick ? ' (bölge ' + fmt(alt - brick) + '–' + fmt(alt) + ')' : ''));
+    }
+    var eksik = Object.keys(sartlar).filter(function (k) { return !sartlar[k]; });
+    var kk = kanalKarari(bant_ici, yapisal, disarida, conf, puan, yas, t1, t1_not, hedef_notu, n55, eksik);
+    var ofset = tik ? tik * AYAR.tik_carpani : sinir * AYAR.tik_yedek_orani;
+    var ystop = long ? ust - ofset : alt + ofset;
+    var koruma = brick ? (long ? ystop - brick : ystop + brick) : ystop;
+    var mesafe = Math.abs(fiyat - koruma) / fiyat * 100;
+    return {kanal: kk[0], neden: kk[1], sartlar: sartlar, n55: n55, kriter: kriter, puan: puan, conf: conf, t1: t1,
+            ha_not: ha_not, 'gövde_teyidi': fitil, hedef: hedef, yapisal_stop: ystop, koruma: koruma, ofset: ofset,
+            yas: yas, pozisyon: mesafe > 0 ? AYAR.risk_yuzde / mesafe * 100 : null};
+  }
+  var L = yonDegerlendir('long'), S = yonDegerlendir('short');
+  var accum_ok = (!rc.ana_trend_asagi) || rc.accum >= AYAR.accum_min;
+  var alt_yari = fiyat <= alt + h * 0.5, spot, sneden;
+  if (!bant_ici) { spot = 'YOK'; sneden = 'fiyat bant dışında'; }
+  else if (yapisal.length >= 2) { spot = 'BEKLE'; sneden = yapisal.join('; '); }
+  else if (L.conf === 'DÜŞÜK') { spot = 'BEKLE'; sneden = 'confidence DÜŞÜK (' + L.puan + '/6)'; }
+  else if (!accum_ok) { spot = 'BEKLE'; sneden = 'ana trend aşağı, accumulation ' + rc.accum + '/5 — kutu moladır'; }
+  else if (yapisal.length) { spot = 'RİSKLİ'; sneden = yapisal[0]; }
+  else if (rc.ana_trend_asagi) { spot = 'RİSKLİ'; sneden = 'ana trend aşağı — spot en fazla RİSKLİ (accumulation ' + rc.accum + '/5)'; }
+  else if (alt_yari) { spot = 'UYGUN'; sneden = 'bant alt yarısında'; }
+  else { spot = 'RİSKLİ'; sneden = 'bant üst yarısında'; }
+  var s_ofset = tik ? tik * AYAR.tik_carpani : alt * AYAR.tik_yedek_orani;
+  var spot_stop = alt - s_ofset, spot_koruma = brick ? spot_stop - brick : spot_stop;
+  return {coin: coin, fiyat: fiyat, ust: ust, alt: alt, genislik: rc.genislik, kutu_yuksekligi: h, atr: brick,
+          brick_oran: brick ? brick / fiyat * 100 : null, son_brick: sb, bant_ici: bant_ici, yapisal_veto: yapisal,
+          long: L, short: S, spot: spot, spot_neden: sneden, spot_stop: spot_stop, spot_koruma: spot_koruma,
+          spot_ofset: s_ofset, accum: rc.accum, hacim_duzenli: rc.hacim_duzenli, ana_trend: rc.ana_trend,
+          trend_fark: rc.trend_fark};
+}
+
+// ---------------------------------------------------------------- buyuk resim (ritim)
+function zigzag(kap, esik) {
+  if (kap.length < 2 || _min(kap, function (x) { return x; }) <= 0) return [[], null];
+  var L = kap.map(function (x) { return Math.log(x); });
+  var piv = [], yon = 0, hi = 0, lo = 0, ext = 0;
+  for (var i = 1; i < L.length; i++) {
+    if (yon === 0) {
+      if (L[i] > L[hi]) hi = i;
+      if (L[i] < L[lo]) lo = i;
+      if (L[hi] - L[lo] >= esik) {
+        if (hi > lo) { piv.push([lo, kap[lo], 'dip']); yon = 1; ext = hi; }
+        else { piv.push([hi, kap[hi], 'tepe']); yon = -1; ext = lo; }
+      }
+    } else if (yon === 1) {
+      if (L[i] > L[ext]) ext = i;
+      else if (L[ext] - L[i] >= esik) { piv.push([ext, kap[ext], 'tepe']); yon = -1; ext = i; }
+    } else {
+      if (L[i] < L[ext]) ext = i;
+      else if (L[i] - L[ext] >= esik) { piv.push([ext, kap[ext], 'dip']); yon = 1; ext = i; }
+    }
+  }
+  return [piv, yon ? [ext, kap[ext], yon === 1 ? 'tepe' : 'dip'] : null];
+}
+function _medyan(x) {
+  var s = x.slice().sort(function (a, b) { return a - b; }), n = s.length;
+  if (!n) return null;
+  return n % 2 ? s[Math.floor(n / 2)] : (s[n / 2 - 1] + s[n / 2]) / 2;
+}
+function whalePrintleri(m) {
+  var n = m.length, out = [];
+  for (var i = Math.max(90, n - AYAR.whale_son_gun); i < n; i++) {
+    var onceki = m.slice(i - 90, i), med = _medyan(onceki.map(function (x) { return x.v; }));
+    if (!pyDolu(med) || m[i].v < AYAR.whale_kat * med) continue;
+    var lo = _min(onceki, function (x) { return x.l; }), hi = _max(onceki, function (x) { return x.h; });
+    var c = m[i].c, deg = c / m[i - 1].c - 1, k = hi > lo ? (c - lo) / (hi - lo) : 0.5, konum, tip;
+    if (k <= 1 / 3) { konum = 'dipte'; tip = deg > -0.03 ? 'absorpsiyon (toplama izi)' : 'satış dalgası'; }
+    else if (k >= 2 / 3) { konum = 'tepede'; tip = deg < 0.08 ? 'hacim patlaması (dağıtım riski)' : 'kırılım hacmi'; }
+    else { konum = 'ortada'; tip = 'hacim sıçraması'; }
+    out.push([n - 1 - i, konum, tip, m[i].v / med]);
+  }
+  return out;
+}
+function ritimAnaliz(m) {
+  if (m.length < 365 || !_mumGecerli(m)) return null;
+  var kap = m.map(function (x) { return x.c; }), fiyat = kap[kap.length - 1];
+  var ath = _max(m, function (x) { return x.h; }), atl = _min(m, function (x) { return x.l; });
+  var konum = ath > atl ? (fiyat - atl) / (ath - atl) : 0.5;
+  var piv = zigzag(kap, AYAR.ritim_esik)[0], yuk = [], dus = [];
+  for (var i = 0; i + 1 < piv.length; i++) {
+    var a = piv[i], b = piv[i + 1];
+    if (a[2] === 'dip' && b[2] === 'tepe') yuk.push([b[1] / a[1] - 1, b[0] - a[0]]);
+    if (a[2] === 'tepe' && b[2] === 'dip') dus.push([1 - b[1] / a[1], b[0] - a[0]]);
+  }
+  var buyuk = yuk.filter(function (x) { return x[0] >= AYAR.ritim_buyuk; });
+  var rng = m.map(function (x) { return (x.h - x.l) / x.c; }), med_rng = _medyan(rng);
+  var sessizlik = pyDolu(med_rng) ? _ort(rng.slice(-30)) / med_rng : null;
+  var v = m.map(function (x) { return x.v; }), med_v = _medyan(v);
+  var hacim_orani = pyDolu(med_v) ? _medyan(v.slice(-90)) / med_v : 0;
+  var olu = v.slice(-180).filter(function (x) { return x <= 0; }).length / Math.min(180, v.length);
+  var son_tepe = null;
+  for (var j = piv.length - 1; j >= 0; j--) if (piv[j][2] === 'tepe') { son_tepe = piv[j]; break; }
+  var k = {ritim: buyuk.length >= AYAR.ritim_min_buyuk, dip: konum <= AYAR.ritim_dip_konum,
+           sessiz: sessizlik !== null && sessizlik <= AYAR.ritim_sessizlik,
+           hacim: hacim_orani >= AYAR.ritim_hacim_orani && olu <= 0.05};
+  var puan = _say([k.ritim, k.dip, k.sessiz, k.hacim]);
+  var buyuk_dus = dus.filter(function (x) { return x[0] >= AYAR.ritim_buyuk_dusus; });
+  var tepeler = piv.filter(function (p) { return p[2] === 'tepe'; });
+  var dusen_tepe = tepeler.length >= 2 && tepeler[tepeler.length - 1][1] < tepeler[tepeler.length - 2][1] &&
+                   fiyat < tepeler[tepeler.length - 1][1];
+  var son90 = m.slice(-90);
+  var v_dus = son90.filter(function (x) { return x.c < x.o; }).map(function (x) { return x.v; });
+  var v_yuk = son90.filter(function (x) { return x.c >= x.o; }).map(function (x) { return x.v; });
+  var satis = !!(v_dus.length && v_yuk.length) && _medyan(v_yuk) > 0 &&
+              _medyan(v_dus) >= _medyan(v_yuk) * AYAR.dagitim_satis_kat;
+  var kd = {ritim: buyuk_dus.length >= AYAR.ritim_min_buyuk, tepe: konum >= AYAR.dagitim_tepe_konum && dusen_tepe,
+            satis: satis, hacim: k.hacim};
+  var puan_d = _say([kd.ritim, kd.tepe, kd.satis, kd.hacim]);
+  return {gun: m.length, ath: ath, atl: atl, konum: konum, athdan: fiyat / ath - 1,
+          buyuk: buyuk.map(function (x) { return pyRound(x[0] * 100); }),
+          yukselis_gun: _medyan(buyuk.map(function (x) { return x[1]; })),
+          dusus_med: _medyan(dus.map(function (x) { return x[0]; })),
+          simdiki_dusus: son_tepe ? 1 - fiyat / son_tepe[1] : null,
+          sessizlik: sessizlik, hacim_orani: hacim_orani, kontrol: k, puan: puan, whale: whalePrintleri(m),
+          karar: puan === 4 ? 'WHALE İZİ' : (puan === 3 ? 'güçlü aday' : 'zayıf'),
+          buyuk_dusus: buyuk_dus.map(function (x) { return pyRound(x[0] * 100); }), kontrol_d: kd, puan_d: puan_d,
+          karar_d: puan_d === 4 ? 'DAĞITIM İZİ' : (puan_d === 3 ? 'güçlü aday' : 'zayıf')};
+}
+
+// ---------------------------------------------------------------- rectangle izleme
+function _kosular(p, kosul) {
+  var out = [], b = -1;
+  for (var i = 0; i < p.length; i++) {
+    if (kosul(p[i])) { if (b < 0) b = i; }
+    else if (b >= 0) { out.push([b, i - 1]); b = -1; }
+  }
+  if (b >= 0) out.push([b, p.length - 1]);
+  return out;
+}
+function _tasmaKontrol(kosu, n) {
+  var son = n, sahte = 0;
+  for (var j = 0; j < kosu.length; j++) {
+    var b = kosu[j][0], e = kosu[j][1];
+    if (b === 0) return null;
+    if (e === n - 1) { if (e - b + 1 > IZLEME.cikis_gun) return null; son = b; }
+    else { if (e - b + 1 > IZLEME.sahte_gun) return null; sahte += 1; }
+  }
+  return sahte > IZLEME.sahte_max ? null : [son, sahte];
+}
+function _temasSay(p, son, kosul) {
+  var say = 0, si = -999;
+  for (var i = 0; i < son; i++) if (kosul(p[i])) { if (i - si >= IZLEME.temas_ara) say += 1; si = i; }
+  return say;
+}
+function _pencereKutu(p) {
+  var n = p.length;
+  var tepeler = Array.from(new Set(p.map(function (x) { return x.h; }))).sort(function (a, b) { return b - a; }).slice(0, IZLEME.aday);
+  var dipler = Array.from(new Set(p.map(function (x) { return x.l; }))).sort(function (a, b) { return a - b; }).slice(0, IZLEME.aday);
+  var dip_gecerli = [];
+  dipler.forEach(function (S) {
+    var k = _tasmaKontrol(_kosular(p, function (x) { return x.l < S; }), n);
+    if (k) dip_gecerli.push([S, k]);
+  });
+  if (!dip_gecerli.length) return null;
+  var en = null;
+  for (var ti = 0; ti < tepeler.length; ti++) {
+    var R = tepeler[ti];
+    if (en && R - dip_gecerli[0][0] <= en.h) break;
+    var ku = _tasmaKontrol(_kosular(p, function (x) { return x.h > R; }), n);
+    if (!ku) continue;
+    for (var di = 0; di < dip_gecerli.length; di++) {
+      var S = dip_gecerli[di][0], ka = dip_gecerli[di][1];
+      if (S >= R) break;
+      var h = R - S;
+      if (en && h <= en.h) break;
+      if (S <= 0 || h / S * 100 > IZLEME.genislik_max) continue;
+      var son = Math.min(ku[0], ka[0]);
+      if (son < IZLEME.pencere_min) continue;
+      if (ku[1] + ka[1] > IZLEME.sahte_max) continue;
+      var z = h * IZLEME.bolge;
+      var tu = _temasSay(p, son, function (x) { return R - z <= x.h && x.h <= R; });
+      var ta = _temasSay(p, son, function (x) { return S <= x.l && x.l <= S + z; });
+      if (tu < 2 || ta < 2) continue;
+      var u = Math.max(1, Math.floor(son / 3)), aa = [], bb = [];
+      for (var i = 0; i < u; i++) aa.push(p[i].c);
+      for (i = son - u; i < son; i++) bb.push(p[i].c);
+      var a = _ortl(aa), b = _ortl(bb), egim = (b - a) / a * 100;
+      if (Math.abs(egim) > IZLEME.egim_max || Math.abs(b - a) > IZLEME.egim_kutu * h) continue;
+      var sira = [];
+      for (i = 0; i < son; i++) {
+        var T = p[i].h >= R - z, B = p[i].l <= S + z;
+        if (T === B) continue;
+        var v = T ? 'T' : 'B';
+        if (!sira.length || sira[sira.length - 1] !== v) sira.push(v);
+      }
+      if (sira.length < IZLEME.salinim) continue;
+      en = {R: R, S: S, h: h, genislik: h / S * 100, son: son, egim: egim, tu: tu, ta: ta,
+            sahte: ku[1] + ka[1], salinim: sira.length};
+      break;
+    }
+  }
+  return en;
+}
+function genisKutuAnaliz(mumlar) {
+  var n_min = IZLEME.pencere_min;
+  if (mumlar.length < n_min + 1 || !_mumGecerli(mumlar)) return null;
+  var N = mumlar.length, ust_w = Math.min(IZLEME.pencere_max, N);
+  var W = ust_w - ((ust_w - n_min) % IZLEME.adim), k = null;
+  while (W >= n_min) { k = _pencereKutu(mumlar.slice(-W)); if (k) break; W -= IZLEME.adim; }
+  if (!k) return null;
+  var fiyat = mumlar[N - 1].c, R = k.R, S = k.S, h = k.h;
+  var brick = atr(mumlar), bo = brick ? brick / fiyat * 100 : 0.0;
+  if (bo < AYAR.radar_brick_min) return null;
+  var durum = 'ic', yas = 0, i;
+  if (fiyat > R) { durum = 'ust'; for (i = N - 1; i >= 0; i--) { if (mumlar[i].c > R) yas += 1; else break; } }
+  else if (fiyat < S) { durum = 'alt'; for (i = N - 1; i >= 0; i--) { if (mumlar[i].c < S) yas += 1; else break; } }
+  var sahte_son = null;
+  if (durum === 'ic') {
+    for (var j = 1; j <= IZLEME.cikis_gun; j++) {
+      if (N - 1 - j < 0) break;
+      var c = mumlar[N - 1 - j].c;
+      if (c > R) { sahte_son = ['ust', j]; break; }
+      if (c < S) { sahte_son = ['alt', j]; break; }
+    }
+  }
+  var bas = N - W, bp = mumlar.slice(bas, bas + k.son), L = bp.length;
+  var u = Math.max(1, Math.floor(L / 3)), y = Math.floor(L / 2), k4 = Math.max(5, Math.floor(L / 4)), tr = trSerisi(bp);
+  var kc = function (x) { return x.c; }, rng = function (x) { return x.h - x.l; };
+  var ll = _min(bp.slice(-u), kc) < _min(bp.slice(0, -u), kc) * 0.995;
+  var kirmizi = function (x) { return x.c < x.o; }, govde = function (x) { return x.o - x.c; };
+  var ki = bp.slice(0, u).filter(kirmizi).map(govde), ks = bp.slice(-u).filter(kirmizi).map(govde);
+  var dip = bp.filter(function (x) { return x.l <= S + h * 0.15; });
+  var accum = _say([!ll, _ortl(tr.slice(-k4)) < _ortl(tr.slice(1, y)), ki.length ? _ortl(ks) < _ortl(ki) : true,
+    dip.filter(function (x) { return (x.h - x.l) > 0 && (x.c - x.l) / (x.h - x.l) >= 0.6; }).length >= 2,
+    _ortl(bp.slice(-u).map(rng)) < _ortl(bp.slice(0, u).map(rng))]);
+  var ana_trend = null;
+  if (bas - L >= 0) {
+    var ko = _ortl(bp.map(kc)), oo = _ortl(mumlar.slice(bas - L, bas).map(kc));
+    ana_trend = ko < oo * 0.97 ? 'AŞAĞI' : (ko > oo * 1.03 ? 'YUKARI' : 'YATAY');
+  }
+  return {alt: S, ust: R, genislik: k.genislik, gun: L, pencere: W, tepe_temas: k.tu, dip_temas: k.ta,
+          sahte: k.sahte, sahte_kapanis: _kosular(bp, function (x) { return x.c > R || x.c < S; }).length,
+          sahte_son: sahte_son, durum: durum, yas: yas, konum: (fiyat - S) / h, fiyat: fiyat,
+          hedef_asildi: durum === 'ust' ? fiyat >= R + h : (durum === 'alt' ? fiyat <= S - h : false),
+          ana_trend: ana_trend, accum: accum, brick_oran: bo, egim: k.egim, salinim: k.salinim};
+}
+function izlemeGrubu(k) {
+  if (k.durum === 'ust') return 'cikis_ust';
+  if (k.durum === 'alt') return 'cikis_alt';
+  if (k.sahte_son) return 'sahte';
+  if (k.konum <= 0.25) return 'dipte';
+  if (k.konum >= 0.75) return 'tepede';
+  return 'ortada';
+}
+function izlemeKaliteli(k) {
+  return k.genislik <= 25 || k.tepe_temas + k.dip_temas >= 5 || k.accum >= AYAR.accum_min;
+}
+var _GRUP_SIRA = {}; IZLEME_GRUPLARI.forEach(function (g, i) { _GRUP_SIRA[g[0]] = i; });
+function _kopya(k, ek) { var o = {}, a; for (a in k) o[a] = k[a]; for (a in ek) o[a] = ek[a]; return o; }
+function _setmi(listede) { return listede instanceof Set ? listede : new Set(listede || []); }
+function izlemeListesi(kutular, listede, en_fazla) {
+  var ls = _setmi(listede), out = [];
+  kutular.forEach(function (k) {
+    var g = izlemeGrubu(k);
+    if (g === 'ortada' || ls.has(k.coin) || !izlemeKaliteli(k)) return;
+    out.push(_kopya(k, {grup: g}));
+  });
+  var n = (en_fazla === undefined || en_fazla === null) ? IZLEME.gunluk_en_fazla : en_fazla;
+  var dar = function (k) { return [k.genislik, -k.accum, String(_var(k, 'coin') ? k.coin : '')]; };
+  if (n && out.length > n) out = pySorted(out, dar).slice(0, n);
+  pySort(out, function (k) { return [_GRUP_SIRA[k.grup]].concat(dar(k)); });
+  return out;
+}
+function izlemeSatiri(k) {
+  var p = ['kutu ' + fmt(k.alt) + ' – ' + fmt(k.ust) + ' (%' + pyFixed(k.genislik, 0) + ')',
+           k.gun >= IZLEME.pencere_max ? k.gun + '+ gün' : k.gun + ' gün',
+           'temas ' + k.tepe_temas + ' tepe / ' + k.dip_temas + ' dip'];
+  if (k.durum === 'ust' || k.durum === 'alt') {
+    p.push('kutunun ' + (k.durum === 'ust' ? 'üstünde' : 'altında') + ' ' + k.yas + '. gün ('
+           + (k.yas >= 2 ? 'T+1 tamam' : 'T+1 bekleniyor') + (k.hedef_asildi ? ', kutu hedefi aşıldı' : '') + ')');
+  } else {
+    p.push('fiyat kutuda %' + pyRound(k.konum * 100));
+    if (k.sahte_son) p.push(k.sahte_son[1] + ' gün önce kutunun ' + (k.sahte_son[0] === 'ust' ? 'üstünde' : 'altında') +
+                            ' kapandı, içeri döndü');
+  }
+  p.push('ana trend ' + (k.ana_trend || '—'), 'birikim ' + k.accum + '/5');
+  if (k.sahte_kapanis) p.push('kutu içinde ' + k.sahte_kapanis + ' sahte kırılım');
+  return p.join(' · ');
+}
+
+// ---------------------------------------------------------------- radar metni (kripto)
+function _rtOzet(r, yon) {
+  var rt = r.ritim;
+  if (r.ritim_atlandi) return 'büyük resim okunmadı (ilk ' + AYAR.radar_kutu_aday + ' aday dışında)';
+  if (!rt) return 'büyük resim okunamadı (geçmiş 1 yıldan kısa)';
+  return yon === 'long' ? 'birikim ' + rt.puan + '/4 (' + rt.karar + ')' : 'dağıtım ' + rt.puan_d + '/4 (' + rt.karar_d + ')';
+}
+function _kutuKisa(r) { return 'kutu ' + fmt(r.alt) + ' – ' + fmt(r.ust) + ' (%' + pyFixed(r.genislik, 0) + ')'; }
+function kutudaSatiri(r) {
+  var neden = r.spot_neden.indexOf('ana trend aşağı') === 0 ? 'ana trend aşağı' : r.spot_neden;
+  var p = [_kutuKisa(r), 'accumulation ' + r.accum + '/5', r.hacim_duzenli ? 'hacim düzenli' : 'hacim düzensiz'];
+  if (r.ana_trend) p.push('ana trend ' + r.ana_trend);
+  p.push('spot ' + r.spot + ' (' + neden + ')', _rtOzet(r, 'long'));
+  return p.join(' · ');
+}
+function _tarihMetni(d) { return _iki(d.getDate()) + '.' + _iki(d.getMonth() + 1) + '.' + d.getFullYear(); }
+function radarGunlukMetni(kald_l, kald_s, spot, izle, kutuda, taranan, tarih, izleme, izleme_toplam) {
+  var s = ['🦈 SHARK RADAR · GÜNLÜK · ' + _tarihMetni(tarih), 'OKX · ' + taranan + ' coin tarandı · günlük kapanmış mumla', ''];
+  if (!(kald_l.length || kald_s.length || spot.length)) s.push('Bugün UYGUN kurulum yok. İşlem vermemek de bir karardır.', '');
+  function bolum(baslik, liste, satir) {
+    if (!liste.length) return;
+    s.push(baslik + ' · ' + liste.length);
+    liste.forEach(function (x) { s.push('• ' + satir(x)); });
+    s.push('');
+  }
+  bolum('🟢 KALDIRAÇ LONG UYGUN', kald_l, function (r) { return r.coin + ' · ' + _kutuKisa(r) + ' · ' + _rtOzet(r, 'long'); });
+  bolum('🔴 KALDIRAÇ SHORT UYGUN', kald_s, function (r) { return r.coin + ' · ' + _kutuKisa(r) + ' · ' + _rtOzet(r, 'short'); });
+  bolum('🟢 SPOT UYGUN (bant içi)', spot, function (r) { return r.coin + ' · ' + _kutuKisa(r) + ' · ' + r.spot_neden + ' · ' + _rtOzet(r, 'long'); });
+  bolum('🟡 YARIN T+1 GELEBİLİR', izle, function (x) { return x[0].coin + ' ' + x[1] + ' · kırılım dün · ' + _kutuKisa(x[0]) + ' · ' + _rtOzet(x[0], x[1]); });
+  bolum('🟡 KUTUDA BEKLEYEN BİRİKİM ADAYLARI (kırılım yok, izlenir)', kutuda, function (r) { return r.coin + ' · ' + kutudaSatiri(r); });
+  if (!(izle.length || kutuda.length)) s.push('T+1 bekleyen ve kutuda bekleyen birikim adayı da yok.', '');
+  if (izleme && izleme.length) {
+    s.push('RECTANGLE İZLEME · ' + izleme.length + ' · karar değil, izleme. Kutu: 20-50 gün, genişlik ≤ %35, en az 2 tepe ' +
+           've 2 dip teması, en az bir tam salınım. Ortadakiler yazılmaz; her satır şunlardan birini taşır: ' +
+           'genişlik ≤ %25 · en az 5 temas · birikim ≥ ' + AYAR.accum_min + '/5. Üstteki listelerde olan coin burada ' +
+           'tekrar yazılmaz.' +
+           (IZLEME.gunluk_en_fazla ? ' Günde en fazla ' + IZLEME.gunluk_en_fazla + ' kutu yazılır; şartı taşıyan kutu bu sayıyı aşarsa en dar olanlar yazılır.' : '') +
+           (izleme_toplam && izleme_toplam > izleme.length ? ' Bugün ' + izleme_toplam + ' kutu şartı taşıdı; listede en dar ' + izleme.length +
+            ' kutu var, hepsi günün JSON kaydında (shark_ciktilar).' : ''), '');
+    IZLEME_GRUPLARI.forEach(function (g) {
+      bolum(g[1] + ' RECTANGLE İZLEME · ' + g[2], izleme.filter(function (k) { return k.grup === g[0]; }),
+            function (k) { return k.coin + ' · ' + izlemeSatiri(k); });
+    });
+  } else if (izleme) {
+    s.push('Rectangle izleme listesinde de kutu yok.', '');
+  }
+  s.push("Karar ve seviyeler grafikten: coinin beş grafiğini TradingView'den (kaldıraçta OKX:<COIN>USDT.P) " +
+         'Shark projesine atın. Radar karar vermez. Yatırım tavsiyesi değildir.');
+  return s.join('\n');
+}
+function radarHaftalikMetni(out, dag, taranan, tarih) {
+  var b = out.filter(function (x) { return x[1].puan >= 3; }), d = dag.filter(function (x) { return x[1].puan_d >= 3; });
+  function yer(rt) {
+    var w = rt.whale || [];
+    return "ATH'den −%" + pyFixed(Math.abs(rt.athdan) * 100, 0) + ' · tüm zaman aralığının %' + pyFixed(rt.konum * 100, 0) +
+           ' seviyesinde · ' + (w.length ? 'whale printi ' + w.length + ' (son ' + AYAR.whale_son_gun + ' gün)' : 'whale printi yok');
+  }
+  var s = ['🦈 SHARK RADAR · HAFTALIK BÜYÜK RESİM · ' + _tarihMetni(tarih),
+           'OKX · ' + taranan + ' coin (1 yıldan uzun geçmişi olan) · ' + AYAR.ritim_gun + ' günlük geçmiş', ''];
+  [['🟢 BİRİKİM İZİ — long adayları (3/4 ve üstü)', b,
+    function (c, rt) { return c + ' · birikim ' + rt.puan + '/4 (' + rt.karar + ') · ' + yer(rt); }, 'Bu hafta 3/4 ve üstü birikim izi yok.'],
+   ['🔴 DAĞITIM İZİ — short adayları (3/4 ve üstü)', d,
+    function (c, rt) { return c + ' · dağıtım ' + rt.puan_d + '/4 (' + rt.karar_d + ') · ' + yer(rt); }, 'Bu hafta 3/4 ve üstü dağıtım izi yok.']
+  ].forEach(function (z) {
+    s.push(z[0] + ' · ' + z[1].length);
+    z[1].forEach(function (x) { s.push('• ' + z[2](x[0], x[1])); });
+    if (!z[1].length) s.push(z[3]);
+    s.push('');
+  });
+  s.push('Bu liste bilgi ve sıralamadır; giriş kararı günlük radarda ve Shark projesinde verilir. Yatırım tavsiyesi değildir.');
+  return s.join('\n');
+}
+
+// ================================================================ hisse, fon, emtia (shark_piyasa.py)
+function sinif(base, kat) {
+  if (_var(K.KAPSAM_DISI, base)) return ['kapsam_disi', K.KAPSAM_DISI[base], null];
+  if (String(kat) === '4') {
+    if (_var(K.EMTIA, base)) return ['emtia', K.EMTIA[base][0], K.EMTIA[base][2]];
+    return ['tanimsiz', null, null];
+  }
+  if (_var(K.HISSE_DIS, base)) return ['hisse', K.HISSE_DIS[base][0], K.HISSE_DIS[base][1]];
+  if (HISSE_ABD.has(base)) return ['hisse', 'XNYS', _var(K.HISSE_ABD_SEMBOL, base) ? K.HISSE_ABD_SEMBOL[base] : base];
+  if (FON_ABD.has(base)) return ['fon', 'XNYS', base];
+  return ['tanimsiz', null, null];
+}
+function tvDayanak(base) {
+  var k = ['3', '4'];
+  for (var i = 0; i < k.length; i++) { var s = sinif(base, k[i]); if (s[0] === 'hisse' || s[0] === 'fon' || s[0] === 'emtia') return s[2]; }
+  return null;
+}
+var _tatil = {}, _islem = {};
+function tatilGunleri(tk) { if (!_tatil[tk]) _tatil[tk] = new Set(String((K.TATIL[tk] || '')).split(/\s+/).filter(Boolean)); return _tatil[tk]; }
+function gunNo(t) { return Math.floor(t / GUN_MS); }
+function haftaGunu(g) { return (((g % 7) + 7) % 7 + 3) % 7; }            // Pazartesi 0
+function _gp(g) { var d = new Date(g * GUN_MS); return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]; }
+function ymd(g) { var p = _gp(g); return p[0] + _iki(p[1]) + _iki(p[2]); }
+function isoGun(g) { var p = _gp(g); return p[0] + '-' + _iki(p[1]) + '-' + _iki(p[2]); }
+function isodanGun(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / GUN_MS; }
+function takvimKapsar(g) { var y = _gp(g)[0]; return K.TATIL_YILLARI[0] <= y && y <= K.TATIL_YILLARI[1]; }
+function islemGunleri(tk, yil, ay) {
+  var a = tk + '|' + yil + '|' + ay;
+  if (_islem[a]) return _islem[a];
+  var t = tatilGunleri(tk), out = [];
+  for (var d = 1; d <= 31; d++) {
+    var ms = Date.UTC(yil, ay - 1, d);
+    if (new Date(ms).getUTCMonth() !== ay - 1) break;
+    var g = ms / GUN_MS;
+    if (haftaGunu(g) < 5 && !t.has(ymd(g))) out.push(g);
+  }
+  return (_islem[a] = out);
+}
+function devirGunu(g, tk) {
+  var a = PIYASA.devir_gunleri[0], b = PIYASA.devir_gunleri[1], p = _gp(g);
+  return islemGunleri(tk, p[0], p[1]).slice(a - 1, b).indexOf(g) >= 0;
+}
+function gecerliKapanis(m, tk, vadeli) {
+  var g = gunNo(m.t);
+  if (haftaGunu(g) >= 5) return false;
+  if (tatilGunleri(tk).has(ymd(g))) return false;
+  if (vadeli && devirGunu(g, tk)) return false;
+  return true;
+}
+function sonGecerliyeKadar(mm, tk, vadeli) {
+  if (!mm.length) return [[], []];
+  var gec = mm.map(function (m) { return gecerliKapanis(m, tk, vadeli); }), son = gec.lastIndexOf(true);
+  if (son < 0) return [[], []];
+  return [mm.slice(0, son + 1), gec.slice(0, son + 1)];
+}
+function olcekOku(seri) {
+  var brick = atr(seri), fiyat = seri[seri.length - 1].c;
+  var bo = (pyDolu(brick) && pyDolu(fiyat)) ? brick / fiyat * 100 : 0.0;
+  return [bo, bo <= PIYASA.yarim_esik ? 'YARIM' : 'TAM'];
+}
+function piyasaAnaliz(mumlar, tk, vadeli) {
+  var x = sonGecerliyeKadar(mumlar, tk, vadeli), seri = x[0], gec = x[1];
+  if (seri.length < IZLEME.pencere_min + 1 || !_mumGecerli(seri)) return null;
+  var oo = olcekOku(seri), bo = oo[0], olcek = oo[1], fiyat = seri[seri.length - 1].c;
+  if (bo < AYAR.radar_brick_min) return null;
+  var eski = IZLEME.genislik_max, k;
+  IZLEME.genislik_max = OLCEK[olcek].range;
+  try { k = genisKutuAnaliz(seri); } finally { IZLEME.genislik_max = eski; }
+  if (!k) return null;
+  var R = k.ust, S = k.alt, h = R - S, durum = 'ic', yas = 0, i;
+  if (fiyat > R || fiyat < S) {
+    durum = fiyat > R ? 'ust' : 'alt';
+    for (i = seri.length - 1; i >= 0; i--) {
+      if (!gec[i]) continue;
+      if (durum === 'ust' ? seri[i].c > R : seri[i].c < S) yas += 1; else break;
+    }
+  }
+  var sahte_son = null;
+  if (durum === 'ic') {
+    for (var j = 1; j <= IZLEME.cikis_gun; j++) {
+      i = seri.length - 1 - j;
+      if (i < 0) break;
+      if (!gec[i]) continue;
+      var c = seri[i].c;
+      if (c > R) { sahte_son = ['ust', j]; break; }
+      if (c < S) { sahte_son = ['alt', j]; break; }
+    }
+  }
+  var bas = seri.length - k.pencere, bpm = seri.slice(bas, bas + k.gun), bpg = gec.slice(bas, bas + k.gun);
+  var disari = [];
+  for (i = 0; i < bpm.length; i++) if (bpg[i]) disari.push(bpm[i].c > R || bpm[i].c < S);
+  var sahte_kapanis = 0;
+  for (i = 0; i < disari.length; i++) if (disari[i] && (i === 0 || !disari[i - 1])) sahte_kapanis += 1;
+  var devir = false;
+  if (vadeli) for (i = 0; i < bpm.length; i++) { var gg = gunNo(bpm[i].t); if (haftaGunu(gg) < 5 && devirGunu(gg, tk)) { devir = true; break; } }
+  var sg = gunNo(seri[seri.length - 1].t);
+  k.durum = durum; k.yas = yas; k.sahte_son = sahte_son; k.konum = (fiyat - S) / h; k.fiyat = fiyat;
+  k.hedef_asildi = durum === 'ust' ? fiyat >= R + h : (durum === 'alt' ? fiyat <= S - h : false);
+  k.sahte_kapanis = sahte_kapanis; k.olcek = olcek; k.brick_oran = bo; k.devir_kapsar = devir;
+  k.son_gecerli = isoGun(sg); k.takvim_kapsar = takvimKapsar(sg);
+  return k;
+}
+function devirAraligi(bas, son, tk) {
+  for (var g = bas; g <= son; g++) if (haftaGunu(g) < 5 && devirGunu(g, tk)) return true;
+  return false;
+}
+function piyasaKanal(coin, mumlar, tk, vadeli, tik) {
+  var x = sonGecerliyeKadar(mumlar, tk, vadeli), tum = x[0], gec = x[1];
+  if (!tum.length || !_mumGecerli(tum)) return null;
+  var oo = olcekOku(tum), bo = oo[0], olcek = oo[1];
+  if (bo < AYAR.radar_brick_min) return null;
+  var seri = tum.filter(function (m, i) { return gec[i]; });
+  var eski = {}, r;
+  K.KANAL_AYAR.forEach(function (a) { eski[a] = AYAR[a]; });
+  AYAR.yapi_genislik_max = OLCEK[olcek].range; AYAR.kalite_genislik = OLCEK[olcek].kalite; AYAR.hacim_cv_max = -1.0;
+  try { r = sharkAnaliz(coin, seri, null, tik); }
+  finally { K.KANAL_AYAR.forEach(function (a) { AYAR[a] = eski[a]; }); }
+  if (!r) return null;
+  var P = AYAR.pencere, KB = AYAR.kirilim_bari, son = gunNo(seri[seri.length - 1].t);
+  r.olcek = olcek; r.brick_oran_islem = bo; r.son_gecerli = isoGun(son); r.takvim_kapsar = takvimKapsar(son);
+  r.devir_kapsar = !!vadeli && devirAraligi(gunNo(seri[seri.length - (P + KB)].t), son, tk);
+  return r;
+}
+function _t1Yon(r) {
+  var y = ['long', 'short'];
+  for (var i = 0; i < 2; i++) if (r[y[i]].kanal === 'BEKLE' && r[y[i]].t1 === 'BEKLENIYOR') return y[i];
+  return null;
+}
+function kanalListeleri(sonuclar) {
+  var pk = function (y) { return function (r) { return [-r[y].puan, r.genislik, r.coin]; }; };
+  var kald_l = pySorted(sonuclar.filter(function (r) { return r.long.kanal === 'UYGUN'; }), pk('long'));
+  var kald_s = pySorted(sonuclar.filter(function (r) { return r.short.kanal === 'UYGUN'; }), pk('short'));
+  var spot = pySorted(sonuclar.filter(function (r) { return r.spot === 'UYGUN'; }), pk('long'));
+  var t1 = pySorted(sonuclar.filter(function (r) { return _t1Yon(r); }).map(function (r) { return [r, _t1Yon(r)]; }),
+                    function (x) { return [-x[0][x[1]].puan, x[0].genislik, x[0].coin]; });
+  var kutuda = pySorted(sonuclar.filter(function (r) {
+    return r.bant_ici && !r.yapisal_veto.length && r.spot !== 'UYGUN' && r.accum >= AYAR.accum_min &&
+           (r.brick_oran || 0) >= AYAR.radar_brick_min;
+  }), function (r) { return [-r.accum, r.genislik, r.coin]; });
+  return {long: kald_l, short: kald_s, spot: spot, t1: t1, kutuda: kutuda};
+}
+function adayCoinleri(l) {
+  var s = new Set();
+  ['long', 'short', 'spot', 'kutuda'].forEach(function (k) { l[k].forEach(function (r) { s.add(r.coin); }); });
+  l.t1.forEach(function (x) { s.add(x[0].coin); });
+  return s;
+}
+function _tarih(iso) { var p = iso.split('-'); return p[2] + '.' + p[1]; }
+function adaySatiri(r, liste, yon, ortak_gun) {
+  var bas = [_var(K.SINIF_ADI, r.sinif) ? K.SINIF_ADI[r.sinif] : r.sinif, r.olcek + ' ölçek', _kutuKisa(r)], p;
+  if (liste === 'long' || liste === 'short') p = bas.concat(['confidence ' + r[liste].puan + '/6']);
+  else if (liste === 'spot') p = bas.concat([r.spot_neden, 'confidence ' + r.long.conf + ' (' + r.long.puan + '/6)']);
+  else if (liste === 't1') p = [yon].concat(bas, ['kırılım ' + _tarih(r.son_gecerli) + ' geçerli kapanışında', 'T+1 bir sonraki geçerli kapanışta']);
+  else {
+    var neden = r.spot_neden.indexOf('ana trend aşağı') === 0 ? 'ana trend aşağı' : r.spot_neden;
+    p = bas.concat(['accumulation ' + r.accum + '/5'], r.ana_trend ? ['ana trend ' + r.ana_trend] : [], ['spot ' + r.spot + ' (' + neden + ')']);
+  }
+  if (liste !== 't1' && ortak_gun && r.son_gecerli && r.son_gecerli !== ortak_gun) p.push('son geçerli kapanış ' + _tarih(r.son_gecerli));
+  if (r.devir_kapsar) p.push('kutu devir penceresini kapsıyor (vade farkı kadar kayma olabilir)');
+  p.push(_var(K.ADAY_NOTU, r.sinif) ? K.ADAY_NOTU[r.sinif] : "aday: Shark'ta kesinleşir");
+  return p.join(' · ');
+}
+function adayMetni(l, ortak_gun) {
+  var s = ["KANAL ADAYLARI · kriptodaki listeler, aday olarak. Seri perp'ten, yalnız geçerli kapanışlardan kurulur " +
+           '(hafta sonu, borsa tatili ve emtiada devir penceresi çıkar). Eşikler ölçeğe göre: YARIM\'da RANGE ' +
+           '%' + pyG(OLCEK.YARIM.range) + ' ve confidence genişliği %' + pyG(OLCEK.YARIM.kalite) + ", TAM'da " +
+           '%' + pyG(OLCEK.TAM.range) + ' ve %' + pyG(OLCEK.TAM.kalite) + '. Dayanak hacmi, ritim ve bilanço tarihi radarda ' +
+           'yoktur: bant içi hacim ölçütü 0 sayılır, büyük resim yazılmaz, bilanço kapısı uygulanmaz. Aday kesin kanal ' +
+           'kararı değildir; Shark analizinde beş grafikle, dayanak hacmiyle ve bilanço tarihiyle kesinleşir.', ''];
+  if (!(l.long.length || l.short.length || l.spot.length)) s.push('Hisse, fon ve emtiada bugün UYGUN aday yok.', '');
+  K.ADAY_BOLUMLERI.forEach(function (b) {
+    var liste = l[b[0]];
+    if (!liste.length) return;
+    s.push(b[1] + ' HİSSE · FON · EMTİA · ' + b[2] + ' · ' + liste.length);
+    liste.forEach(function (x) {
+      var r = b[0] === 't1' ? x[0] : x, yon = b[0] === 't1' ? x[1] : null;
+      s.push('• ' + r.coin + ' · ' + adaySatiri(r, b[0], yon, ortak_gun));
+    });
+    s.push('');
+  });
+  if (!(l.t1.length || l.kutuda.length)) s.push('T+1 bekleyen ve kutuda bekleyen birikim adayı da yok.', '');
+  return s;
+}
+function piyasaKaliteli(k) {
+  return k.genislik <= OLCEK[k.olcek].kalite || k.tepe_temas + k.dip_temas >= 5 || k.accum >= AYAR.accum_min;
+}
+function _dar(k) { return [k.genislik / OLCEK[k.olcek].range, -k.accum, String(_var(k, 'coin') ? k.coin : '')]; }
+function piyasaListesi(kutular, en_fazla, listede) {
+  var ls = _setmi(listede), out = [];
+  kutular.forEach(function (k) {
+    if (ls.has(k.coin)) return;
+    var g = izlemeGrubu(k);
+    if (g === 'ortada' || !piyasaKaliteli(k)) return;
+    out.push(_kopya(k, {grup: g}));
+  });
+  var n = (en_fazla === undefined || en_fazla === null) ? PIYASA.gunluk_en_fazla : en_fazla;
+  if (n && out.length > n) out = pySorted(out, _dar).slice(0, n);
+  pySort(out, function (k) { return [_GRUP_SIRA[k.grup]].concat(_dar(k)); });
+  return out;
+}
+function piyasaSatiri(k, ortak_gun) {
+  var p = [_var(K.SINIF_ADI, k.sinif) ? K.SINIF_ADI[k.sinif] : k.sinif, k.olcek + ' ölçek',
+           'kutu ' + fmt(k.alt) + ' – ' + fmt(k.ust) + ' (%' + pyFixed(k.genislik, 0) + ')',
+           k.gun >= IZLEME.pencere_max ? k.gun + '+ gün' : k.gun + ' gün',
+           'temas ' + k.tepe_temas + ' tepe / ' + k.dip_temas + ' dip'];
+  if (k.durum === 'ust' || k.durum === 'alt') {
+    p.push('kutunun ' + (k.durum === 'ust' ? 'üstünde' : 'altında') + ' ' + k.yas + '. geçerli kapanış ('
+           + (k.yas >= 2 ? 'T+1 tamam' : 'T+1 bekleniyor') + (k.hedef_asildi ? ', kutu hedefi aşıldı' : '') + ')');
+  } else {
+    p.push('fiyat kutuda %' + pyRound(k.konum * 100));
+    if (k.sahte_son) p.push(k.sahte_son[1] + ' gün önce kutunun ' + (k.sahte_son[0] === 'ust' ? 'üstünde' : 'altında') +
+                            ' kapandı, içeri döndü');
+  }
+  p.push('ana trend ' + (k.ana_trend || '—'), 'birikim ' + k.accum + '/5');
+  if (k.sahte_kapanis) p.push('kutu içinde ' + k.sahte_kapanis + ' sahte kırılım');
+  if (k.devir_kapsar) p.push('kutu devir penceresini kapsıyor (vade farkı kadar kayma olabilir)');
+  if (ortak_gun && k.son_gecerli && k.son_gecerli !== ortak_gun) p.push('son geçerli kapanış ' + _tarih(k.son_gecerli));
+  return p.join(' · ');
+}
+function _para(x) { return x >= 1e6 ? pyG(x / 1e6) + ' milyon $' : pyFixed(x, 0, true).replace(/,/g, '.') + ' $'; }
+function piyasaMetni(liste, toplam, taranan, ortak_gun, tanimsiz, takvim_uyari, hata, adaylar) {
+  var s = ['■ HİSSE · FON · EMTİA (OKX perp)', ''];
+  if (hata) return s.concat(['Hisse, fon ve emtia taraması tamamlanamadı: ' + hata + '. Kripto listesi etkilenmedi; ' +
+                             'bir sonraki taramada yeniden denenir.', '']);
+  var g = ortak_gun ? isodanGun(ortak_gun) : null;
+  s.push(taranan + " perp tarandı" + (g !== null ? ' · son geçerli kapanış ' + _iki(_gp(g)[2]) + '.' + _iki(_gp(g)[1]) + '.' +
+         _gp(g)[0] + ' (' + K.GUN_ADI[haftaGunu(g)] + ')' : ''), '');
+  if (takvim_uyari) s.push('Borsa tatil takvimi ' + K.TATIL_YILLARI[1] + ' sonuna kadar: bu yıl yalnız hafta sonu eleniyor. ' +
+                           'Güncel radar dosyalarını kurun.', '');
+  if (adaylar) s = s.concat(adayMetni(adaylar, ortak_gun));
+  s.push('RECTANGLE İZLEME · ' + liste.length + " · karar değil, izleme. Kutu OKX perp'inden: 20-50 gün, en az 2 tepe ve " +
+         '2 dip teması, en az bir tam salınım. Ölçek brick / fiyattan: %' + pyG(PIYASA.yarim_esik) + ' ve altı YARIM ' +
+         '(RANGE %' + pyG(OLCEK.YARIM.range) + '), üstü TAM (RANGE %' + pyG(OLCEK.TAM.range) + '). Ortadakiler yazılmaz; ' +
+         "her satır şunlardan birini taşır: genişlik YARIM'da ≤ %" + pyG(OLCEK.YARIM.kalite) + ", TAM'da ≤ " +
+         '%' + pyG(OLCEK.TAM.kalite) + ' · en az 5 temas · birikim ≥ ' + AYAR.accum_min + '/5. Geçerli kapanış ' +
+         'dayanağın seans günüdür: hafta sonu, borsa tatili ve emtiada devir penceresi sayılmaz. Hacim, ritim ve ' +
+         'bilanço dayanaktan okunur (TradingView); radar bunları hesaplamaz. Günlük hacmi ' +
+         _para(PIYASA.min_hacim_usdt) + " altındaki perp'ler, kaldıraçlı ve ters fonlar, endeks ve halka açık " +
+         "olmayan şirket perp'leri taranmaz." + (adaylar ? ' Üstteki aday listelerinde olan varlık burada tekrar yazılmaz.' : '') +
+         (PIYASA.gunluk_en_fazla ? ' Günde en fazla ' + PIYASA.gunluk_en_fazla + ' kutu yazılır; şartı taşıyan kutu bu sayıyı aşarsa ölçeğine ' +
+          'göre en dar olanlar yazılır.' : '') +
+         (toplam && toplam > liste.length ? ' Bugün ' + toplam + ' kutu şartı taşıdı; listede en dar ' + liste.length + ' kutu var, hepsi günün JSON kaydında ' +
+          '(shark_ciktilar).' : ''), '');
+  IZLEME_GRUPLARI.forEach(function (gr) {
+    var kg = liste.filter(function (k) { return k.grup === gr[0]; });
+    if (!kg.length) return;
+    s.push(gr[1] + ' HİSSE · FON · EMTİA · ' + gr[2] + ' · ' + kg.length);
+    kg.forEach(function (k) { s.push('• ' + k.coin + ' · ' + piyasaSatiri(k, ortak_gun)); });
+    s.push('');
+  });
+  if (!liste.length) s.push('Hisse, fon ve emtiada izlenecek kutu yok.', '');
+  if (tanimsiz && tanimsiz.length) s.push('Sınıfı tanımlı olmayan perp (taranmadı): ' + pySorted(tanimsiz, function (x) { return [x]; }).join(', ') +
+                                          '. Sınıfı eklenince taranır.', '');
+  return s;
+}
+
+// ---------------------------------------------------------------- kripto: dusuk hacim
+function dusukAralik(n) { n = (n === undefined || n === null) ? AYAR.coin_limiti : n; return (n + 1) + '–' + (n + DUSUK_HACIM.adet); }
+function _bin(x) {
+  if (x === null || x === undefined) return '—';
+  if (x >= 1e6) return pyFixed(x / 1e6, 1) + ' milyon $';
+  if (x >= 1e4) return pyFixed(x / 1e3, 0) + ' bin $';
+  if (x >= 1e3) return pyFixed(x / 1e3, 1) + ' bin $';
+  return pyFixed(x, 0) + ' $';
+}
+function defterOku(d) {                 // shark_piyasa.defter: istek yaniti -> spread ve derinlik
+  try {
+    var b = d[0];
+    if (!b) throw new Error('defter');
+    var bid = pyFloat(b.bids[0][0]), ask = pyFloat(b.asks[0][0]);
+    var orta = (bid + ask) / 2, y = DUSUK_HACIM.derinlik_yuzde / 100;
+    var da = pySum(b.asks.filter(function (r) { return pyFloat(r[0]) <= orta * (1 + y); }).map(function (r) { return pyFloat(r[0]) * pyFloat(r[1]); }));
+    var db = pySum(b.bids.filter(function (r) { return pyFloat(r[0]) >= orta * (1 - y); }).map(function (r) { return pyFloat(r[0]) * pyFloat(r[1]); }));
+    if (orta <= 0 || ask < bid) throw new Error('defter');
+    return {spread: (ask - bid) / orta * 100, derinlik: Math.min(da, db)};
+  } catch (e) {
+    return {spread: null, derinlik: null};
+  }
+}
+function likiditeSatiri(k) {
+  var p = ['günlük hacim ' + _bin(_var(k, 'hacim') ? k.hacim : null)];
+  if (k.spread === null || k.spread === undefined) p.push('emir defteri okunamadı');
+  else p.push('spread %' + pyFixed(k.spread, 2), '±%' + pyG(DUSUK_HACIM.derinlik_yuzde) + ' derinlik ' + _bin(_var(k, 'derinlik') ? k.derinlik : null));
+  if (_var(k, 'perp') && !pyDolu(k.perp)) p.push('perp yok');
+  return p.join(' · ');
+}
+function dusukMetni(liste, toplam, taranan, aralik, hata) {
+  aralik = aralik || dusukAralik();
+  var s = ['■ KRİPTO · DÜŞÜK HACİM (' + aralik + '. sıra · izleme)', ''];
+  if (hata) return s.concat(['Düşük hacim taraması tamamlanamadı: ' + hata + '. Kripto listesi etkilenmedi; bir sonraki ' +
+                             'taramada yeniden denenir.', '']);
+  s.push(taranan + ' coin tarandı · hacimce ' + aralik + '. sıra · yalnız rectangle izleme, kripto bölümündeki kalite ' +
+         'şartıyla. Günde en fazla ' + DUSUK_HACIM.en_fazla + ' kutu yazılır: en dar olanlar. Kurulum listeleri ' +
+         '(UYGUN, T+1, kutuda birikim) yalnız ilk ' + AYAR.coin_limiti + ' coinden gelir; bu bölüm izlemedir, karar ' +
+         'değil. Emir defteri ince olabilir: satırdaki spread ve ±%' + pyG(DUSUK_HACIM.derinlik_yuzde) + ' derinlik ' +
+         'pozisyonu karşılamıyorsa stop kötü dolar.' +
+         (toplam > liste.length ? ' Bugün ' + toplam + ' kutu şartı taşıdı; listede en dar ' + liste.length + ' kutu var, hepsi günün JSON kaydında ' +
+          '(shark_ciktilar).' : ''), '');
+  IZLEME_GRUPLARI.forEach(function (gr) {
+    var kg = liste.filter(function (k) { return k.grup === gr[0]; });
+    if (!kg.length) return;
+    s.push(gr[1] + ' DÜŞÜK HACİM · ' + gr[2] + ' · ' + kg.length);
+    kg.forEach(function (k) { s.push('• ' + k.coin + ' · ' + izlemeSatiri(k) + ' · ' + likiditeSatiri(k)); });
+    s.push('');
+  });
+  if (!liste.length) s.push('Düşük hacimli coinlerde izlenecek kutu yok.', '');
+  return s;
+}
+
+// ---------------------------------------------------------------- tek sayfa
+function tumPiyasalarMetni(kripto_metni, piyasa_satirlari, perp_taranan, tarih, dusuk_satirlari, dusuk_taranan) {
+  var k = kripto_metni.split('\n');
+  var kripto_taranan = (k.length > 1 && k[1].indexOf(' · ') >= 0) ? k[1].split(' · ')[1] : '';
+  var govde = k.length > 3 ? k.slice(2, -1) : k;
+  while (govde.length && !govde[0].trim()) govde = govde.slice(1);
+  var ust = 'OKX · kripto ' + kripto_taranan.split(' tarandı').join('');
+  if (dusuk_taranan !== null && dusuk_taranan !== undefined) ust += ' · düşük hacim ' + dusuk_taranan + ' coin';
+  if (perp_taranan !== null && perp_taranan !== undefined) ust += ' · hisse, fon ve emtia ' + perp_taranan + ' perp';
+  var s = ['🦈 SHARK RADAR · TÜM PİYASALAR · GÜNLÜK · ' + _tarihMetni(tarih), ust + ' · günlük kapanmış mumla', '', '■ KRİPTO', ''];
+  s = s.concat(govde);
+  while (s.length && !s[s.length - 1].trim()) s.pop();
+  s.push('');
+  if (dusuk_satirlari && dusuk_satirlari.length) {
+    s = s.concat(dusuk_satirlari);
+    while (s.length && !s[s.length - 1].trim()) s.pop();
+    s.push('');
+  }
+  s = s.concat(piyasa_satirlari);
+  while (s.length && !s[s.length - 1].trim()) s.pop();
+  s.push('', K.ALT_NOT);
+  return s.join('\n');
+}
+
+// ================================================================ OKX verisi
+function _cevir(ham) {
+  var out = [];
+  for (var i = 0; i < ham.length; i++) {
+    var k = ham[i];
+    try {
+      if (k.length > 8 && String(k[8]).trim() === '0') continue;
+      out.push({t: pyInt(k[0]), o: pyFloat(k[1]), h: pyFloat(k[2]), l: pyFloat(k[3]), c: pyFloat(k[4]),
+                v: pyFloat(k.length > 7 ? k[7] : k[5])});
+    } catch (e) { /* bozuk satir atlanir */ }
+  }
+  return out;
+}
+async function mumlarAl(ctx, coin, adet) {
+  adet = adet || AYAR.mum_sayisi;
+  var mm = _cevir(await ctx.istek('/api/v5/market/candles', {instId: coin, bar: GUNLUK_BAR, limit: String(Math.min(300, adet))}));
+  var sayfa = 0;
+  while (mm.length && mm.length < adet) {
+    var enEski = mm[0].t;
+    for (var i = 1; i < mm.length; i++) if (mm[i].t < enEski) enEski = mm[i].t;
+    sayfa += 1;
+    var p = {instId: coin, bar: GUNLUK_BAR, after: String(enEski), limit: '100'}, ham = null;
+    if (ctx.hizliSayfa && ctx.hizliSayfa(sayfa)) {           // son 1440 mum: ayni satirlar, daha genis istek siniri
+      var h = await ctx.istek('/api/v5/market/candles', p);
+      if (h.length === 100) ham = h;
+    }
+    if (ham === null) ham = await ctx.istek('/api/v5/market/history-candles', p);
+    var yeni = _cevir(ham).filter(function (m) { return m.t < enEski; });
+    if (!yeni.length) break;
+    mm = mm.concat(yeni);
+  }
+  var tekil = new Map();
+  mm.forEach(function (m) { tekil.set(m.t, m); });
+  var ts = Array.from(tekil.keys()).sort(function (a, b) { return a - b; });
+  return ts.map(function (t) { return tekil.get(t); }).slice(-adet);
+}
+function hata(ad, mesaj) { var e = new Error(mesaj); e.name = ad; return e; }
+
+async function _liste(ctx, yol, tip) { return (await ctx.istek(yol, {instType: tip})) || []; }
+
+// coin_listesi (shark_scanner): hacimce siralama, yalniz kripto
+function coinListesi(ins, tik, limit) {
+  var kd = new Set(ins.filter(function (x) { return String(pyOr(x.instCategory, '1')) !== '1'; }).map(function (x) { return x.instId; }));
+  var liste = [];
+  tik.forEach(function (t) {
+    var s = pyOr(t.instId, '');
+    if (!(s.slice(-5) === '-USDT' || s.slice(-10) === '-USDT-SWAP') || kd.has(s)) return;
+    var hac;
+    try { pyFloat(pyOr(t.last, 0)); hac = pyFloat(pyOr(t.volCcy24h, 0)); } catch (e) { hac = 0; }
+    if (hac < AYAR.min_hacim_usdt) return;
+    liste.push([s, hac]);
+  });
+  pySort(liste, function (x) { return [-x[1]]; });
+  if (limit) liste = liste.slice(0, limit);
+  return liste.map(function (x) { return x[0]; });
+}
+function tokenizeAltin(ins, tik) {
+  var tm = new Map(tik.map(function (t) { return [t.instId, t]; })), out = [];
+  ins.forEach(function (x) {
+    var iid = pyOr(x.instId, '');
+    if (String(pyOr(x.instCategory, '')) !== '4' || iid.slice(-5) !== '-USDT' || K.TOKENIZE_ALTIN.indexOf(iid.slice(0, -5)) < 0) return;
+    var t = tm.get(iid) || {}, hac;
+    try { hac = pyFloat(pyOr(t.volCcy24h, 0)); } catch (e) { hac = 0.0; }
+    if (hac < AYAR.min_hacim_usdt) return;
+    out.push(iid);
+  });
+  return pySorted(out, function (x) { return [x]; });
+}
+function tikBoyutlari(ins) {
+  var out = new Map();
+  ins.forEach(function (x) { try { if (!_var(x, 'instId')) throw 0; out.set(x.instId, pyFloat(x.tickSz)); } catch (e) { /* yok */ } });
+  return out;
+}
+
+// ---------------------------------------------------------------- gunluk tarama (radar_calistir.tum_piyasalar)
+async function _havuz(isler, n) {
+  var i = 0;
+  async function isci() { while (i < isler.length) { var j = i++; await isler[j](); } }
+  var w = []; for (var k = 0; k < n; k++) w.push(isci());
+  await Promise.all(w);
+}
+function _hataMetni(e) { return (e && e.name ? e.name : 'Error') + ': ' + (e && e.message !== undefined ? e.message : String(e)); }
+
+async function gunlukTara(ctx) {
+  var t0 = Date.now(), kayit = ctx.kayit || function () {}, ilerle = ctx.ilerleme || function () {};
+  var es = ctx.eszamanli || 12;
+  // --- listeler (instruments ve tickers bir kez okunur; PC radarinda ayni yanitlar)
+  var lis = await Promise.all([_liste(ctx, '/api/v5/public/instruments', 'SPOT'), _liste(ctx, '/api/v5/market/tickers', 'SPOT'),
+                               _liste(ctx, '/api/v5/public/instruments', 'SWAP'), _liste(ctx, '/api/v5/market/tickers', 'SWAP')]);
+  var insSpot = lis[0], tikSpot = lis[1], insSwap = lis[2], tikSwap = lis[3];
+  // kripto_evreni: tek anlik siralamadan ilk coin_limiti ve arkasindaki DUSUK_HACIM.adet
+  var n = AYAR.coin_limiti, hepsi = coinListesi(insSpot, tikSpot, n ? n + DUSUK_HACIM.adet : 0);
+  var evren = n ? hepsi.slice(0, n) : hepsi, dusuk = n ? hepsi.slice(n, n + DUSUK_HACIM.adet) : [];
+  // kripto_listesini_genislet: tokenize altin sona eklenir
+  var coinler = evren.slice();
+  if (coinler.length) {
+    var ek = [];
+    try { ek = AYAR.piyasa === 'SPOT' ? tokenizeAltin(insSpot, tikSpot) : []; } catch (e) { ek = []; }
+    ek.forEach(function (c) { if (coinler.indexOf(c) < 0) coinler.push(c); });
+  }
+  if (!coinler.length) throw hata('RuntimeError', 'OKX verisine ulaşılamadı (coin listesi boş) — internet bağlantısını kontrol edin');
+  var tikler = tikBoyutlari(insSpot);
+  // perp adaylari (piyasa_tara)
+  var pAday = [], tanimsiz = [], disarida = {}, tiksz = new Map(), pHata = null;
+  var tikSw = new Map(tikSwap.map(function (t) { return [t.instId, t]; }));
+  if (!insSwap.length || !tikSwap.length) pHata = hata('RuntimeError', 'OKX hisse ve emtia listesine ulaşılamadı — internet bağlantısını kontrol edin');
+  else {
+    insSwap.forEach(function (x) {
+      var iid = pyOr(x.instId, ''), kat = String(pyOr(x.instCategory, ''));
+      var st = _var(x, 'state') ? x.state : 'live';
+      if ((kat !== '3' && kat !== '4') || iid.slice(-10) !== '-USDT-SWAP' || st !== 'live') return;
+      try { var tz = pyFloat(_var(x, 'tickSz') ? x.tickSz : null); tiksz.set(iid, pyDolu(tz) ? tz : null); } catch (e) { /* yok */ }
+      var base = iid.slice(0, -10), t = tikSw.get(iid) || {}, hac;
+      try { hac = pyFloat(pyOr(t.volCcy24h, 0)) * pyFloat(pyOr(t.last, 0)); } catch (e) { hac = 0.0; }
+      if (hac < PIYASA.min_hacim_usdt) return;
+      var s = sinif(base, kat);
+      if (s[0] === 'kapsam_disi') { (disarida[s[1]] = disarida[s[1]] || []).push(base); return; }
+      if (s[0] === 'tanimsiz') { tanimsiz.push(base); return; }
+      pAday.push([iid, base, s[0], s[1], hac]);
+    });
+    pySort(pAday, function (a) { return [-a[4], a[0]]; });
+  }
+  var toplamIs = coinler.length + dusuk.length + pAday.length, bitti = 0;
+  function adim(faz) { bitti += 1; ilerle({faz: faz, bitti: bitti, toplam: toplamIs}); }
+  // --- mumlar (300 gun) ve analizler; sonuc sirasi coin sirasidir
+  var kSonuc = new Array(coinler.length), kGenis = new Array(coinler.length), kOkunan = 0;
+  var dGenis = new Array(dusuk.length), dOkunan = 0;
+  var pKutu = new Array(pAday.length), pSonuc = new Array(pAday.length), pOkunan = 0;
+  var isler = [];
+  coinler.forEach(function (c, i) {
+    isler.push(async function () {
+      var mm = await mumlarAl(ctx, c);
+      if (mm.length) kOkunan += 1;
+      var r = sharkAnaliz(c, mm, null, tikler.has(c) ? tikler.get(c) : null);
+      kayit('kripto', c, 'sa', r);
+      kSonuc[i] = r;
+      var g = null;
+      if (mm.length) { g = genisKutuAnaliz(mm); kayit('kripto', c, 'gk', g); }
+      if (g) { g.coin = c; kGenis[i] = g; }
+      adim('kripto');
+    });
+  });
+  dusuk.forEach(function (c, i) {
+    isler.push(async function () {
+      var mm = await mumlarAl(ctx, c);
+      if (mm.length) dOkunan += 1;
+      var g = null;
+      if (mm.length) { g = genisKutuAnaliz(mm); kayit('dusuk', c, 'gk', g); }
+      if (g) { g.coin = c; dGenis[i] = g; }
+      adim('dusuk');
+    });
+  });
+  pAday.forEach(function (a, i) {
+    isler.push(async function () {
+      var iid = a[0], base = a[1], s = a[2], tk = a[3], hac = a[4];
+      var mm = await mumlarAl(ctx, iid);
+      if (mm.length) pOkunan += 1;
+      var vadeli = s === 'emtia' && K.EMTIA[base][1];
+      var k = piyasaAnaliz(mm, tk, vadeli);
+      kayit('piyasa', iid, 'pa', k);
+      if (k) { k.coin = iid; k.base = base; k.sinif = s; k.takvim = tk; k.hacim = hac; pKutu[i] = k; }
+      var r = piyasaKanal(iid, mm, tk, vadeli, tiksz.has(iid) ? tiksz.get(iid) : null);
+      kayit('piyasa', iid, 'pk', r);
+      if (r) { r.base = base; r.sinif = s; r.takvim = tk; r.hacim = hac; pSonuc[i] = r; }
+      adim('piyasa');
+    });
+  });
+  await _havuz(isler, es);
+  if (!kOkunan) throw hata('RuntimeError', 'OKX mum verisi alınamadı (' + coinler.length + ' coinin hiçbirinde) — internet bağlantısını kontrol edin');
+
+  // --- kripto listeleri (shark_scanner.tara)
+  var sonuclar = kSonuc.filter(Boolean), genis = kGenis.filter(Boolean);
+  var kald_l = sonuclar.filter(function (r) { return r.long.kanal === 'UYGUN'; });
+  var kald_s = sonuclar.filter(function (r) { return r.short.kanal === 'UYGUN'; });
+  var spot = sonuclar.filter(function (r) { return r.spot === 'UYGUN'; });
+  var izle = sonuclar.filter(function (r) { return ['long', 'short'].some(function (y) { return r[y].kanal === 'BEKLE' && r[y].t1 === 'BEKLENIYOR'; }); });
+  var kutuda_hepsi = pySorted(sonuclar.filter(function (r) {
+    return r.bant_ici && !r.yapisal_veto.length && r.spot !== 'UYGUN' && r.accum >= AYAR.accum_min &&
+           (r.brick_oran || 0) >= AYAR.radar_brick_min;
+  }), function (r) { return [-r.accum, !r.hacim_duzenli, r.genislik]; });
+  var kutuda = kutuda_hepsi.slice(0, AYAR.radar_kutu_aday);
+  kutuda_hepsi.slice(AYAR.radar_kutu_aday).forEach(function (r) { r.ritim_atlandi = true; });
+  var aday = new Map();
+  kald_l.concat(kald_s, spot, izle, kutuda).forEach(function (r) { aday.set(r.coin, r); });
+  var rIsler = [], rBitti = 0;
+  aday.forEach(function (r, c) {
+    rIsler.push(async function () {
+      var rt = ritimAnaliz(await mumlarAl(ctx, c, AYAR.ritim_gun));
+      kayit('ritim', c, 'rt', rt);
+      r.ritim = rt;
+      rBitti += 1; ilerle({faz: 'ritim', bitti: rBitti, toplam: aday.size});
+    });
+  });
+  // dusuk hacim: emir defteri yalniz listedekiler icin
+  var dSatir = null, dTaranan = null, dOzet = null;
+  var dIs = (async function () {
+    if (!dusuk.length) return;
+    try {
+      if (!dOkunan) throw hata('RuntimeError', 'OKX mum verisi alınamadı (' + dusuk.length + ' coinin hiçbirinde)');
+      var kutular = dGenis.filter(Boolean);
+      var dh = izlemeListesi(kutular, [], 0), dl = izlemeListesi(kutular, [], DUSUK_HACIM.en_fazla);
+      if (dl.length) {
+        var tip = AYAR.piyasa === 'SPOT' ? 'SPOT' : 'SWAP';
+        var tk = new Map((tip === 'SPOT' ? tikSpot : tikSwap).map(function (t) { return [t.instId, t]; }));
+        var perpler = new Set(insSwap.map(function (x) { return x.instId; }));
+        var defterler = await Promise.all(dl.map(function (k) { return ctx.istek('/api/v5/market/books', {instId: k.coin, sz: '400'}); }));
+        dl.forEach(function (k, i) {
+          var t = tk.get(k.coin) || {};
+          try { var v = pyFloat(pyOr(t.volCcy24h, 0)); k.hacim = tip === 'SPOT' ? v : v * pyFloat(pyOr(t.last, 0)); }
+          catch (e) { k.hacim = null; }
+          var d = defterOku(defterler[i]); k.spread = d.spread; k.derinlik = d.derinlik;
+          k.perp = perpler.size ? perpler.has(k.coin.slice(-5) === '-SWAP' ? k.coin : k.coin + '-SWAP') : true;
+        });
+      }
+      dSatir = dusukMetni(dl, dh.length, dusuk.length, dusukAralik()); dTaranan = dusuk.length;
+      dOzet = {liste: dl, hepsi: dh};
+    } catch (e) {
+      dSatir = dusukMetni([], 0, 0, null, _hataMetni(e));
+    }
+  })();
+  await _havuz(rIsler, es);
+  var rp = function (r) { return (r.ritim || {}).puan !== undefined ? r.ritim.puan : -1; };
+  var rd = function (r) { return (r.ritim || {}).puan_d !== undefined ? r.ritim.puan_d : -1; };
+  pySort(kald_l, function (r) { return [-rp(r), -r.long.puan, r.genislik]; });
+  pySort(kald_s, function (r) { return [-rd(r), -r.short.puan, r.genislik]; });
+  pySort(spot, function (r) { return [-rp(r), -r.long.puan, r.genislik]; });
+  var izleYon = function (r) { return (r.long.kanal === 'BEKLE' && r.long.t1 === 'BEKLENIYOR') ? 'long' : 'short'; };
+  pySort(izle, function (r) { return [-(izleYon(r) === 'long' ? rp(r) : rd(r))]; });
+  pySort(kutuda_hepsi, function (r) { return [-rp(r), -r.accum, !r.hacim_duzenli, r.genislik]; });
+  var ustte = new Set();
+  kald_l.concat(kald_s, spot, izle, kutuda_hepsi).forEach(function (r) { ustte.add(r.coin); });
+  var izleme = izlemeListesi(genis, ustte), izleme_tum = izlemeListesi(genis, ustte, 0);
+  var tarih = ctx.simdi ? ctx.simdi() : new Date();
+  var kripto = radarGunlukMetni(kald_l, kald_s, spot, izle.map(function (r) { return [r, izleYon(r)]; }), kutuda_hepsi,
+                                sonuclar.length, tarih, izleme, izleme_tum.length);
+  await dIs;
+  // --- hisse, fon, emtia
+  var pSatir, pTaranan = null, pOzet = null;
+  try {
+    if (pHata) throw pHata;
+    if (pAday.length && !pOkunan) throw hata('RuntimeError', "OKX perp mum verisi alınamadı (" + pAday.length + " perp'in hiçbirinde) — internet bağlantısını kontrol edin");
+    var kutularP = pKutu.filter(Boolean), sonP = pSonuc.filter(Boolean);
+    var kl = kanalListeleri(sonP), adaySet = adayCoinleri(kl);
+    var liste = piyasaListesi(kutularP, null, adaySet), tum = piyasaListesi(kutularP, 0, adaySet);
+    var gunler = kutularP.map(function (k) { return k.son_gecerli; }).concat(sonP.map(function (r) { return r.son_gecerli; }));
+    var ortak = null;
+    if (gunler.length) {
+      var say = new Map(); gunler.forEach(function (g) { say.set(g, (say.get(g) || 0) + 1); });
+      say.forEach(function (c, g) { if (ortak === null || c > say.get(ortak) || (c === say.get(ortak) && g > ortak)) ortak = g; });
+    }
+    var tuyari = kutularP.concat(sonP).some(function (k) { return _var(k, 'takvim_kapsar') ? !k.takvim_kapsar : false; });
+    pSatir = piyasaMetni(liste, tum.length, pAday.length, ortak, tanimsiz, tuyari, null, kl);
+    pTaranan = pAday.length;
+    pOzet = {liste: liste, hepsi: tum, adaylar: kl, ortak: ortak};
+  } catch (e) {
+    pSatir = piyasaMetni([], 0, 0, null, [], false, _hataMetni(e));
+  }
+  var metin = tumPiyasalarMetni(kripto, pSatir, pTaranan, tarih, dSatir, dTaranan);
+  return {metin: metin, tarih: tarih.getTime(), sure: Date.now() - t0,
+          ozet: {kripto: {izleme: izleme, hepsi: izleme_tum, taranan: sonuclar.length}, dusuk: dOzet, piyasa: pOzet}};
+}
+
+// ---------------------------------------------------------------- haftalik buyuk resim (shark_scanner.ritim_tara)
+async function haftalikTara(ctx) {
+  var t0 = Date.now(), kayit = ctx.kayit || function () {}, ilerle = ctx.ilerleme || function () {};
+  var lis = await Promise.all([_liste(ctx, '/api/v5/public/instruments', 'SPOT'), _liste(ctx, '/api/v5/market/tickers', 'SPOT')]);
+  var coinler = coinListesi(lis[0], lis[1], AYAR.coin_limiti).slice(0, AYAR.ritim_coin);
+  if (!coinler.length) throw hata('RuntimeError', 'OKX verisine ulaşılamadı (coin listesi boş) — internet bağlantısını kontrol edin');
+  var sonuc = new Array(coinler.length), okunan = 0, bitti = 0;
+  await _havuz(coinler.map(function (c, i) {
+    return async function () {
+      var mm = await mumlarAl(ctx, c, AYAR.ritim_gun);
+      if (mm.length) okunan += 1;
+      var rt = ritimAnaliz(mm);
+      kayit('haftalik', c, 'rt', rt);
+      if (rt) sonuc[i] = [c, rt];
+      bitti += 1; ilerle({faz: 'haftalik', bitti: bitti, toplam: coinler.length});
+    };
+  }), ctx.eszamanli || 12);
+  if (!okunan) throw hata('RuntimeError', 'OKX mum verisi alınamadı (' + coinler.length + ' coinin hiçbirinde) — internet bağlantısını kontrol edin');
+  var out = sonuc.filter(Boolean);
+  pySort(out, function (x) { return [-x[1].puan, x[1].konum]; });
+  var dag = pySorted(out, function (x) { return [-x[1].puan_d, -x[1].konum]; });
+  var tarih = ctx.simdi ? ctx.simdi() : new Date();
+  return {metin: radarHaftalikMetni(out, dag, out.length, tarih), tarih: tarih.getTime(), sure: Date.now() - t0};
+}
+
+// ================================================================ canli baglanti (tarayici)
+function canliIstek(secenek) {
+  secenek = secenek || {};
+  var OKX = secenek.adres || 'https://www.okx.com';
+  var aralik = {'/api/v5/market/candles': 55, '/api/v5/market/history-candles': 110, '/api/v5/market/books': 55};
+  var sonraki = {}, onbellek = new Map(), sayac = {istek: 0, hata: 0, bekleme: 0};
+  var bitti = false;
+  function uyu(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function yer(yol) { var a = aralik[yol]; if (!a) return 0; var s = Date.now(), t = Math.max(s, sonraki[yol] || 0); sonraki[yol] = t + a; return t - s; }
+  function kuyruk(yol) { return Math.max(0, (sonraki[yol] || 0) - Date.now()); }
+  async function getir(yol, p) {
+    var q = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
+    for (var i = 0; i < 6; i++) {
+      if (bitti) throw hata('Durduruldu', 'tarama durduruldu');
+      var bek = yer(yol); if (bek > 0) await uyu(bek);
+      var ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var zam = ac ? setTimeout(function () { ac.abort(); }, 15000) : null;
+      try {
+        sayac.istek += 1;
+        var r = await fetch(OKX + yol + '?' + q, ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'});
+        if (zam) clearTimeout(zam);
+        if (r.status === 200) {
+          var j = await r.json();
+          if (j.code === '0') return j.data || [];
+          if (j.code === '50011' || j.code === '50061') { sayac.bekleme += 1; await uyu(1000 * (i + 1)); continue; }
+        } else if (r.status === 429) { sayac.bekleme += 1; await uyu(1000 * (i + 1)); continue; }
+        await uyu(400 * (i + 1));
+      } catch (e) {
+        if (zam) clearTimeout(zam);
+        if (bitti) throw hata('Durduruldu', 'tarama durduruldu');
+        await uyu(600 * (i + 1));
+      }
+    }
+    sayac.hata += 1;
+    return [];
+  }
+  function istek(yol, p) {                // mumlar onbellege alinmaz (bellek); liste istekleri bir kez okunur
+    if (yol === '/api/v5/market/candles' || yol === '/api/v5/market/history-candles') return getir(yol, p);
+    var k = yol + '?' + Object.keys(p).sort().map(function (a) { return a + '=' + p[a]; }).join('&');
+    if (!onbellek.has(k)) onbellek.set(k, getir(yol, p));
+    return onbellek.get(k);
+  }
+  return {
+    istek: istek,
+    hizliSayfa: function (sayfa) { return sayfa <= 11 && kuyruk('/api/v5/market/candles') <= kuyruk('/api/v5/market/history-candles'); },
+    durdur: function () { bitti = true; },
+    sayac: sayac
+  };
+}
+
+// ================================================================ sayfa (uygulama)
+var _JSON_RE = /^(.*Bugün (\d+) kutu şartı taşıdı; listede en dar (\d+) kutu var), hepsi günün JSON kaydında \(shark_ciktilar\)\.$/;
+function _kalanEki(gunluk) {             // PC'deki JSON kaydinin yerine: tavana takilan kutular sayfanin sonunda
+  var o = gunluk && gunluk.ozet, b = [];
+  if (!o) return b;
+  function fark(liste, hepsi) { var s = new Set(liste.map(function (k) { return k.coin; })); return hepsi.filter(function (k) { return !s.has(k.coin); }); }
+  if (o.kripto && o.kripto.hepsi.length > o.kripto.izleme.length)
+    b.push(['KRİPTO', fark(o.kripto.izleme, o.kripto.hepsi).map(function (k) { return k.coin + ' · ' + izlemeSatiri(k); })]);
+  if (o.dusuk && o.dusuk.hepsi.length > o.dusuk.liste.length)
+    b.push(['DÜŞÜK HACİM', fark(o.dusuk.liste, o.dusuk.hepsi).map(function (k) { return k.coin + ' · ' + izlemeSatiri(k); })]);
+  if (o.piyasa && o.piyasa.hepsi.length > o.piyasa.liste.length)
+    b.push(['HİSSE · FON · EMTİA', fark(o.piyasa.liste, o.piyasa.hepsi).map(function (k) { return k.coin + ' · ' + piyasaSatiri(k, o.piyasa.ortak); })]);
+  return b;
+}
+function uygulamaMetni(gunluk) {
+  // Metin bilgisayardakinin aynisidir; yalniz bilgisayara ozgu iki cumle uygulamadaki karsiligiyla yazilir ve
+  // gunluk tavana takilan kutular (PC'de JSON kaydinda) sayfanin sonuna eklenir: bilgi kesilmez.
+  var s = gunluk.metin.split('\n').map(function (x) {
+    var m = _JSON_RE.exec(x);
+    if (m) return m[1] + ', kalan ' + (+m[2] - +m[3]) + ' kutu sayfanın sonunda (TAVANA TAKILAN KUTULAR).';
+    return x.replace('Güncel radar dosyalarını kurun.', 'Uygulamayı güncelleyin.');
+  });
+  var ek = _kalanEki(gunluk);
+  if (ek.length) {
+    var alt = s.pop();
+    s.push('■ TAVANA TAKILAN KUTULAR (günlük tavan dışında kalan, şartı taşıyan kutular)', '');
+    ek.forEach(function (b) {
+      s.push('🟡 ' + b[0] + ' · ' + b[1].length);
+      b[1].forEach(function (x) { s.push('• ' + x); });
+      s.push('');
+    });
+    s.push(alt);
+  }
+  return s.join('\n');
+}
+function _esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function _tv(base, perp) { return 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent('OKX:' + base + 'USDT' + (perp ? '.P' : '')); }
+function _tvSembol(s) { return 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(s); }
+function htmlListe(metin) {             // radar_calistir.html_liste: her satirda TradingView baglantisi
+  var sat = metin.split('\n'), g = [], acik = false, son = 0;
+  for (var i = 0; i < sat.length; i++) if (sat[i].trim()) son = i;
+  function kapat() { if (acik) { g.push('</ul>'); acik = false; } }
+  function ac() { if (!acik) { g.push('<ul class="rl">'); acik = true; } }
+  for (i = 2; i < sat.length; i++) {
+    var x = sat[i], m = /^• ([A-Z0-9]+)-USDT-SWAP · (.*)$/.exec(x);
+    if (m) {
+      ac();
+      var day = tvDayanak(m[1]);
+      g.push('<li><b>' + _esc(m[1]) + '</b> <span class="rn">' + _esc(m[1]) + '-USDT-SWAP</span> · <span class="rd">' + _esc(m[2]) +
+             '</span><span class="rtv">TradingView: <a href="' + _tv(m[1], true) + '" target="_blank" rel="noopener">perp</a>' +
+             (day ? ' · <a href="' + _tvSembol(day) + '" target="_blank" rel="noopener">dayanak</a>' : '') + '</span></li>');
+      continue;
+    }
+    m = /^• ([A-Z0-9]+)-USDT(.*)$/.exec(x);
+    if (m) {
+      ac();
+      var base = m[1], kalan = m[2], ek = kalan.split(' · '), yon = (ek.length && kalan.indexOf(' · ') !== 0) ? ek[0].trim() : '';
+      var ayr = yon ? kalan.slice(ek[0].length + 3) : kalan.slice(3);
+      g.push('<li><b>' + _esc(base) + '-USDT</b>' + (yon ? ' ' + _esc(yon) : '') + ' · <span class="rd">' + _esc(ayr) +
+             '</span><span class="rtv">TradingView: <a href="' + _tv(base, false) + '" target="_blank" rel="noopener">spot</a>' +
+             (/ · perp yok$/.test(x) ? '' : ' · <a href="' + _tv(base, true) + '" target="_blank" rel="noopener">perp</a>') + '</span></li>');
+      continue;
+    }
+    if (/^• /.test(x)) { ac(); g.push('<li><span class="rd">' + _esc(x.slice(2)) + '</span></li>'); continue; }
+    kapat();
+    if (!x.trim()) continue;
+    if (x.indexOf('■ ') === 0) g.push('<h3 class="rb">' + _esc(x.slice(2)) + '</h3>');
+    else if (/^(🟢|🔴|🟡) /.test(x)) g.push('<h4 class="r' + ({'🟢': 'y', '🔴': 'k', '🟡': 's'})[/^(🟢|🔴|🟡)/.exec(x)[1]] + '">' + _esc(x) + '</h4>');
+    else g.push('<p class="' + (i === son ? 'ra' : 'rp') + '">' + _esc(x) + '</p>');
+  }
+  kapat();
+  return '<div class="rbas">' + _esc(sat[0] || 'SHARK RADAR') + '</div>' + (sat.length > 1 ? '<div class="ralt">' + _esc(sat[1]) + '</div>' : '') + g.join('');
+}
+
+// ================================================================ disa acilan
+var api = {
+  gunlukTara: gunlukTara, haftalikTara: haftalikTara, canliIstek: canliIstek, uygulamaMetni: uygulamaMetni,
+  htmlListe: htmlListe, sabit: K,
+  _ic: {pyFixed: pyFixed, pyG: pyG, pyArti: pyArti, pyRound: pyRound, pySum: pySum, pyFloat: pyFloat, fmt: fmt,
+        atr: atr, atrSerisi: atrSerisi, renkoBricks: renkoBricks, heikenAshi: heikenAshi, haUyum: haUyum,
+        rectangle: rectangle, sharkAnaliz: sharkAnaliz, zigzag: zigzag, ritimAnaliz: ritimAnaliz,
+        genisKutuAnaliz: genisKutuAnaliz, izlemeListesi: izlemeListesi, izlemeSatiri: izlemeSatiri,
+        piyasaAnaliz: piyasaAnaliz, piyasaKanal: piyasaKanal, sonGecerliyeKadar: sonGecerliyeKadar,
+        defterOku: defterOku, mumlarAl: mumlarAl, coinListesi: coinListesi, sinif: sinif, tvDayanak: tvDayanak,
+        radarGunlukMetni: radarGunlukMetni, radarHaftalikMetni: radarHaftalikMetni, tumPiyasalarMetni: tumPiyasalarMetni,
+        piyasaMetni: piyasaMetni, dusukMetni: dusukMetni, adayMetni: adayMetni, kanalListeleri: kanalListeleri,
+        kutudaSatiri: kutudaSatiri, rtOzet: _rtOzet, likiditeSatiri: likiditeSatiri, piyasaSatiri: piyasaSatiri,
+        adaySatiri: adaySatiri, bin: _bin, para: _para, izlemeGrubu: izlemeGrubu}
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else kok.SharkRadar = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* ---------- Shark Radar ekrani ----------
+   Bilgisayardaki Shark Radar · Tüm Piyasalar'ın aynı motoru (SharkRadar): OKX açık verisi, anahtar gerekmez;
+   karar vermez, emir vermez. Günlük liste, son günlük kapanıştan (03:00 TSİ) sonra ekran açılınca kendiliğinden
+   taranır; haftalık büyük resim düğmeyle. Son liste telefonda/bilgisayarda saklanır. */
+var RADAR = {calisiyor: null, gorunum: 'gunluk', ilerleme: null, bas: 0, hata: null, baglanti: null, sayac: null};
+function radarDestek(){ return typeof window.SharkRadar !== 'undefined' && typeof BigInt !== 'undefined' && typeof fetch !== 'undefined'; }
+function radarSonKapanis(){ var n = Date.now(); return n - (n % 86400000); }          // son 00:00 UTC (03:00 TSİ)
+function radarIki(n){ return (n < 10 ? '0' : '') + n; }
+function radarZaman(ms){ var d = new Date(ms); return radarIki(d.getDate()) + '.' + radarIki(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + radarIki(d.getHours()) + ':' + radarIki(d.getMinutes()); }
+function radarSure(ms){ var s = Math.round((ms || 0) / 1000); return s >= 60 ? Math.floor(s / 60) + ' ' + T('dk') + ' ' + (s % 60) + ' ' + T('sn') : s + ' ' + T('sn'); }
+function radarIlerlemeMetni(){
+  var p = RADAR.ilerleme, sn = Math.round((Date.now() - RADAR.bas) / 1000), yuzde = 0, ne = T('Liste okunuyor...');
+  if(p){
+    yuzde = p.toplam ? Math.round(p.bitti / p.toplam * 100) : 0;
+    ne = (p.faz === 'ritim' || p.faz === 'haftalik' ? T('Büyük resim okunuyor') : T('Mumlar okunuyor')) + ' ' + p.bitti + '/' + p.toplam;
+  }
+  return '<div>' + T('Taranıyor') + ' · ' + esc(ne) + ' · ' + sn + ' ' + T('sn') + '</div><div class="rbar"><i style="width:' + yuzde + '%"></i></div>';
+}
+function radarIlerlemeYaz(){ var e = document.getElementById('radarprog'); if(e) e.innerHTML = radarIlerlemeMetni(); }
+function renderRadar(){
+  var el = document.getElementById('radarbody'); if(!el) return;
+  var tur = RADAR.gorunum, k = ld('radar_' + tur, null), h = '';
+  h += '<div class="rsec"><span class="minibtn' + (tur === 'gunluk' ? ' act' : '') + '" onclick="radarGoster(\'gunluk\')">' + T('Günlük liste') + '</span>' +
+       '<span class="minibtn' + (tur === 'haftalik' ? ' act' : '') + '" onclick="radarGoster(\'haftalik\')">' + T('Haftalık büyük resim') + '</span></div>';
+  h += '<div class="listinfo">' + T('OKX açık verisi · anahtar gerekmez · karar ve emir yok') + (LANG === 'en' ? ' · ' + T('Liste Türkçedir (bilgisayardaki radarla aynı metin).') : '') + '</div>';
+  if(!radarDestek()){
+    el.innerHTML = h + '<div class="empty">' + T('Bu tarayıcı radarı çalıştıramıyor. Uygulamayı güncel Chrome ya da Edge ile açın.') + '</div>';
+    return;
+  }
+  if(RADAR.calisiyor === tur) h += '<div class="rprog" id="radarprog">' + radarIlerlemeMetni() + '</div>';
+  if(RADAR.hata && RADAR.hata.tur === tur) h += '<div class="rhata">' + esc(RADAR.hata.mesaj) + '</div>';
+  if(k){
+    h += '<div class="listinfo">' + T('Son tarama') + ': ' + radarZaman(k.tarih) + ' · ' + radarSure(k.sure) +
+         ' · <span class="rkop" onclick="radarKopyala()">' + T('Metni kopyala') + '</span></div>' +
+         '<div id="radarliste">' + SharkRadar.htmlListe(k.metin) + '</div>';
+  } else if(RADAR.calisiyor !== tur){
+    h += '<div class="empty">' + (tur === 'gunluk' ?
+      T('Henüz günlük tarama yok. Tara düğmesiyle başlatın; yaklaşık 1-2 dakika sürer.') :
+      T('Haftalık büyük resim: hacimce ilk 100 coin, 1500 günlük geçmiş. Tara düğmesiyle başlatın; yaklaşık 2-3 dakika sürer.')) + '</div>';
+  }
+  el.innerHTML = h;
+  var b = document.getElementById('radarbtn'); if(b) b.textContent = RADAR.calisiyor ? T('Durdur') : T('Tara');
+}
+function radarGoster(tur){ RADAR.gorunum = tur; renderRadar(); }
+function radarOtomatik(){                       // gunluk liste: son gunluk kapanistan sonra tarama yoksa
+  if(RADAR.calisiyor || !radarDestek() || navigator.onLine === false) return;
+  var k = ld('radar_gunluk', null);
+  if(!k || k.tarih < radarSonKapanis()){ RADAR.gorunum = 'gunluk'; radarTara('gunluk'); }
+}
+function radarDugme(){ if(RADAR.calisiyor){ if(RADAR.baglanti) RADAR.baglanti.durdur(); return; } radarTara(RADAR.gorunum); }
+async function radarTara(tur){
+  if(RADAR.calisiyor) return;
+  if(!radarDestek()){ renderRadar(); return; }
+  if(navigator.onLine === false){ RADAR.hata = {tur: tur, mesaj: T('İnternet bağlantısı yok.')}; renderRadar(); return; }
+  var bag = SharkRadar.canliIstek();
+  RADAR.calisiyor = tur; RADAR.baglanti = bag; RADAR.hata = null; RADAR.ilerleme = null; RADAR.bas = Date.now();
+  RADAR.sayac = setInterval(radarIlerlemeYaz, 1000);
+  renderRadar();
+  try{
+    var ctx = {istek: bag.istek, hizliSayfa: bag.hizliSayfa, eszamanli: 12, ilerleme: function(p){ RADAR.ilerleme = p; }};
+    var s = tur === 'gunluk' ? await SharkRadar.gunlukTara(ctx) : await SharkRadar.haftalikTara(ctx);
+    sv('radar_' + tur, {metin: tur === 'gunluk' ? SharkRadar.uygulamaMetni(s) : s.metin, tarih: s.tarih, sure: s.sure,
+                        istek: bag.sayac.istek, yanitsiz: bag.sayac.hata});
+    if(bag.sayac.hata) RADAR.hata = {tur: tur, mesaj: bag.sayac.hata + ' ' + T('istek yanıtsız kaldı; o varlıklar bu listede eksik olabilir. Yeniden taramak için Tara.')};
+  }catch(e){
+    RADAR.hata = {tur: tur, mesaj: (e && e.name === 'Durduruldu') ? T('Tarama durduruldu. Önceki liste duruyor.') :
+                  T('Tarama tamamlanamadı') + ': ' + (e && e.message ? e.message : String(e))};
+  }finally{
+    clearInterval(RADAR.sayac); RADAR.sayac = null;
+    RADAR.calisiyor = null; RADAR.baglanti = null; RADAR.ilerleme = null;
+    if(typeof currentK === 'undefined' || currentK === 'radar') renderRadar();
+    else { var b = document.getElementById('radarbtn'); if(b) b.textContent = T('Tara'); }
+  }
+}
+function radarKopyala(){
+  var k = ld('radar_' + RADAR.gorunum, null); if(!k) return;
+  var bitti = function(){ setStatus(T('Liste panoya kopyalandı'), 'var(--green)'); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k.metin).then(bitti, function(){ prompt(T('Metni kopyala'), k.metin); });
+  else prompt(T('Metni kopyala'), k.metin);
 }
 </script>
 </body>
